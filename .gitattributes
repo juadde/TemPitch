@@ -1,0 +1,3 @@
+# The scripts must keep Unix line ends on Windows too (Git Bash).
+* text=auto eol=lf
+*.png binary

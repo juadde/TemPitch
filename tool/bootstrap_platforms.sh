@@ -92,4 +92,30 @@ if [ -f windows/runner/main.cpp ]; then
 fi
 
 flutter pub get
-dart run flutter_launcher_icons
+
+# Icons, for the folders that exist: flutter_launcher_icons fails on a
+# missing one.
+exists() { if [ -d "$1" ]; then echo true; else echo false; fi; }
+mkdir -p build
+cat > build/launcher_icons.yaml <<YAML
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: $(exists android)
+  adaptive_icon_background: "#00696D"
+  adaptive_icon_foreground: assets/icon/icon_foreground.png
+  ios: $(exists ios)
+  remove_alpha_ios: true
+  web:
+    generate: $(exists web)
+    image_path: assets/icon/icon.png
+    background_color: "#00696D"
+    theme_color: "#00696D"
+  windows:
+    generate: $(exists windows)
+    image_path: assets/icon/icon.png
+    icon_size: 256
+  macos:
+    generate: $(exists macos)
+    image_path: assets/icon/icon.png
+YAML
+dart run flutter_launcher_icons -f build/launcher_icons.yaml

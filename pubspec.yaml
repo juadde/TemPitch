@@ -35,26 +35,3 @@ hooks:
   user_defines:
     flutter_soloud:
       no_xiph_libs: true
-
-# App icon (a tuning fork in a dial). Sources: assets/icon/*.svg. The icons
-# are written into the generated platform folders by
-# tool/bootstrap_platforms.sh.
-flutter_launcher_icons:
-  image_path: assets/icon/icon.png
-  android: true
-  adaptive_icon_background: "#00696D"
-  adaptive_icon_foreground: assets/icon/icon_foreground.png
-  ios: true
-  remove_alpha_ios: true
-  web:
-    generate: true
-    image_path: assets/icon/icon.png
-    background_color: "#00696D"
-    theme_color: "#00696D"
-  windows:
-    generate: true
-    image_path: assets/icon/icon.png
-    icon_size: 256
-  macos:
-    generate: true
-    image_path: assets/icon/icon.png
