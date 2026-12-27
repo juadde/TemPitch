@@ -227,7 +227,10 @@ jobs:
           check='test -x /usr/bin/tempitch && test -f /usr/share/applications/tempitch.desktop'
           # The recorder calls these two.
           check="$check"' && command -v parecord pactl'
-          check="$check"' && ! ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so | grep "not found"'
+          # As when the app runs, where the Flutter engine is already loaded.
+          # libdartjni.so (Java) comes with a dependency for Android and is
+          # never loaded on Linux.
+          check="$check"' && ! LD_LIBRARY_PATH=/usr/lib/tempitch/lib ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so | grep "not found" | grep -v libjvm.so'
           status=0
           run() {
             echo "::group::$1"
