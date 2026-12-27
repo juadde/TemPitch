@@ -36,6 +36,15 @@ const eu = Translation(
   higher: 'Igo',
   license:
       'Software librea (GNU GPL v3). Iragarkirik, konturik eta jarraipenik gabe.',
+  tuner: 'Afinagailua',
+  tuningFork: 'Diapasoia',
+  metronome: 'Metronomoa',
+  play: 'Jo',
+  octave: 'Zortziduna',
+  beatsPerBar: 'Pultsuak konpaseko',
+  clicksPerBeat: 'Klikak pultsuko',
+  accentFirst: 'Azentuatu lehen pultsua',
+  tapTempo: 'Markatu tempoa',
   instruments: {
     InstrumentId.chromatic: 'Kromatikoa (edozein nota)',
     InstrumentId.guitar: 'Gitarra',

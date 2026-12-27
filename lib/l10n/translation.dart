@@ -35,6 +35,15 @@ class Translation {
     required this.lower,
     required this.higher,
     required this.license,
+    required this.tuner,
+    required this.tuningFork,
+    required this.metronome,
+    required this.play,
+    required this.octave,
+    required this.beatsPerBar,
+    required this.clicksPerBeat,
+    required this.accentFirst,
+    required this.tapTempo,
     required this.instruments,
     required this.tunings,
   });
@@ -75,6 +84,15 @@ class Translation {
   final String lower;
   final String higher;
   final String license;
+  final String tuner;
+  final String tuningFork;
+  final String metronome;
+  final String play;
+  final String octave;
+  final String beatsPerBar;
+  final String clicksPerBeat;
+  final String accentFirst;
+  final String tapTempo;
   final Map<InstrumentId, String> instruments;
 
   /// Only the tunings with a name to translate: guitarists say "Drop D" or

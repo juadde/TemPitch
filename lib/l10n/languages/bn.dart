@@ -36,6 +36,15 @@ const bn = Translation(
   higher: 'বাড়ান',
   license:
       'মুক্ত সফটওয়্যার (GNU GPL v3)। বিজ্ঞাপন, অ্যাকাউন্ট বা ট্র্যাকার নেই।',
+  tuner: 'টিউনার',
+  tuningFork: 'টিউনিং ফর্ক',
+  metronome: 'মেট্রোনোম',
+  play: 'বাজান',
+  octave: 'সপ্তক',
+  beatsPerBar: 'প্রতি বারে বিট',
+  clicksPerBeat: 'প্রতি বিটে ক্লিক',
+  accentFirst: 'প্রথম বিটে জোর',
+  tapTempo: 'ট্যাপ করে টেম্পো দিন',
   instruments: {
     InstrumentId.chromatic: 'ক্রোমাটিক (যেকোনো সুর)',
     InstrumentId.guitar: 'গিটার',

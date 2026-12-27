@@ -36,6 +36,15 @@ const de = Translation(
   higher: 'Höher',
   license:
       'Freie Software (GNU GPL v3). Keine Werbung, kein Konto, kein Tracking.',
+  tuner: 'Stimmgerät',
+  tuningFork: 'Stimmgabel',
+  metronome: 'Metronom',
+  play: 'Abspielen',
+  octave: 'Oktave',
+  beatsPerBar: 'Schläge pro Takt',
+  clicksPerBeat: 'Klicks pro Schlag',
+  accentFirst: 'Ersten Schlag betonen',
+  tapTempo: 'Tempo tippen',
   instruments: {
     InstrumentId.chromatic: 'Chromatisch (alle Töne)',
     InstrumentId.guitar: 'Gitarre',

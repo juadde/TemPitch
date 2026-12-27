@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_info.dart';
 import 'l10n/app_strings.dart';
 import 'state/settings.dart';
-import 'ui/tuner_page.dart';
+import 'ui/home_page.dart';
 
 class TemPitchApp extends ConsumerWidget {
   const TemPitchApp({super.key});
@@ -29,7 +29,7 @@ class TemPitchApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppStrings.supportedLocales,
-      home: const TunerPage(),
+      home: const HomePage(),
     );
   }
 }

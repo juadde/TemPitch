@@ -7,5 +7,5 @@ Exec=tempitch
 Icon=tempitch
 StartupWMClass=com.juadde.tempitch
 Categories=AudioVideo;Audio;Music;
-Keywords=tuner;guitar;bass;ukulele;violin;pitch;
+Keywords=tuner;metronome;tuning fork;guitar;bass;ukulele;violin;pitch;
 Terminal=false

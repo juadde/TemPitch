@@ -36,6 +36,15 @@ const icelandic = Translation(
   higher: 'Hækka',
   license:
       'Frjáls hugbúnaður (GNU GPL v3). Engar auglýsingar, enginn aðgangur, engin rakning.',
+  tuner: 'Stillitæki',
+  tuningFork: 'Tónkvísl',
+  metronome: 'Taktmælir',
+  play: 'Spila',
+  octave: 'Áttund',
+  beatsPerBar: 'Slög í takti',
+  clicksPerBeat: 'Smellir í slagi',
+  accentFirst: 'Áhersla á fyrsta slag',
+  tapTempo: 'Sláðu taktinn',
   instruments: {
     InstrumentId.chromatic: 'Krómatísk (allar nótur)',
     InstrumentId.guitar: 'Gítar',

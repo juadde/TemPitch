@@ -43,9 +43,9 @@ Keep the file and its password safe, outside the repository. Then, in Settings >
 
 | Folder | Content |
 | --- | --- |
-| `lib/audio` | Pitch detection, microphone, reference notes |
+| `lib/audio` | Pitch detection, microphone, notes and metronome sounds |
 | `lib/music` | Notes, instruments and tunings |
-| `lib/state` | Riverpod providers: tuner and settings |
+| `lib/state` | Riverpod providers: tuner, tuning fork, metronome and settings |
 | `lib/ui` | Screens |
 | `lib/l10n` | Texts, one file per language |
 | `tool` | Platform folders, packages and pipeline scripts |
@@ -55,6 +55,10 @@ The `android/`, `ios/`, `linux/runner/`, `macos/`, `web/` and `windows/` folders
 ### How a note is found
 
 `PitchDetector` applies the McLeod pitch method: it measures the period of the wave with an autocorrelation, not the loudest frequency, so low strings are found even when a small microphone misses their fundamental. `PitchTracker` cuts the microphone stream into overlapping windows (4096 samples, 8192 for the bass and the double bass) and takes the median of the last five pitches. The tests play every string of every tuning to it, in tune and out of tune, and accept an error of 1 cent.
+
+### How the metronome keeps time
+
+`barWav` computes a whole bar, with each click on its sample, and the audio engine repeats it. No timer decides when a click sounds, so a busy device cannot make it late. The dots on the screen follow the position of the player.
 
 ### Add an instrument or a tuning
 

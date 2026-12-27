@@ -36,6 +36,15 @@ const fr = Translation(
   higher: 'Monter',
   license:
       'Logiciel libre (GNU GPL v3). Sans publicité, sans compte, sans traceur.',
+  tuner: 'Accordeur',
+  tuningFork: 'Diapason',
+  metronome: 'Métronome',
+  play: 'Jouer',
+  octave: 'Octave',
+  beatsPerBar: 'Temps par mesure',
+  clicksPerBeat: 'Clics par temps',
+  accentFirst: 'Accentuer le premier temps',
+  tapTempo: 'Battre le tempo',
   instruments: {
     InstrumentId.chromatic: 'Chromatique (toutes les notes)',
     InstrumentId.guitar: 'Guitare',

@@ -2,12 +2,14 @@
 
 # TemPitch
 
-A free tuner for guitar, bass, ukulele, violin and other string instruments, on Android, iOS, Windows, macOS, Linux and the web. No ads, no account, no trackers.
+A free tuner for guitar, bass, ukulele, violin and other string instruments, with a tuning fork and a metronome, on Android, iOS, Windows, macOS, Linux and the web. No ads, no account, no trackers.
 
 - **Recognizes the string being played** and says whether to tighten or loosen it. You can also choose a string by hand.
 - **12 instruments and a chromatic mode:** guitar (6 and 7 strings), bass (4 and 5 strings), ukulele, baritone ukulele, violin, viola, cello, double bass, mandolin and 5-string banjo.
 - **Alternate tunings:** Drop D, Drop C, DADGAD, Open G, D and E, half or whole step down, low G ukulele, and more.
 - **Reference notes** to tune by ear.
+- **Tuning fork:** any note from C3 to B6.
+- **Metronome** from 30 to 300 beats per minute: beats per bar, up to 4 clicks per beat, accent on the first beat, tap tempo. The clicks are computed to the sample, so it does not drift.
 - **Adjustable pitch of A4**, from 415 to 466 Hz.
 - **Notes as you write them:** C D E, Do Re Mi, or the German names with H.
 - **44 languages**, light and dark themes.

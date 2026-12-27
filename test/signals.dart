@@ -52,4 +52,9 @@ Uint8List pcm16(Float64List samples) {
   return data.buffer.asUint8List();
 }
 
+/// The sound of a 16-bit mono WAV file.
+Float64List samplesOf(Uint8List wav) => Float64List.fromList(
+      [for (final s in Int16List.sublistView(wav, 44)) s / 32768],
+    );
+
 double cents(double a, double b) => 1200 * math.log(a / b) / math.ln2;

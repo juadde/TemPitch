@@ -3,11 +3,13 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tempitch/audio/loop_player.dart';
 import 'package:tempitch/audio/microphone.dart';
-import 'package:tempitch/audio/tone_player.dart';
+import 'package:tempitch/audio/pitch_detector.dart';
+import 'package:tempitch/state/metronome.dart';
 import 'package:tempitch/state/settings.dart';
 import 'package:tempitch/state/tuner.dart';
-import 'package:tempitch/ui/tuner_page.dart';
+import 'package:tempitch/ui/home_page.dart';
 
 import 'signals.dart';
 
@@ -56,21 +58,37 @@ class FakeMicrophone implements Microphone {
   void silence() => hear(Float64List(sampleRate));
 }
 
-class FakeTonePlayer implements TonePlayer {
-  double? playing;
+/// Keeps the sound it is given, to look into it.
+class FakeLoopPlayer implements LoopPlayer {
+  Uint8List? wav;
+  int plays = 0;
   Object? error;
 
   @override
-  Future<void> play(double frequency) async {
+  Duration? position;
+
+  @override
+  Future<void> play(Uint8List wav) async {
     if (error case final error?) throw error;
-    playing = frequency;
+    this.wav = wav;
+    plays++;
+    position = Duration.zero;
   }
 
   @override
-  Future<void> stop() async => playing = null;
+  Future<void> stop() async => wav = position = null;
 
-  @override
-  Future<void> dispose() async {}
+  /// Frequency of the note being played, measured on its sound.
+  double? get playing {
+    final wav = this.wav;
+    if (wav == null) return null;
+    const window = 8192;
+    return PitchDetector(
+      sampleRate: testRate,
+      windowSize: window,
+      maxFrequency: 2100,
+    ).detect(Float64List.sublistView(samplesOf(wav), 0, window))?.frequency;
+  }
 }
 
 class Fakes {
@@ -83,13 +101,15 @@ class Fakes {
 
   final SharedPreferences prefs;
   final microphone = FakeMicrophone();
-  final player = FakeTonePlayer();
+  final player = FakeLoopPlayer();
+  final metronomePlayer = FakeLoopPlayer();
   final awake = <bool>[];
 
   List<Override> get overrides => [
         sharedPreferencesProvider.overrideWithValue(prefs),
         microphoneProvider.overrideWithValue(microphone),
         tonePlayerProvider.overrideWithValue(player),
+        metronomePlayerProvider.overrideWithValue(metronomePlayer),
         keepAwakeProvider.overrideWithValue((on) async => awake.add(on)),
       ];
 }
