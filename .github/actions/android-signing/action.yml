@@ -1,0 +1,55 @@
+name: Android upload key
+description: >-
+  Makes the upload key available to tool/build_android_release.sh (through
+  ANDROID_* environment variables). Pull requests get a throwaway key, and so
+  do the alpha and beta levels as long as no key is set up: such an APK cannot
+  update another one. The rc and stable levels need the real key.
+inputs:
+  keystore-base64:
+    description: Upload keystore (.jks), base64
+    default: ''
+  keystore-password:
+    description: Keystore password
+    default: ''
+  key-alias:
+    description: Key alias
+    default: ''
+  key-password:
+    description: Key password (the keystore password when empty)
+    default: ''
+  level:
+    description: Release level (tool/release_plan.py)
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        LEVEL: ${{ inputs.level }}
+        KEYSTORE_BASE64: ${{ inputs.keystore-base64 }}
+        KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        KEY_ALIAS: ${{ inputs.key-alias }}
+        KEY_PASSWORD: ${{ inputs.key-password }}
+      run: |
+        keystore="$RUNNER_TEMP/upload.jks"
+        if [ "$LEVEL" != none ] && [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+        else
+          case "$LEVEL" in
+            rc|stable)
+              echo "::error::Missing secret ANDROID_KEYSTORE_BASE64 or ANDROID_KEYSTORE_PASSWORD, or variable ANDROID_KEY_ALIAS (see docs/MAINTAINING.md, Android key)."
+              exit 1 ;;
+            alpha|beta)
+              echo "::warning::No Android key set up: signed with a throwaway key, so this APK cannot update a previous one (see docs/MAINTAINING.md, Android key)." ;;
+          esac
+          keytool -genkeypair -keystore "$keystore" -alias upload \
+            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=throwaway" \
+            -storepass throwaway -keypass throwaway -noprompt
+          KEYSTORE_PASSWORD=throwaway KEY_ALIAS=upload KEY_PASSWORD=throwaway
+        fi
+        {
+          echo "ANDROID_KEYSTORE_PATH=$keystore"
+          echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+          echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+          echo "ANDROID_KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+        } >> "$GITHUB_ENV"

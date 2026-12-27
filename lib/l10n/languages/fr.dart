@@ -1,0 +1,62 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const fr = Translation(
+  languageName: 'Français',
+  naming: NoteNaming.solfege,
+  solfege: 'Do Ré Mi Fa Sol La Si',
+  start: 'Accorder',
+  stop: 'Arrêter',
+  playString: 'Jouez une corde',
+  playNote: 'Jouez une note',
+  microphoneUse:
+      'Le micro sert uniquement à reconnaître la note. Rien n’est enregistré ni envoyé.',
+  inTune: 'Juste',
+  tooLow: 'Trop bas : tendez',
+  tooHigh: 'Trop haut : détendez',
+  allTuned: 'Toutes les cordes sont justes',
+  auto: 'Auto',
+  autoHint: 'Reconnaître la corde jouée',
+  referenceTone: 'Note de référence',
+  stopTone: 'Arrêter la note',
+  toneFailed: 'Impossible de jouer la note. Vérifiez la sortie audio.',
+  microphoneDenied:
+      'Autorisez le micro dans les réglages de l’appareil ou du navigateur, puis réessayez.',
+  microphoneUnavailable: 'Aucun son du micro. Vérifiez qu’il est branché.',
+  instrument: 'Instrument',
+  tuning: 'Accordage',
+  settings: 'Réglages',
+  language: 'Langue',
+  deviceLanguage: 'Langue de l’appareil',
+  noteNames: 'Nom des notes',
+  byLanguage: 'Selon la langue',
+  referencePitch: 'Fréquence du la (A4)',
+  lower: 'Baisser',
+  higher: 'Monter',
+  license:
+      'Logiciel libre (GNU GPL v3). Sans publicité, sans compte, sans traceur.',
+  instruments: {
+    InstrumentId.chromatic: 'Chromatique (toutes les notes)',
+    InstrumentId.guitar: 'Guitare',
+    InstrumentId.guitar7: 'Guitare 7 cordes',
+    InstrumentId.bass: 'Basse',
+    InstrumentId.bass5: 'Basse 5 cordes',
+    InstrumentId.ukulele: 'Ukulélé',
+    InstrumentId.baritoneUkulele: 'Ukulélé baryton',
+    InstrumentId.violin: 'Violon',
+    InstrumentId.viola: 'Alto',
+    InstrumentId.cello: 'Violoncelle',
+    InstrumentId.doubleBass: 'Contrebasse',
+    InstrumentId.mandolin: 'Mandoline',
+    InstrumentId.banjo: 'Banjo 5 cordes',
+  },
+  tunings: {
+    TuningId.standard: 'Standard',
+    TuningId.halfStepDown: 'Un demi-ton plus bas',
+    TuningId.wholeStepDown: 'Un ton plus bas',
+    TuningId.lowG: 'Sol grave',
+    TuningId.dTuning: 'Accordage en ré',
+    TuningId.solo: 'Solo',
+  },
+);

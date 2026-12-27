@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const et = Translation(
+  languageName: 'Eesti',
+  naming: NoteNaming.german,
+  start: 'Alusta häälestamist',
+  stop: 'Peata',
+  playString: 'Mängi keelt',
+  playNote: 'Mängi nooti',
+  microphoneUse:
+      'Mikrofoni kasutatakse ainult noodi tuvastamiseks. Midagi ei salvestata ega saadeta.',
+  inTune: 'Hääles',
+  tooLow: 'Liiga madal: pinguta',
+  tooHigh: 'Liiga kõrge: lõdvenda',
+  allTuned: 'Kõik keeled on hääles',
+  auto: 'Auto',
+  autoHint: 'Tuvasta mängitav keel',
+  referenceTone: 'Võrdlusnoot',
+  stopTone: 'Peata noot',
+  toneFailed: 'Nooti ei saa esitada. Kontrolli heliväljundit.',
+  microphoneDenied:
+      'Luba mikrofon seadme või brauseri seadetes ja proovi uuesti.',
+  microphoneUnavailable:
+      'Mikrofonist ei tule heli. Kontrolli, kas see on ühendatud.',
+  instrument: 'Pill',
+  tuning: 'Häälestus',
+  settings: 'Seaded',
+  language: 'Keel',
+  deviceLanguage: 'Seadme keel',
+  noteNames: 'Nootide nimed',
+  byLanguage: 'Keele järgi',
+  referencePitch: 'A4 sagedus',
+  lower: 'Madalamaks',
+  higher: 'Kõrgemaks',
+  license: 'Vaba tarkvara (GNU GPL v3). Reklaamide, konto ja jälgimiseta.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromaatiline (iga noot)',
+    InstrumentId.guitar: 'Kitarr',
+    InstrumentId.guitar7: '7-keelne kitarr',
+    InstrumentId.bass: 'Basskitarr',
+    InstrumentId.bass5: '5-keelne basskitarr',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Bariton-ukulele',
+    InstrumentId.violin: 'Viiul',
+    InstrumentId.viola: 'Vioola',
+    InstrumentId.cello: 'Tšello',
+    InstrumentId.doubleBass: 'Kontrabass',
+    InstrumentId.mandolin: 'Mandoliin',
+    InstrumentId.banjo: '5-keelne bandžo',
+  },
+  tunings: {
+    TuningId.standard: 'Tavaline',
+    TuningId.halfStepDown: 'Pool tooni madalam',
+    TuningId.wholeStepDown: 'Terve toon madalam',
+    TuningId.lowG: 'Madal G',
+    TuningId.dTuning: 'D-häälestus',
+    TuningId.solo: 'Soolo',
+  },
+);

@@ -1,0 +1,75 @@
+# Maintaining TemPitch
+
+## Branches and releases
+
+| What | Level | GitHub release | Web app |
+| --- | --- | --- | --- |
+| Pull request (from a `feature/...` branch, to `develop`) | none | nothing is published | |
+| Push on `develop` | alpha: nightly builds | `v<version>-alpha.<build>` | `/alpha/` |
+| Push on `main` (merge of `develop`) | beta: closed tests | `v<version>-beta.<build>` | `/beta/` |
+| Tag `vX.Y.Z-rc.N` on `main` | rc: open tests | `vX.Y.Z-rc.N` | `/rc/` |
+| Tag `vX.Y.Z` on `main` | stable: production | `vX.Y.Z`, latest release | `/` |
+
+The version is in `pubspec.yaml` (`version: X.Y.Z+1`; the number after `+` is replaced by the build number of the pipeline). A tag that does not match it fails. Raise it in the first pull request after a stable release.
+
+```sh
+git switch main && git pull
+git tag v1.0.0-rc.1 && git push origin v1.0.0-rc.1   # open tests
+git tag v1.0.0 && git push origin v1.0.0             # production
+```
+
+One pipeline does everything, `.github/workflows/ci.yml`: checks, security scans, every build, then the release. Nothing is published unless all of it passed. The build number is the run number of that workflow: keep its file name. `tool/release_plan.py` decides the level, `tool/site_plan.py` which release each web address serves.
+
+The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet.
+
+## Settings to make once on GitHub
+
+- **Default branch:** `develop`, so that pull requests target it.
+- **Web app:** Settings > Pages > Source: "GitHub Actions", then the repository variable `PAGES_ENABLED` = `true`. In Settings > Environments > `github-pages`, allow `develop`, `main` and the `v*` tags to deploy.
+- **Security:** Settings > Code security: enable Dependabot alerts, Dependabot security updates and private vulnerability reporting.
+
+### Android key
+
+Android only updates an app signed with the same key. Without one, the alpha and beta APKs are signed with a throwaway key (uninstall the previous build to install the next), and rc and stable releases fail.
+
+```sh
+keytool -genkeypair -v -keystore upload-keystore.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 upload-keystore.jks   # macOS: base64 -i upload-keystore.jks
+```
+
+Keep the file and its password safe, outside the repository. Then, in Settings > Secrets and variables > Actions: secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and, if it differs, `ANDROID_KEY_PASSWORD`; variable `ANDROID_KEY_ALIAS` = `upload`.
+
+## Code
+
+| Folder | Content |
+| --- | --- |
+| `lib/audio` | Pitch detection, microphone, reference notes |
+| `lib/music` | Notes, instruments and tunings |
+| `lib/state` | Riverpod providers: tuner and settings |
+| `lib/ui` | Screens |
+| `lib/l10n` | Texts, one file per language |
+| `tool` | Platform folders, packages and pipeline scripts |
+
+The `android/`, `ios/`, `linux/runner/`, `macos/`, `web/` and `windows/` folders are not in the repository: `tool/bootstrap_platforms.sh` generates them with the Flutter in use and applies the changes of the app (microphone permission, name, icons). Name and identifiers are in `tool/app.env`.
+
+### How a note is found
+
+`PitchDetector` applies the McLeod pitch method: it measures the period of the wave with an autocorrelation, not the loudest frequency, so low strings are found even when a small microphone misses their fundamental. `PitchTracker` cuts the microphone stream into overlapping windows (4096 samples, 8192 for the bass and the double bass) and takes the median of the last five pitches. The tests play every string of every tuning to it, in tune and out of tune, and accept an error of 1 cent.
+
+### Add an instrument or a tuning
+
+Add its id and notes in `lib/music/instruments.dart`, its name in every file of `lib/l10n/languages/`, and its number of strings in `test/music_test.dart`.
+
+### Add or correct a language
+
+Copy `lib/l10n/languages/en.dart`, translate it, and list it in `lib/l10n/app_strings.dart`. The app does not compile when a text is missing, and the tests check that every language fits on small screens. Corrections by native speakers are welcome.
+
+### Icon
+
+Drawn in `assets/icon/*.svg`. After a change:
+
+```sh
+rsvg-convert -w 1024 -h 1024 assets/icon/fork.svg -o assets/icon/icon.png
+rsvg-convert -w 1024 -h 1024 assets/icon/fork_foreground.svg -o assets/icon/icon_foreground.png
+make setup
+```

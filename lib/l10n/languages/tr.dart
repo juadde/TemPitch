@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const tr = Translation(
+  languageName: 'Türkçe',
+  naming: NoteNaming.solfege,
+  start: 'Akort etmeye başla',
+  stop: 'Durdur',
+  playString: 'Bir tel çalın',
+  playNote: 'Bir nota çalın',
+  microphoneUse:
+      'Mikrofon yalnızca notayı tanımak için kullanılır. Hiçbir şey kaydedilmez veya gönderilmez.',
+  inTune: 'Akortlu',
+  tooLow: 'Çok pes: gerin',
+  tooHigh: 'Çok tiz: gevşetin',
+  allTuned: 'Tüm teller akortlu',
+  auto: 'Otomatik',
+  autoHint: 'Çalınan teli tanı',
+  referenceTone: 'Referans nota',
+  stopTone: 'Notayı durdur',
+  toneFailed: 'Nota çalınamıyor. Ses çıkışını kontrol edin.',
+  microphoneDenied:
+      'Cihazınızın veya tarayıcınızın ayarlarında mikrofona izin verip yeniden deneyin.',
+  microphoneUnavailable:
+      'Mikrofondan ses gelmiyor. Bağlı olduğunu kontrol edin.',
+  instrument: 'Çalgı',
+  tuning: 'Akort',
+  settings: 'Ayarlar',
+  language: 'Dil',
+  deviceLanguage: 'Cihaz dili',
+  noteNames: 'Nota adları',
+  byLanguage: 'Dile göre',
+  referencePitch: 'La frekansı (A4)',
+  lower: 'Alçalt',
+  higher: 'Yükselt',
+  license: 'Özgür yazılım (GNU GPL v3). Reklam, hesap ve izleyici yok.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromatik (her nota)',
+    InstrumentId.guitar: 'Gitar',
+    InstrumentId.guitar7: '7 telli gitar',
+    InstrumentId.bass: 'Bas gitar',
+    InstrumentId.bass5: '5 telli bas gitar',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Bariton ukulele',
+    InstrumentId.violin: 'Keman',
+    InstrumentId.viola: 'Viyola',
+    InstrumentId.cello: 'Viyolonsel',
+    InstrumentId.doubleBass: 'Kontrbas',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: '5 telli banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Standart',
+    TuningId.halfStepDown: 'Yarım ses aşağı',
+    TuningId.wholeStepDown: 'Tam ses aşağı',
+    TuningId.lowG: 'Kalın sol',
+    TuningId.dTuning: 'Re akordu',
+    TuningId.solo: 'Solo',
+  },
+);

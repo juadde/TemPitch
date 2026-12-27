@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const ms = Translation(
+  languageName: 'Bahasa Melayu',
+  naming: NoteNaming.english,
+  start: 'Mula menala',
+  stop: 'Berhenti',
+  playString: 'Petik satu tali',
+  playNote: 'Mainkan satu not',
+  microphoneUse:
+      'Mikrofon hanya digunakan untuk mengenal pasti not. Tiada apa-apa dirakam atau dihantar.',
+  inTune: 'Sudah tepat',
+  tooLow: 'Terlalu rendah: ketatkan',
+  tooHigh: 'Terlalu tinggi: longgarkan',
+  allTuned: 'Semua tali sudah ditala',
+  auto: 'Auto',
+  autoHint: 'Kenal pasti tali yang dipetik',
+  referenceTone: 'Not rujukan',
+  stopTone: 'Hentikan not',
+  toneFailed: 'Not tidak dapat dimainkan. Semak output bunyi.',
+  microphoneDenied:
+      'Benarkan mikrofon dalam tetapan peranti atau pelayar, kemudian cuba lagi.',
+  microphoneUnavailable:
+      'Tiada bunyi daripada mikrofon. Pastikan mikrofon disambungkan.',
+  instrument: 'Alat muzik',
+  tuning: 'Talaan',
+  settings: 'Tetapan',
+  language: 'Bahasa',
+  deviceLanguage: 'Bahasa peranti',
+  noteNames: 'Nama not',
+  byLanguage: 'Mengikut bahasa',
+  referencePitch: 'Frekuensi A4',
+  lower: 'Rendahkan',
+  higher: 'Tinggikan',
+  license: 'Perisian bebas (GNU GPL v3). Tiada iklan, akaun atau penjejak.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromatik (semua not)',
+    InstrumentId.guitar: 'Gitar',
+    InstrumentId.guitar7: 'Gitar 7 tali',
+    InstrumentId.bass: 'Bes',
+    InstrumentId.bass5: 'Bes 5 tali',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Ukulele bariton',
+    InstrumentId.violin: 'Biola',
+    InstrumentId.viola: 'Viola',
+    InstrumentId.cello: 'Selo',
+    InstrumentId.doubleBass: 'Dabal bes',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: 'Banjo 5 tali',
+  },
+  tunings: {
+    TuningId.standard: 'Standard',
+    TuningId.halfStepDown: 'Turun separuh ton',
+    TuningId.wholeStepDown: 'Turun satu ton',
+    TuningId.lowG: 'G rendah',
+    TuningId.dTuning: 'Talaan D',
+    TuningId.solo: 'Solo',
+  },
+);

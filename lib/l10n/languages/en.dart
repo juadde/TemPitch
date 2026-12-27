@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const en = Translation(
+  languageName: 'English',
+  naming: NoteNaming.english,
+  start: 'Start tuning',
+  stop: 'Stop',
+  playString: 'Play a string',
+  playNote: 'Play a note',
+  microphoneUse:
+      'The microphone is only used to find the note. Nothing is recorded or sent.',
+  inTune: 'In tune',
+  tooLow: 'Too low: tighten',
+  tooHigh: 'Too high: loosen',
+  allTuned: 'All strings are in tune',
+  auto: 'Auto',
+  autoHint: 'Recognize the string being played',
+  referenceTone: 'Reference note',
+  stopTone: 'Stop the note',
+  toneFailed: 'The note cannot be played. Check the sound output.',
+  microphoneDenied:
+      'Allow the microphone in the settings of your device or browser, then try again.',
+  microphoneUnavailable:
+      'No sound from the microphone. Check that it is connected.',
+  instrument: 'Instrument',
+  tuning: 'Tuning',
+  settings: 'Settings',
+  language: 'Language',
+  deviceLanguage: 'Device language',
+  noteNames: 'Note names',
+  byLanguage: 'By language',
+  referencePitch: 'Pitch of A4',
+  lower: 'Lower',
+  higher: 'Raise',
+  license: 'Free software (GNU GPL v3). No ads, no account, no trackers.',
+  instruments: {
+    InstrumentId.chromatic: 'Chromatic (any note)',
+    InstrumentId.guitar: 'Guitar',
+    InstrumentId.guitar7: '7-string guitar',
+    InstrumentId.bass: 'Bass',
+    InstrumentId.bass5: '5-string bass',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Baritone ukulele',
+    InstrumentId.violin: 'Violin',
+    InstrumentId.viola: 'Viola',
+    InstrumentId.cello: 'Cello',
+    InstrumentId.doubleBass: 'Double bass',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: '5-string banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Standard',
+    TuningId.halfStepDown: 'Half step down',
+    TuningId.wholeStepDown: 'Whole step down',
+    TuningId.lowG: 'Low G',
+    TuningId.dTuning: 'D tuning',
+    TuningId.solo: 'Solo',
+  },
+);

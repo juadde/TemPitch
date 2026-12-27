@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=TemPitch
+GenericName=Instrument tuner
+Comment=Tune your guitar, bass, ukulele, violin and other string instruments
+Exec=tempitch
+Icon=tempitch
+StartupWMClass=com.juadde.tempitch
+Categories=AudioVideo;Audio;Music;
+Keywords=tuner;guitar;bass;ukulele;violin;pitch;
+Terminal=false

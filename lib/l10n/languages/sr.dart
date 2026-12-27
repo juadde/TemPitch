@@ -1,0 +1,62 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const sr = Translation(
+  languageName: 'Српски',
+  naming: NoteNaming.german,
+  solfege: 'До Ре Ми Фа Сол Ла Си',
+  start: 'Почни штимовање',
+  stop: 'Заустави',
+  playString: 'Одсвирајте жицу',
+  playNote: 'Одсвирајте тон',
+  microphoneUse:
+      'Микрофон служи само за препознавање тона. Ништа се не снима нити шаље.',
+  inTune: 'Наштимовано',
+  tooLow: 'Прениско: затегните',
+  tooHigh: 'Превисоко: отпустите',
+  allTuned: 'Све жице су наштимоване',
+  auto: 'Аутоматски',
+  autoHint: 'Препознај одсвирану жицу',
+  referenceTone: 'Референтни тон',
+  stopTone: 'Заустави тон',
+  toneFailed: 'Тон не може да се репродукује. Проверите излаз звука.',
+  microphoneDenied:
+      'Дозволите микрофон у подешавањима уређаја или прегледача, па покушајте поново.',
+  microphoneUnavailable:
+      'Нема звука из микрофона. Проверите да ли је прикључен.',
+  instrument: 'Инструмент',
+  tuning: 'Штим',
+  settings: 'Подешавања',
+  language: 'Језик',
+  deviceLanguage: 'Језик уређаја',
+  noteNames: 'Називи тонова',
+  byLanguage: 'Према језику',
+  referencePitch: 'Фреквенција a¹ (A4)',
+  lower: 'Снизи',
+  higher: 'Повиси',
+  license: 'Слободан софтвер (GNU GPL v3). Без реклама, налога и праћења.',
+  instruments: {
+    InstrumentId.chromatic: 'Хроматски (било који тон)',
+    InstrumentId.guitar: 'Гитара',
+    InstrumentId.guitar7: '7-жичана гитара',
+    InstrumentId.bass: 'Бас-гитара',
+    InstrumentId.bass5: '5-жичана бас-гитара',
+    InstrumentId.ukulele: 'Укулеле',
+    InstrumentId.baritoneUkulele: 'Баритон укулеле',
+    InstrumentId.violin: 'Виолина',
+    InstrumentId.viola: 'Виола',
+    InstrumentId.cello: 'Виолончело',
+    InstrumentId.doubleBass: 'Контрабас',
+    InstrumentId.mandolin: 'Мандолина',
+    InstrumentId.banjo: '5-жичани бенџо',
+  },
+  tunings: {
+    TuningId.standard: 'Стандардни',
+    TuningId.halfStepDown: 'Пола тона ниже',
+    TuningId.wholeStepDown: 'Цео тон ниже',
+    TuningId.lowG: 'Ниско G',
+    TuningId.dTuning: 'D штим',
+    TuningId.solo: 'Соло',
+  },
+);

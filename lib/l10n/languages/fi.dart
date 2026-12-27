@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const fi = Translation(
+  languageName: 'Suomi',
+  naming: NoteNaming.german,
+  start: 'Aloita viritys',
+  stop: 'Pysäytä',
+  playString: 'Soita kieltä',
+  playNote: 'Soita nuotti',
+  microphoneUse:
+      'Mikrofonia käytetään vain nuotin tunnistamiseen. Mitään ei tallenneta tai lähetetä.',
+  inTune: 'Vireessä',
+  tooLow: 'Liian matala: kiristä',
+  tooHigh: 'Liian korkea: löysää',
+  allTuned: 'Kaikki kielet ovat vireessä',
+  auto: 'Auto',
+  autoHint: 'Tunnista soitettu kieli',
+  referenceTone: 'Vertailuääni',
+  stopTone: 'Pysäytä ääni',
+  toneFailed: 'Ääntä ei voi toistaa. Tarkista äänilähtö.',
+  microphoneDenied:
+      'Salli mikrofoni laitteen tai selaimen asetuksissa ja yritä uudelleen.',
+  microphoneUnavailable:
+      'Mikrofonista ei tule ääntä. Tarkista, että se on kytketty.',
+  instrument: 'Soitin',
+  tuning: 'Viritys',
+  settings: 'Asetukset',
+  language: 'Kieli',
+  deviceLanguage: 'Laitteen kieli',
+  noteNames: 'Nuottien nimet',
+  byLanguage: 'Kielen mukaan',
+  referencePitch: 'A4:n taajuus',
+  lower: 'Alemmas',
+  higher: 'Ylemmäs',
+  license: 'Vapaa ohjelmisto (GNU GPL v3). Ei mainoksia, tiliä eikä seurantaa.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromaattinen (mikä tahansa nuotti)',
+    InstrumentId.guitar: 'Kitara',
+    InstrumentId.guitar7: '7-kielinen kitara',
+    InstrumentId.bass: 'Basso',
+    InstrumentId.bass5: '5-kielinen basso',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Baritoniukulele',
+    InstrumentId.violin: 'Viulu',
+    InstrumentId.viola: 'Alttoviulu',
+    InstrumentId.cello: 'Sello',
+    InstrumentId.doubleBass: 'Kontrabasso',
+    InstrumentId.mandolin: 'Mandoliini',
+    InstrumentId.banjo: '5-kielinen banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Normaali',
+    TuningId.halfStepDown: 'Puoli askelta alemmas',
+    TuningId.wholeStepDown: 'Kokoaskel alemmas',
+    TuningId.lowG: 'Matala G',
+    TuningId.dTuning: 'D-viritys',
+    TuningId.solo: 'Soolo',
+  },
+);

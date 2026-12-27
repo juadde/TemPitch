@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const hi = Translation(
+  languageName: 'हिन्दी',
+  naming: NoteNaming.english,
+  start: 'ट्यूनिंग शुरू करें',
+  stop: 'रोकें',
+  playString: 'कोई तार बजाएँ',
+  playNote: 'कोई सुर बजाएँ',
+  microphoneUse:
+      'माइक्रोफ़ोन का उपयोग केवल सुर पहचानने के लिए होता है। कुछ भी रिकॉर्ड या भेजा नहीं जाता।',
+  inTune: 'सुर में',
+  tooLow: 'बहुत नीचा: कसें',
+  tooHigh: 'बहुत ऊँचा: ढीला करें',
+  allTuned: 'सभी तार सुर में हैं',
+  auto: 'ऑटो',
+  autoHint: 'बजाए गए तार को पहचानें',
+  referenceTone: 'संदर्भ सुर',
+  stopTone: 'सुर रोकें',
+  toneFailed: 'सुर नहीं बजाया जा सका। ऑडियो आउटपुट जाँचें।',
+  microphoneDenied:
+      'डिवाइस या ब्राउज़र की सेटिंग में माइक्रोफ़ोन की अनुमति दें, फिर दोबारा कोशिश करें।',
+  microphoneUnavailable:
+      'माइक्रोफ़ोन से कोई आवाज़ नहीं आ रही। जाँचें कि वह जुड़ा है।',
+  instrument: 'वाद्य',
+  tuning: 'ट्यूनिंग',
+  settings: 'सेटिंग',
+  language: 'भाषा',
+  deviceLanguage: 'डिवाइस की भाषा',
+  noteNames: 'सुरों के नाम',
+  byLanguage: 'भाषा के अनुसार',
+  referencePitch: 'A4 की आवृत्ति',
+  lower: 'घटाएँ',
+  higher: 'बढ़ाएँ',
+  license: 'मुक्त सॉफ़्टवेयर (GNU GPL v3)। कोई विज्ञापन, खाता या ट्रैकर नहीं।',
+  instruments: {
+    InstrumentId.chromatic: 'क्रोमैटिक (कोई भी सुर)',
+    InstrumentId.guitar: 'गिटार',
+    InstrumentId.guitar7: '7-तार गिटार',
+    InstrumentId.bass: 'बेस गिटार',
+    InstrumentId.bass5: '5-तार बेस गिटार',
+    InstrumentId.ukulele: 'यूकेलेले',
+    InstrumentId.baritoneUkulele: 'बैरिटोन यूकेलेले',
+    InstrumentId.violin: 'वायलिन',
+    InstrumentId.viola: 'वियोला',
+    InstrumentId.cello: 'चेलो',
+    InstrumentId.doubleBass: 'डबल बेस',
+    InstrumentId.mandolin: 'मैंडोलिन',
+    InstrumentId.banjo: '5-तार बैंजो',
+  },
+  tunings: {
+    TuningId.standard: 'मानक',
+    TuningId.halfStepDown: 'आधा सुर नीचे',
+    TuningId.wholeStepDown: 'एक सुर नीचे',
+    TuningId.lowG: 'लो G',
+    TuningId.dTuning: 'D ट्यूनिंग',
+    TuningId.solo: 'सोलो',
+  },
+);

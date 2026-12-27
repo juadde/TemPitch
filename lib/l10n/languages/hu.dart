@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const hu = Translation(
+  languageName: 'Magyar',
+  naming: NoteNaming.german,
+  start: 'Hangolás indítása',
+  stop: 'Leállítás',
+  playString: 'Pengess meg egy húrt',
+  playNote: 'Játssz egy hangot',
+  microphoneUse:
+      'A mikrofon csak a hang felismerésére szolgál. Semmit sem rögzítünk vagy küldünk el.',
+  inTune: 'Behangolva',
+  tooLow: 'Túl mély: feszítsd meg',
+  tooHigh: 'Túl magas: lazítsd meg',
+  allTuned: 'Minden húr be van hangolva',
+  auto: 'Auto',
+  autoHint: 'A megpendített húr felismerése',
+  referenceTone: 'Referenciahang',
+  stopTone: 'Hang leállítása',
+  toneFailed: 'A hang nem játszható le. Ellenőrizd a hangkimenetet.',
+  microphoneDenied:
+      'Engedélyezd a mikrofont az eszköz vagy a böngésző beállításaiban, majd próbáld újra.',
+  microphoneUnavailable:
+      'Nem jön hang a mikrofonból. Ellenőrizd, hogy csatlakoztatva van-e.',
+  instrument: 'Hangszer',
+  tuning: 'Hangolás',
+  settings: 'Beállítások',
+  language: 'Nyelv',
+  deviceLanguage: 'Az eszköz nyelve',
+  noteNames: 'Hangok neve',
+  byLanguage: 'Nyelv szerint',
+  referencePitch: 'Az a¹ (A4) frekvenciája',
+  lower: 'Lejjebb',
+  higher: 'Feljebb',
+  license: 'Szabad szoftver (GNU GPL v3). Nincs reklám, fiók vagy nyomkövetés.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromatikus (bármely hang)',
+    InstrumentId.guitar: 'Gitár',
+    InstrumentId.guitar7: '7 húros gitár',
+    InstrumentId.bass: 'Basszusgitár',
+    InstrumentId.bass5: '5 húros basszusgitár',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Bariton ukulele',
+    InstrumentId.violin: 'Hegedű',
+    InstrumentId.viola: 'Brácsa',
+    InstrumentId.cello: 'Cselló',
+    InstrumentId.doubleBass: 'Nagybőgő',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: '5 húros bendzsó',
+  },
+  tunings: {
+    TuningId.standard: 'Normál',
+    TuningId.halfStepDown: 'Fél hanggal mélyebb',
+    TuningId.wholeStepDown: 'Egész hanggal mélyebb',
+    TuningId.lowG: 'Mély G',
+    TuningId.dTuning: 'D hangolás',
+    TuningId.solo: 'Szóló',
+  },
+);
