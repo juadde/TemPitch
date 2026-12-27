@@ -23,6 +23,10 @@ class PitchTracker {
   /// A jump larger than this (in cents) is another note, not a drift.
   static const _newNote = 80.0;
 
+  /// Times in a row another note must be heard before it is shown (about a
+  /// tenth of a second): the attack of a string gives wrong values.
+  static const _confirmations = 4;
+
   /// Windows without a pitch before the note is considered over.
   static const _maxMisses = 4;
 
@@ -34,7 +38,7 @@ class PitchTracker {
   int? _pendingByte;
 
   final List<double> _recent = [];
-  double? _candidate;
+  final List<double> _candidates = [];
   int _misses = 0;
 
   void reset() {
@@ -43,7 +47,7 @@ class PitchTracker {
     _sinceAnalysis = 0;
     _pendingByte = null;
     _recent.clear();
-    _candidate = null;
+    _candidates.clear();
     _misses = 0;
   }
 
@@ -82,26 +86,30 @@ class PitchTracker {
 
   Pitch? _smooth(Pitch? pitch) {
     if (pitch == null) {
-      _candidate = null;
+      _candidates.clear();
       if (++_misses >= _maxMisses) _recent.clear();
       return _recent.isEmpty ? null : Pitch(frequency: _median(), clarity: 0);
     }
     _misses = 0;
     final frequency = pitch.frequency;
-    if (_recent.isNotEmpty && _distance(frequency, _median()) > _newNote) {
-      // Another note is shown once heard twice in a row; a lone value is a
-      // mistake, such as the attack of the string.
-      final candidate = _candidate;
-      if (candidate == null || _distance(frequency, candidate) > _newNote) {
-        _candidate = frequency;
-        return Pitch(frequency: _median(), clarity: pitch.clarity);
+    if (_recent.isEmpty || _distance(frequency, _median()) > _newNote) {
+      if (_candidates.isNotEmpty &&
+          _distance(frequency, _candidates.last) > _newNote) {
+        _candidates.clear();
+      }
+      _candidates.add(frequency);
+      if (_candidates.length < _confirmations) {
+        return _recent.isEmpty
+            ? null
+            : Pitch(frequency: _median(), clarity: pitch.clarity);
       }
       _recent
         ..clear()
-        ..add(candidate);
+        ..addAll(_candidates);
+    } else {
+      _recent.add(frequency);
     }
-    _candidate = null;
-    _recent.add(frequency);
+    _candidates.clear();
     if (_recent.length > _medianLength) _recent.removeAt(0);
     return Pitch(frequency: _median(), clarity: pitch.clarity);
   }

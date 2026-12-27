@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +11,7 @@ import 'package:tempitch/state/settings.dart';
 import 'package:tempitch/state/tuner.dart';
 
 import 'fakes.dart';
+import 'signals.dart';
 
 void main() {
   late Fakes fakes;
@@ -47,6 +50,58 @@ void main() {
     fakes.microphone.pluckString(113);
     expect(state().reading!.cents, closeTo(46.6, 1));
     expect(state().tuned, isEmpty);
+  });
+
+  test('the last reading stays long enough to be read', () async {
+    await tuner().start();
+    fakes.microphone.pluckString(107);
+    fakes.microphone.hear(Float64List(testRate));
+    expect(state().reading!.held, isTrue);
+    expect(state().reading!.cents, closeTo(-47.9, 1));
+    expect(state().measure, isNotNull);
+    fakes.microphone.silence();
+    expect(state().reading, isNull);
+    expect(state().measure, isNull);
+  });
+
+  test('silence does not make a string tuned', () async {
+    await tuner().start();
+    // In tune, but not for long enough.
+    fakes.microphone.hear(pluck(110, length: 4096 + 6 * 1024));
+    expect(state().reading!.inTune, isTrue);
+    fakes.microphone.silence();
+    expect(state().tuned, isEmpty);
+  });
+
+  test('the figures change a few times a second only', () async {
+    await tuner().start();
+    final figures = <double>{};
+    final needle = <double>{};
+    container.listen(tunerProvider, (_, state) {
+      if (state.measure case final m?) figures.add(m.cents);
+      if (state.reading case final r?) needle.add(r.cents);
+    });
+    final sound = pcm16(pluck(107, length: 2 * testRate, noise: 0.02));
+    for (var i = 0; i < sound.length; i += 2048) {
+      fakes.microphone.controller!.add(
+        Uint8List.sublistView(sound, i, math.min(i + 2048, sound.length)),
+      );
+    }
+    expect(needle.length, greaterThan(3 * figures.length));
+    expect(figures.length, inInclusiveRange(4, 8));
+  });
+
+  test('the advice does not flicker at the limit', () async {
+    await tuner().start();
+    double at(double cents) => 110 * math.pow(2, cents / 1200).toDouble();
+    fakes.microphone.pluckString(at(6));
+    expect(state().reading!.inTune, isFalse);
+    fakes.microphone
+      ..pluckString(at(3))
+      ..pluckString(at(6));
+    expect(state().reading!.inTune, isTrue);
+    fakes.microphone.pluckString(at(9));
+    expect(state().reading!.inTune, isFalse);
   });
 
   test('a chosen string is kept, however far the sound is', () async {

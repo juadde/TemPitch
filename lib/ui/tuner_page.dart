@@ -114,6 +114,7 @@ class _Display extends ConsumerWidget {
     final tuning = ref.watch(selectionProvider).tuning;
     final selected = state.selectedString;
     final reading = state.reading;
+    final measure = state.measure;
     final note = state.playing ??
         reading?.target ??
         (tuning != null && selected != null ? tuning.strings[selected] : null);
@@ -156,7 +157,11 @@ class _Display extends ConsumerWidget {
         ExcludeSemantics(
           child: SizedBox(
             height: gaugeHeight,
-            child: TunerGauge(cents: reading?.cents),
+            child: TunerGauge(
+              cents: reading?.cents,
+              inTune: reading?.inTune ?? false,
+              held: reading?.held ?? false,
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -173,7 +178,7 @@ class _Display extends ConsumerWidget {
         SizedBox(
           height: 24,
           child: Text(
-            reading == null ? '' : _measure(reading),
+            measure == null ? '' : _measure(measure),
             textDirection: TextDirection.ltr,
             key: const Key('measure'),
             style: theme.textTheme.bodyLarge?.copyWith(
