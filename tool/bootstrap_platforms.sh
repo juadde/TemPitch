@@ -124,3 +124,29 @@ flutter_launcher_icons:
     image_path: assets/icon/icon.png
 YAML
 dart run flutter_launcher_icons -f build/launcher_icons.yaml
+
+# Launch screens: the logo in the middle, on the background of the app. The web
+# has its own, with a spinner (tool/web/loading.html). Desktop systems have none.
+if [ -d android ] || [ -d ios ]; then
+  cat > build/native_splash.yaml <<YAML
+flutter_native_splash:
+  android: $(exists android)
+  ios: $(exists ios)
+  web: false
+  color: "#F4FBFA"
+  color_dark: "#0E1415"
+  image: assets/icon/splash.png
+  # Android 12 and later cut the icon to a circle themselves.
+  android_12:
+    color: "#F4FBFA"
+    color_dark: "#0E1415"
+    image: assets/icon/icon_foreground.png
+    icon_background_color: "#00696D"
+    icon_background_color_dark: "#00696D"
+YAML
+  dart run flutter_native_splash:create --path=build/native_splash.yaml
+  if [ -d android ]; then
+    require android/app/src/main/res/values-v31/styles.xml 'windowSplashScreenAnimatedIcon'
+    require android/app/src/main/res/drawable/launch_background.xml '@drawable/splash'
+  fi
+fi

@@ -8,9 +8,11 @@ import 'package:tempitch/app_info.dart';
 
 import 'fakes.dart';
 
-/// The spinner of the web page, shown until Flutter draws the app.
+/// What is shown until Flutter draws the app: the logo, with a spinner on the
+/// web page.
 void main() {
   final page = File('tool/web/loading.html').readAsStringSync();
+  final script = File('tool/bootstrap_platforms.sh').readAsStringSync();
 
   String css(Color color) =>
       '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
@@ -39,6 +41,12 @@ void main() {
         palette,
         contains('--track: ${css(scheme.surfaceContainerHighest)};'),
       );
+      // Android and iOS: once for all versions, once for Android 12.
+      final key = brightness == Brightness.dark ? 'color_dark' : 'color';
+      final colors = RegExp('^ +$key: "(.*)"', multiLine: true)
+          .allMatches(script)
+          .map((match) => match[1]!.toLowerCase());
+      expect(colors, [css(scheme.surface), css(scheme.surface)]);
     }
   });
 
@@ -47,12 +55,24 @@ void main() {
     expect(page, contains('loading.remove()'));
   });
 
+  test('shows the logo', () {
+    // Made by flutter_launcher_icons.
+    expect(page, contains('<img src="icons/Icon-192.png" alt="">'));
+    final images = RegExp(r'^ +image(?:_path)?: (assets/\S+)', multiLine: true)
+        .allMatches(script)
+        .map((match) => match[1]!)
+        .toSet();
+    expect(images, contains('assets/icon/splash.png'));
+    for (final image in images) {
+      expect(File(image).existsSync(), isTrue, reason: image);
+    }
+  });
+
   test('has the name of the app for screen readers', () {
     expect(page, contains('role="progressbar" aria-label="$appName"'));
   });
 
   test('is put in the page by the bootstrap script', () {
-    final script = File('tool/bootstrap_platforms.sh').readAsStringSync();
     expect(script, contains('tool/web/loading.html'));
     // The script finds the previous version between these two lines.
     expect(page, startsWith('  <!-- loading: start'));
