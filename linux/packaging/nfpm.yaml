@@ -7,7 +7,8 @@ version_schema: none
 release: ${RELEASE}
 maintainer: juadde <https://github.com/juadde>
 description: |-
-  Tuner for guitar, bass, ukulele, violin and other string instruments.
+  Tuner for guitar, bass, ukulele, violin and other string instruments,
+  with a tuning fork and a metronome.
   Recognizes the string being played, shows how far it is from the right
   note and plays reference notes. No ads, no account, no trackers.
 homepage: https://github.com/juadde/TemPitch

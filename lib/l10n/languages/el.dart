@@ -38,6 +38,15 @@ const el = Translation(
   higher: 'Ψηλότερα',
   license:
       'Ελεύθερο λογισμικό (GNU GPL v3). Χωρίς διαφημίσεις, λογαριασμό ή παρακολούθηση.',
+  tuner: 'Κουρδιστήρι',
+  tuningFork: 'Διαπασών',
+  metronome: 'Μετρονόμος',
+  play: 'Αναπαραγωγή',
+  octave: 'Οκτάβα',
+  beatsPerBar: 'Χτύποι ανά μέτρο',
+  clicksPerBeat: 'Κλικ ανά χτύπο',
+  accentFirst: 'Τονισμός του πρώτου χτύπου',
+  tapTempo: 'Χτυπήστε το τέμπο',
   instruments: {
     InstrumentId.chromatic: 'Χρωματικό (κάθε νότα)',
     InstrumentId.guitar: 'Κιθάρα',

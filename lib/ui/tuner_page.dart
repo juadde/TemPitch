@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../audio/microphone.dart';
 import '../l10n/app_strings.dart';
@@ -12,113 +11,36 @@ import '../state/settings.dart';
 import '../state/tuner.dart';
 import 'gauge.dart';
 import 'instrument_sheet.dart';
-import 'settings_sheet.dart';
+import 'page_body.dart';
 
-/// Keeps the screen on or lets it turn off.
-final keepAwakeProvider = Provider<Future<void> Function(bool)>(
-  (ref) => (on) => WakelockPlus.toggle(enable: on),
-);
+class TunerPage extends ConsumerWidget {
+  const TunerPage({super.key, required this.settings});
 
-class TunerPage extends ConsumerStatefulWidget {
-  const TunerPage({super.key});
+  /// Button of the app bar.
+  final Widget settings;
 
   @override
-  ConsumerState<TunerPage> createState() => _TunerPageState();
-}
-
-class _TunerPageState extends ConsumerState<TunerPage> {
-  late final AppLifecycleListener _lifecycle;
-  bool _resume = false;
-
-  TunerController get _tuner => ref.read(tunerProvider.notifier);
-
-  @override
-  void initState() {
-    super.initState();
-    _lifecycle = AppLifecycleListener(
-      // No microphone in the background: the user cannot see it is on.
-      onHide: () => _resume = _tuner.suspend(),
-      onShow: () {
-        if (_resume) _tuner.start();
-        _resume = false;
-      },
-    );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _tuner.startIfAllowed();
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(tunerProvider.select((s) => s.tuned.length), (before, now) {
+      if (now > (before ?? 0)) HapticFeedback.mediumImpact().ignore();
     });
-  }
-
-  @override
-  void dispose() {
-    _lifecycle.dispose();
-    super.dispose();
-  }
-
-  void _onTunerChanged(TunerState? before, TunerState now) {
-    final listening = now.status == TunerStatus.listening;
-    if ((before?.status == TunerStatus.listening) != listening) {
-      // Not available everywhere: the tuner works without it.
-      ref.read(keepAwakeProvider)(listening).ignore();
-    }
-    if (now.tuned.length > (before?.tuned.length ?? 0)) {
-      HapticFeedback.mediumImpact().ignore();
-    }
-    if (now.toneFailed && before?.toneFailed != true) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppStrings.of(context).text.toneFailed)),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    ref.listen(tunerProvider, _onTunerChanged);
-    final strings = AppStrings.of(context);
-    final text = strings.text;
     final (:instrument, :tuning) = ref.watch(selectionProvider);
     return Scaffold(
       appBar: AppBar(
         title: _InstrumentButton(instrument: instrument, tuning: tuning),
         titleSpacing: 8,
-        actions: [
-          IconButton(
-            key: const Key('settings'),
-            icon: const Icon(Icons.tune),
-            tooltip: text.settings,
-            onPressed: () => showSettingsSheet(context),
-          ),
-        ],
+        actions: [settings],
       ),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, box) => SingleChildScrollView(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: 560,
-                  minHeight: box.maxHeight,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _Display(
-                        gaugeHeight: (box.maxHeight * 0.32).clamp(110, 260),
-                      ),
-                      if (tuning != null) ...[
-                        const SizedBox(height: 16),
-                        _Strings(notes: tuning.strings),
-                      ],
-                      const SizedBox(height: 16),
-                      const _Controls(),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
+      body: PageBody(
+        children: (height) => [
+          _Display(gaugeHeight: (height * 0.32).clamp(110, 260)),
+          if (tuning != null) ...[
+            const SizedBox(height: 16),
+            _Strings(notes: tuning.strings),
+          ],
+          const SizedBox(height: 16),
+          const _Controls(),
+        ],
       ),
     );
   }

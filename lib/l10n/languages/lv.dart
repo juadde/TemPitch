@@ -36,6 +36,15 @@ const lv = Translation(
   higher: 'Augstāk',
   license:
       'Brīvā programmatūra (GNU GPL v3). Bez reklāmām, konta un izsekošanas.',
+  tuner: 'Skaņotājs',
+  tuningFork: 'Kamertonis',
+  metronome: 'Metronoms',
+  play: 'Atskaņot',
+  octave: 'Oktāva',
+  beatsPerBar: 'Sitieni taktī',
+  clicksPerBeat: 'Klikšķi sitienā',
+  accentFirst: 'Uzsvērt pirmo sitienu',
+  tapTempo: 'Piesist tempu',
   instruments: {
     InstrumentId.chromatic: 'Hromatisks (jebkura nots)',
     InstrumentId.guitar: 'Ģitāra',

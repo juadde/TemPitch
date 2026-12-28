@@ -36,6 +36,15 @@ const gl = Translation(
   higher: 'Subir',
   license:
       'Software libre (GNU GPL v3). Sen anuncios, sen conta, sen rastrexadores.',
+  tuner: 'Afinador',
+  tuningFork: 'Diapasón',
+  metronome: 'Metrónomo',
+  play: 'Reproducir',
+  octave: 'Oitava',
+  beatsPerBar: 'Tempos por compás',
+  clicksPerBeat: 'Clics por tempo',
+  accentFirst: 'Acentuar o primeiro tempo',
+  tapTempo: 'Marcar o tempo',
   instruments: {
     InstrumentId.chromatic: 'Cromático (calquera nota)',
     InstrumentId.guitar: 'Guitarra',

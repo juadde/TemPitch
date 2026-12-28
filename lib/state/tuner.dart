@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../audio/loop_player.dart';
 import '../audio/microphone.dart';
 import '../audio/pitch_detector.dart';
 import '../audio/pitch_tracker.dart';
-import '../audio/tone_player.dart';
+import '../audio/tone.dart';
 import '../music/note.dart';
 import 'settings.dart';
 
@@ -16,11 +17,8 @@ final microphoneProvider = Provider<Microphone>((ref) {
   return microphone;
 });
 
-final tonePlayerProvider = Provider<TonePlayer>((ref) {
-  final player = SoLoudTonePlayer();
-  ref.onDispose(player.dispose);
-  return player;
-});
+/// Plays the reference notes, those of the tuning fork too.
+final tonePlayerProvider = Provider<LoopPlayer>((ref) => SoLoudLoopPlayer());
 
 /// Samples to analyse at once: the lowest strings (bass, double bass) last
 /// longer per period and need twice as many.
@@ -263,7 +261,9 @@ class TunerController extends Notifier<TunerState> {
     state = state.copyWith(playing: () => note, toneFailed: false);
     final a4 = ref.read(a4Provider).toDouble();
     try {
-      await ref.read(tonePlayerProvider).play(note.frequency(a4: a4));
+      await ref
+          .read(tonePlayerProvider)
+          .play(toneWav(note.frequency(a4: a4)));
     } catch (error) {
       debugPrint('Reference note: $error');
       if (!ref.mounted) return;

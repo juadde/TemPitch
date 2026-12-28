@@ -36,6 +36,15 @@ const it = Translation(
   higher: 'Alza',
   license:
       'Software libero (GNU GPL v3). Senza pubblicità, account o tracciamento.',
+  tuner: 'Accordatore',
+  tuningFork: 'Diapason',
+  metronome: 'Metronomo',
+  play: 'Suona',
+  octave: 'Ottava',
+  beatsPerBar: 'Tempi per battuta',
+  clicksPerBeat: 'Clic per tempo',
+  accentFirst: 'Accenta il primo tempo',
+  tapTempo: 'Batti il tempo',
   instruments: {
     InstrumentId.chromatic: 'Cromatico (tutte le note)',
     InstrumentId.guitar: 'Chitarra',

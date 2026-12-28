@@ -36,6 +36,15 @@ const ro = Translation(
   higher: 'Ridică',
   license:
       'Software liber (GNU GPL v3). Fără reclame, fără cont, fără urmărire.',
+  tuner: 'Acordor',
+  tuningFork: 'Diapazon',
+  metronome: 'Metronom',
+  play: 'Redă',
+  octave: 'Octavă',
+  beatsPerBar: 'Timpi pe măsură',
+  clicksPerBeat: 'Clicuri pe timp',
+  accentFirst: 'Accentuează primul timp',
+  tapTempo: 'Bate tempoul',
   instruments: {
     InstrumentId.chromatic: 'Cromatic (orice notă)',
     InstrumentId.guitar: 'Chitară',

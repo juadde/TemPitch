@@ -35,6 +35,15 @@ const vi = Translation(
   higher: 'Tăng',
   license:
       'Phần mềm tự do (GNU GPL v3). Không quảng cáo, tài khoản hay theo dõi.',
+  tuner: 'Lên dây',
+  tuningFork: 'Âm thoa',
+  metronome: 'Máy đếm nhịp',
+  play: 'Phát',
+  octave: 'Quãng tám',
+  beatsPerBar: 'Số phách mỗi ô nhịp',
+  clicksPerBeat: 'Số tiếng mỗi phách',
+  accentFirst: 'Nhấn phách đầu',
+  tapTempo: 'Gõ nhịp',
   instruments: {
     InstrumentId.chromatic: 'Bán cung (mọi nốt)',
     InstrumentId.guitar: 'Guitar',

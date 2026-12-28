@@ -36,6 +36,15 @@ const id = Translation(
   higher: 'Naikkan',
   license:
       'Perangkat lunak bebas (GNU GPL v3). Tanpa iklan, akun, atau pelacak.',
+  tuner: 'Penala',
+  tuningFork: 'Garpu tala',
+  metronome: 'Metronom',
+  play: 'Putar',
+  octave: 'Oktaf',
+  beatsPerBar: 'Ketukan per birama',
+  clicksPerBeat: 'Klik per ketukan',
+  accentFirst: 'Tekankan ketukan pertama',
+  tapTempo: 'Ketuk tempo',
   instruments: {
     InstrumentId.chromatic: 'Kromatik (semua nada)',
     InstrumentId.guitar: 'Gitar',

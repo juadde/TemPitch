@@ -170,10 +170,10 @@ void main() {
   group('reference note', () {
     test('plays the first string, then the chosen one', () async {
       await tuner().toggleTone();
-      expect(fakes.player.playing, closeTo(82.407, 0.001));
+      expect(fakes.player.playing, closeTo(82.407, 0.05));
       expect(state().selectedString, 0);
       await tuner().selectString(1);
-      expect(fakes.player.playing, closeTo(110, 0.001));
+      expect(fakes.player.playing, closeTo(110, 0.05));
       await tuner().toggleTone();
       expect(fakes.player.playing, isNull);
       expect(state().playing, isNull);
@@ -184,9 +184,9 @@ void main() {
     test('is A4 for the chromatic tuner, at the chosen pitch', () async {
       await setUpWith({'instrument': 'chromatic', 'a4': 442});
       await tuner().toggleTone();
-      expect(fakes.player.playing, 442);
+      expect(fakes.player.playing, closeTo(442, 0.05));
       container.read(a4Provider.notifier).set(443);
-      expect(fakes.player.playing, 443);
+      expect(fakes.player.playing, closeTo(443, 0.05));
     });
 
     test('the tuner does not listen to itself, then resumes', () async {

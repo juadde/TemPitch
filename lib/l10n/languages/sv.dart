@@ -36,6 +36,15 @@ const sv = Translation(
   higher: 'Högre',
   license:
       'Fri programvara (GNU GPL v3). Inga annonser, inget konto, ingen spårning.',
+  tuner: 'Stämapparat',
+  tuningFork: 'Stämgaffel',
+  metronome: 'Metronom',
+  play: 'Spela',
+  octave: 'Oktav',
+  beatsPerBar: 'Slag per takt',
+  clicksPerBeat: 'Klick per slag',
+  accentFirst: 'Betona första slaget',
+  tapTempo: 'Slå takten',
   instruments: {
     InstrumentId.chromatic: 'Kromatisk (alla toner)',
     InstrumentId.guitar: 'Gitarr',

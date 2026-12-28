@@ -36,6 +36,15 @@ const ca = Translation(
   higher: 'Apuja',
   license:
       'Programari lliure (GNU GPL v3). Sense anuncis, sense compte, sense rastrejadors.',
+  tuner: 'Afinador',
+  tuningFork: 'Diapasó',
+  metronome: 'Metrònom',
+  play: 'Reprodueix',
+  octave: 'Octava',
+  beatsPerBar: 'Temps per compàs',
+  clicksPerBeat: 'Clics per temps',
+  accentFirst: 'Accentua el primer temps',
+  tapTempo: 'Marca el tempo',
   instruments: {
     InstrumentId.chromatic: 'Cromàtic (qualsevol nota)',
     InstrumentId.guitar: 'Guitarra',

@@ -37,6 +37,15 @@ const nl = Translation(
   higher: 'Hoger',
   license:
       'Vrije software (GNU GPL v3). Geen advertenties, account of trackers.',
+  tuner: 'Stemapparaat',
+  tuningFork: 'Stemvork',
+  metronome: 'Metronoom',
+  play: 'Afspelen',
+  octave: 'Octaaf',
+  beatsPerBar: 'Tellen per maat',
+  clicksPerBeat: 'Klikken per tel',
+  accentFirst: 'Accent op de eerste tel',
+  tapTempo: 'Tik het tempo',
   instruments: {
     InstrumentId.chromatic: 'Chromatisch (elke noot)',
     InstrumentId.guitar: 'Gitaar',

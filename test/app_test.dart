@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempitch/app.dart';
 import 'package:tempitch/audio/microphone.dart';
 import 'package:tempitch/l10n/app_strings.dart';
+import 'package:tempitch/ui/metronome_page.dart';
 
 import 'fakes.dart';
 
@@ -27,11 +29,23 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> tap(WidgetTester tester, String key) async {
+  Future<void> tap(
+    WidgetTester tester,
+    String key, {
+    bool settle = true,
+  }) async {
     await tester.ensureVisible(find.byKey(Key(key)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key(key)));
-    await tester.pumpAndSettle();
+    settle ? await tester.pumpAndSettle() : await tester.pump();
+  }
+
+  /// A tap while the metronome plays: its dots never settle.
+  Future<void> press(WidgetTester tester, String key) async {
+    await tester.ensureVisible(find.byKey(Key(key)));
+    await tester.pump();
+    await tester.tap(find.byKey(Key(key)));
+    await tester.pump(const Duration(milliseconds: 500));
   }
 
   Future<void> scrollTo(WidgetTester tester, String key) =>
@@ -48,7 +62,7 @@ void main() {
         : find.descendant(of: found, matching: find.byType(RichText));
     final widget = tester.widget(text);
     return widget is Text
-        ? widget.data!
+        ? widget.data ?? widget.textSpan!.toPlainText()
         : (widget as RichText).text.toPlainText();
   }
 
@@ -130,9 +144,9 @@ void main() {
     await tap(tester, 'string-2');
     expect(textOf(tester, 'note'), 'D3');
     await tap(tester, 'tone');
-    expect(fakes.player.playing, closeTo(146.832, 0.001));
+    expect(fakes.player.playing, closeTo(146.832, 0.05));
     await tap(tester, 'string-5');
-    expect(fakes.player.playing, closeTo(329.628, 0.001));
+    expect(fakes.player.playing, closeTo(329.628, 0.05));
     await tap(tester, 'tone');
     expect(fakes.player.playing, isNull);
     await tap(tester, 'string-5');
@@ -169,6 +183,7 @@ void main() {
   });
 
   testWidgets('releases the microphone in the background', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     await launch(tester);
     await tap(tester, 'start');
     void go(AppLifecycleState state) =>
@@ -181,6 +196,110 @@ void main() {
     go(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
     expect(fakes.microphone.listening, isTrue);
+
+    // A phone stops the metronome, a computer lets it play.
+    await tap(tester, 'tool-metronome');
+    for (final (platform, plays) in [
+      (TargetPlatform.android, false),
+      (TargetPlatform.windows, true),
+    ]) {
+      debugDefaultTargetPlatformOverride = platform;
+      await press(tester, 'metronome-play');
+      go(AppLifecycleState.inactive);
+      go(AppLifecycleState.hidden);
+      expect(fakes.metronomePlayer.wav != null, plays);
+      go(AppLifecycleState.inactive);
+      go(AppLifecycleState.resumed);
+    }
+    await press(tester, 'metronome-play');
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('only the tool on screen makes or hears sound', (tester) async {
+    await launch(tester);
+    await tap(tester, 'start');
+    await tap(tester, 'tool-tuningFork');
+    expect(fakes.microphone.running, isFalse);
+    await tap(tester, 'fork-play');
+    expect(fakes.player.playing, closeTo(440, 0.05));
+    await tap(tester, 'tool-metronome');
+    expect(fakes.player.wav, isNull);
+    await press(tester, 'metronome-play');
+    expect(fakes.metronomePlayer.wav, isNotNull);
+    await press(tester, 'tool-tuner');
+    await tester.pumpAndSettle();
+    expect(fakes.metronomePlayer.wav, isNull);
+    // It was listening before: it listens again.
+    expect(fakes.microphone.listening, isTrue);
+  });
+
+  testWidgets('tuning fork', (tester) async {
+    await launch(tester);
+    await tap(tester, 'tool-tuningFork');
+    expect(textOf(tester, 'fork-note'), 'A4');
+    expect(textOf(tester, 'fork-frequency'), '440.0 Hz');
+    await tap(tester, 'fork-play');
+    await tap(tester, 'fork-4');
+    expect(textOf(tester, 'fork-note'), 'E4');
+    expect(fakes.player.playing, closeTo(329.63, 0.05));
+    await tap(tester, 'octave-higher');
+    expect(textOf(tester, 'fork-note'), 'E5');
+    await tap(tester, 'a4-higher');
+    expect(textOf(tester, 'fork-frequency'), '660.8 Hz');
+    expect(fakes.player.playing, closeTo(660.75, 0.05));
+    await tap(tester, 'fork-play');
+    expect(fakes.player.wav, isNull);
+  });
+
+  testWidgets('metronome', (tester) async {
+    await launch(tester);
+    await tap(tester, 'tool-metronome');
+    expect(textOf(tester, 'tempo'), '100');
+    expect(textOf(tester, 'marking'), 'BPM · Andante');
+    await tap(tester, 'tempo-higher');
+    expect(textOf(tester, 'tempo'), '101');
+    await tap(tester, 'tempo-lower');
+    await tap(tester, 'beats-lower');
+    expect(textOf(tester, 'beats'), '3');
+    expect(find.byKey(const Key('beat-3')), findsNothing);
+
+    fakes.awake.clear();
+    await press(tester, 'metronome-play');
+    expect(fakes.awake, [true]);
+    // The lit dot follows the sound.
+    for (final (position, dot) in [(0, 0), (700, 1), (1300, 2), (1900, 0)]) {
+      fakes.metronomePlayer.position = Duration(milliseconds: position);
+      await tester.pump(const Duration(milliseconds: 20));
+      await tester.pump();
+      expect(find.byKey(Key('beat-$dot-on')), findsOneWidget);
+    }
+    await press(tester, 'metronome-play');
+    expect(fakes.awake, [true, false]);
+    expect(find.byKey(const Key('beat-0-on')), findsNothing);
+
+    await tester.drag(find.byKey(const Key('tempo-slider')), const Offset(900, 0));
+    await tester.pumpAndSettle();
+    expect(textOf(tester, 'tempo'), '300');
+  });
+
+  testWidgets('taps set the tempo', (tester) async {
+    var now = Duration.zero;
+    fakes = await Fakes.create();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...fakes.overrides,
+          tapClockProvider.overrideWithValue(() => now),
+        ],
+        child: const TemPitchApp(),
+      ),
+    );
+    await tap(tester, 'tool-metronome');
+    for (var i = 0; i < 4; i++) {
+      await tap(tester, 'tap');
+      now += const Duration(milliseconds: 500);
+    }
+    expect(textOf(tester, 'tempo'), '120');
   });
 
   // Every language on a small phone, a phone on its side and a desktop
@@ -210,6 +329,13 @@ void main() {
         await tester.tapAt(const Offset(5, 5));
         await tester.pumpAndSettle();
         await tap(tester, 'instrument');
+        await tester.tapAt(const Offset(5, 5));
+        await tester.pumpAndSettle();
+        await tap(tester, 'tool-tuningFork');
+        await tap(tester, 'fork-play');
+        await tap(tester, 'tool-metronome');
+        await tap(tester, 'metronome-play', settle: false);
+        await tester.pump(const Duration(milliseconds: 300));
       }
     });
   }
@@ -226,6 +352,12 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       expect(find.bySemanticsLabel('A 2, In tune'), findsOneWidget);
+      for (final tool in ['tool-tuningFork', 'tool-metronome']) {
+        await tap(tester, tool);
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      }
     }
     tester.platformDispatcher.clearAllTestValues();
     semantics.dispose();

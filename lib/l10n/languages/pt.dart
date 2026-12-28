@@ -37,6 +37,15 @@ const pt = Translation(
   higher: 'Subir',
   license:
       'Software livre (GNU GPL v3). Sem anúncios, sem conta, sem rastreadores.',
+  tuner: 'Afinador',
+  tuningFork: 'Diapasão',
+  metronome: 'Metrônomo',
+  play: 'Tocar',
+  octave: 'Oitava',
+  beatsPerBar: 'Tempos por compasso',
+  clicksPerBeat: 'Cliques por tempo',
+  accentFirst: 'Acentuar o primeiro tempo',
+  tapTempo: 'Marcar o tempo',
   instruments: {
     InstrumentId.chromatic: 'Cromático (qualquer nota)',
     InstrumentId.guitar: 'Violão / guitarra',

@@ -37,6 +37,15 @@ const uk = Translation(
   higher: 'Вище',
   license:
       'Вільне програмне забезпечення (GNU GPL v3). Без реклами, облікового запису й стеження.',
+  tuner: 'Тюнер',
+  tuningFork: 'Камертон',
+  metronome: 'Метроном',
+  play: 'Грати',
+  octave: 'Октава',
+  beatsPerBar: 'Долей у такті',
+  clicksPerBeat: 'Клацань на долю',
+  accentFirst: 'Акцент на першій долі',
+  tapTempo: 'Настукати темп',
   instruments: {
     InstrumentId.chromatic: 'Хроматичний (будь-яка нота)',
     InstrumentId.guitar: 'Гітара',
