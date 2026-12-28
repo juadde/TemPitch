@@ -72,6 +72,8 @@ jobs:
       # Covered lines per file, least covered first, in the job summary.
       - name: Test coverage
         run: python3 tool/coverage_summary.py coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
+      - name: Store listing
+        run: python3 tool/check_store_listing.py
       - name: Unit tests of the tool scripts
         run: python3 -m unittest discover -s tool/tests -v
       # Fails when a Dart package is below its newest usable version (raise

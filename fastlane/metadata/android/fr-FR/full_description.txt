@@ -1,0 +1,37 @@
+TemPitch est un accordeur gratuit pour guitare, basse, ukulélé, violon et autres instruments à cordes, avec une bibliothèque d'accords, un diapason et un métronome. Sans publicité, sans compte, sans traceur.
+
+ACCORDEUR
+Jouez une corde : TemPitch la reconnaît et vous dit s'il faut la tendre ou la détendre. Vous pouvez aussi choisir une corde à la main, ou écouter sa note de référence pour accorder à l'oreille.
+
+12 INSTRUMENTS ET UN MODE CHROMATIQUE
+• Guitare 6 et 7 cordes
+• Basse 4 et 5 cordes
+• Ukulélé et ukulélé baryton
+• Violon, alto, violoncelle et contrebasse
+• Mandoline et banjo 5 cordes
+• Mode chromatique pour tout autre instrument
+
+ACCORDAGES ALTERNATIFS
+Drop D, Drop C, DADGAD, Open G, Open D, Open E, un demi-ton ou un ton plus bas, ukulélé avec sol grave, et d'autres.
+
+BIBLIOTHÈQUE D'ACCORDS
+20 types d'accords sur chaque fondamentale pour guitare, ukulélé, mandoline et banjo, dans tous les accordages. Voyez plusieurs positions et les doigts à utiliser, écoutez l'accord et gardez vos favoris.
+
+DIAPASON
+Toutes les notes, du do3 au si6 (notation internationale).
+
+MÉTRONOME
+De 30 à 300 battements par minute, avec le nombre de temps par mesure, jusqu'à 4 clics par temps, l'accent sur le premier temps et le tempo au doigt.
+
+À VOTRE MAIN
+• La du diapason réglable de 415 à 466 Hz
+• Aiguille lente, normale ou rapide
+• Notes comme vous les écrivez : do ré mi, C D E ou noms allemands avec H
+• 44 langues
+• Thèmes clair et sombre
+
+PRIVÉ
+Le microphone sert uniquement à trouver la note. Le son est analysé sur votre appareil, jamais enregistré ni envoyé. L'application fonctionne hors ligne.
+
+LOGICIEL LIBRE
+TemPitch est open source, sous licence GNU GPL v3 : https://github.com/juadde/TemPitch

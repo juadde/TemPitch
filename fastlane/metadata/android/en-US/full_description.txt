@@ -1,0 +1,37 @@
+TemPitch is a free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome. No ads, no account, no trackers.
+
+TUNER
+Play a string: TemPitch recognizes it and tells you whether to tighten or loosen it. You can also choose a string by hand, or listen to its reference note to tune by ear.
+
+12 INSTRUMENTS AND A CHROMATIC MODE
+• 6 and 7-string guitar
+• 4 and 5-string bass
+• Ukulele and baritone ukulele
+• Violin, viola, cello and double bass
+• Mandolin and 5-string banjo
+• Chromatic mode for any other instrument
+
+ALTERNATE TUNINGS
+Drop D, Drop C, DADGAD, Open G, Open D, Open E, half or whole step down, low G ukulele and more.
+
+CHORD LIBRARY
+20 kinds of chords on every root for guitar, ukulele, mandolin and banjo, in every tuning. See several positions and the fingers to use, listen to the chord, and keep your favorites.
+
+TUNING FORK
+Any note from C3 to B6.
+
+METRONOME
+From 30 to 300 beats per minute, with beats per bar, up to 4 clicks per beat, an accent on the first beat and tap tempo.
+
+MADE FOR YOU
+• Pitch of A4 from 415 to 466 Hz
+• Slow, normal or fast needle
+• Notes as you write them: C D E, Do Re Mi, or the German names with H
+• 44 languages
+• Light and dark themes
+
+PRIVATE
+The microphone is only used to find the note. The sound is analyzed on your device, and never recorded or sent. The app works offline.
+
+FREE SOFTWARE
+TemPitch is open source, under the GNU GPL v3 license: https://github.com/juadde/TemPitch
