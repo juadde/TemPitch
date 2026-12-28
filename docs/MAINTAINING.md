@@ -68,6 +68,10 @@ Add its id and notes in `lib/music/instruments.dart`, its name in every file of 
 
 Copy `lib/l10n/languages/en.dart`, translate it, and list it in `lib/l10n/app_strings.dart`. The app does not compile when a text is missing, and the tests check that every language fits on small screens. Corrections by native speakers are welcome.
 
+### Loading spinner
+
+The browser downloads the app before Flutter can draw anything. Until the first frame, the page shows the spinner of `tool/web/loading.html`, which `tool/bootstrap_platforms.sh` puts in `web/index.html`. Its colors are those of the theme, checked by `test/web_loading_test.dart`. After a change: `make setup`.
+
 ### Icon
 
 Drawn in `assets/icon/*.svg`. After a change:
