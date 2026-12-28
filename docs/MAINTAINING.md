@@ -56,6 +56,10 @@ The `android/`, `ios/`, `linux/runner/`, `macos/`, `web/` and `windows/` folders
 
 `PitchDetector` applies the McLeod pitch method: it measures the period of the wave with an autocorrelation, not the loudest frequency, so low strings are found even when a small microphone misses their fundamental. `PitchTracker` cuts the microphone stream into overlapping windows (4096 samples, 8192 for the bass and the double bass) and takes the median of the last five pitches. `PitchSmoother` then calms the value for the eye: small wobbles are averaged out, the peg is followed faster, and the last value stays two seconds after the sound. How fast is a setting (`NeedleSpeed`). The figures change about three times a second. The tests play every string of every tuning to it, in tune and out of tune, and accept an error of 1 cent.
 
+### Web app on the iPhone
+
+`tool/web/audio.js` asks WebKit for the sound of a media player, which the silent mode does not mute (and which pauses the music of other apps), and wakes the sound at each tap after an interruption. The bars of the browser take a lot of height: `test/layout_test.dart` checks that the main buttons stay in sight.
+
 ### How the metronome keeps time
 
 `barWav` computes a whole bar, with each click on its sample, and the audio engine repeats it. No timer decides when a click sounds, so a busy device cannot make it late. The dots on the screen follow the position of the player.

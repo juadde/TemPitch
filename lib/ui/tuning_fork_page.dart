@@ -107,15 +107,14 @@ class TuningForkPage extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const A4Stepper(),
-          const SizedBox(height: 16),
-          PlayButton(
-            key: const Key('fork-play'),
-            playing: state.playing,
-            playLabel: text.play,
-            stopLabel: text.stop,
-            onPressed: controller.toggle,
-          ),
         ],
+        footer: PlayButton(
+          key: const Key('fork-play'),
+          playing: state.playing,
+          playLabel: text.play,
+          stopLabel: text.stop,
+          onPressed: controller.toggle,
+        ),
       ),
     );
   }

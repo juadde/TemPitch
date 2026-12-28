@@ -104,28 +104,27 @@ class MetronomePage extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              PlayButton(
-                key: const Key('metronome-play'),
-                playing: playing,
-                playLabel: text.play,
-                stopLabel: text.stop,
-                onPressed: controller.toggle,
-              ),
-              OutlinedButton.icon(
-                key: const Key('tap'),
-                icon: const Icon(Icons.touch_app),
-                label: Text(text.tapTempo),
-                onPressed: () => controller.tap(ref.read(tapClockProvider)()),
-              ),
-            ],
-          ),
         ],
+        footer: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12,
+          runSpacing: 12,
+          children: [
+            PlayButton(
+              key: const Key('metronome-play'),
+              playing: playing,
+              playLabel: text.play,
+              stopLabel: text.stop,
+              onPressed: controller.toggle,
+            ),
+            OutlinedButton.icon(
+              key: const Key('tap'),
+              icon: const Icon(Icons.touch_app),
+              label: Text(text.tapTempo),
+              onPressed: () => controller.tap(ref.read(tapClockProvider)()),
+            ),
+          ],
+        ),
       ),
     );
   }

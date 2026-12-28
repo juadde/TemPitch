@@ -11,14 +11,18 @@ class TemPitchApp extends ConsumerWidget {
 
   static const _seed = Color(0xFF00696D);
 
+  /// The same on every device: iOS would center the choice of the instrument.
+  static const _appBar = AppBarThemeData(centerTitle: false);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       title: appName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: _seed),
+      theme: ThemeData(colorSchemeSeed: _seed, appBarTheme: _appBar),
       darkTheme: ThemeData(
         colorSchemeSeed: _seed,
+        appBarTheme: _appBar,
         brightness: Brightness.dark,
       ),
       // Null follows the device language.

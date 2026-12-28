@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../audio/microphone.dart';
 import '../l10n/app_strings.dart';
+import '../music/instruments.dart';
 import '../music/note.dart';
 import '../state/settings.dart';
 import '../state/tuner.dart';
@@ -30,26 +33,104 @@ class TunerPage extends ConsumerWidget {
         titleSpacing: 8,
         actions: [settings],
       ),
-      body: PageBody(
-        children: (height) => [
-          _Display(gaugeHeight: (height * 0.32).clamp(110, 260)),
-          if (tuning != null) ...[
-            const SizedBox(height: 16),
-            _Strings(notes: tuning.strings),
-          ],
-          const SizedBox(height: 16),
-          const _Controls(),
-        ],
+      body: PageFrame(
+        footer: const _Controls(),
+        child: _Body(tuning: tuning),
       ),
     );
   }
 }
 
-/// Dial, note and advice.
-class _Display extends ConsumerWidget {
-  const _Display({required this.gaugeHeight});
+/// The dial takes the height left by the rest, so that everything is in
+/// sight without scrolling, even between the bars of a browser. What still
+/// does not fit scrolls under it.
+class _Body extends StatelessWidget {
+  const _Body({required this.tuning});
 
-  final double gaugeHeight;
+  final Tuning? tuning;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final height = box.maxHeight;
+          final rest = SingleChildScrollView(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Column(
+                    children: [
+                      _Display(adviceHeight: height < 460 ? 48 : 72),
+                      if (tuning case final tuning?) ...[
+                        const SizedBox(height: 16),
+                        _Strings(notes: tuning.strings),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+          // A phone on its side: no height to share.
+          if (height < 300 && box.maxWidth > 2 * height) {
+            return Row(
+              children: [
+                const Expanded(child: _Gauge()),
+                Expanded(child: rest),
+              ],
+            );
+          }
+          const smallest = 110.0;
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: 560,
+                    maxHeight: (height * 0.38).clamp(smallest, 260),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: _Gauge(),
+                  ),
+                ),
+              ),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: math.max(0, height - smallest),
+                ),
+                child: rest,
+              ),
+            ],
+          );
+        },
+      );
+}
+
+class _Gauge extends ConsumerWidget {
+  const _Gauge();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final reading = ref.watch(tunerProvider.select((s) => s.reading));
+    return ExcludeSemantics(
+      child: TunerGauge(
+        cents: reading?.cents,
+        inTune: reading?.inTune ?? false,
+        held: reading?.held ?? false,
+      ),
+    );
+  }
+}
+
+/// Note and advice.
+class _Display extends ConsumerWidget {
+  const _Display({required this.adviceHeight});
+
+  /// At least.
+  final double adviceHeight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -101,16 +182,6 @@ class _Display extends ConsumerWidget {
 
     return Column(
       children: [
-        ExcludeSemantics(
-          child: SizedBox(
-            height: gaugeHeight,
-            child: TunerGauge(
-              cents: reading?.cents,
-              inTune: reading?.inTune ?? false,
-              held: reading?.held ?? false,
-            ),
-          ),
-        ),
         const SizedBox(height: 8),
         Semantics(
           label: note == null ? null : '$name ${note.octave}',
@@ -136,8 +207,7 @@ class _Display extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         ConstrainedBox(
-          // The buttons below stay in place when the text changes.
-          constraints: const BoxConstraints(minHeight: 72),
+          constraints: BoxConstraints(minHeight: adviceHeight),
           child: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,
