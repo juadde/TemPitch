@@ -55,7 +55,8 @@ class FakeMicrophone implements Microphone {
   void pluckString(double frequency) =>
       hear(pluck(frequency, length: sampleRate, rate: sampleRate));
 
-  void silence() => hear(Float64List(sampleRate));
+  /// Long enough for the last reading to go away.
+  void silence() => hear(Float64List(3 * sampleRate));
 }
 
 /// Keeps the sound it is given, to look into it.

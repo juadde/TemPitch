@@ -12,10 +12,20 @@ Color inTuneColor(Brightness brightness) => brightness == Brightness.dark
 /// Half dial from -50 to +50 cents. The needle glides from one reading to
 /// the next, and rests in the middle, faded, when nothing is played.
 class TunerGauge extends StatelessWidget {
-  const TunerGauge({super.key, required this.cents});
+  const TunerGauge({
+    super.key,
+    required this.cents,
+    required this.inTune,
+    required this.held,
+  });
 
   /// Null when nothing is played.
   final double? cents;
+
+  final bool inTune;
+
+  /// The sound is over: the needle stays, faded.
+  final bool held;
 
   static const range = 50.0;
 
@@ -25,13 +35,13 @@ class TunerGauge extends StatelessWidget {
     final value = cents;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: (value ?? 0).clamp(-range, range)),
-      duration: const Duration(milliseconds: 120),
+      duration: const Duration(milliseconds: 150),
       builder: (context, position, _) => CustomPaint(
         size: Size.infinite,
         painter: _GaugePainter(
           cents: position,
-          active: value != null,
-          inTune: value != null && value.abs() <= Reading.tolerance,
+          active: value != null && !held,
+          inTune: inTune,
           tick: scheme.onSurfaceVariant,
           track: scheme.surfaceContainerHighest,
           needle: scheme.primary,

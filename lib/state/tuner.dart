@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../audio/loop_player.dart';
 import '../audio/microphone.dart';
 import '../audio/pitch_detector.dart';
+import '../audio/pitch_smoother.dart';
 import '../audio/pitch_tracker.dart';
 import '../audio/tone.dart';
 import '../music/note.dart';
@@ -34,6 +35,8 @@ class Reading {
     required this.frequency,
     required this.target,
     required this.cents,
+    required this.inTune,
+    this.held = false,
     this.string,
   });
 
@@ -49,7 +52,14 @@ class Reading {
   /// Close enough for the ear not to hear the difference.
   static const tolerance = 5.0;
 
-  bool get inTune => cents.abs() <= tolerance;
+  /// Once in tune, a reading stays so until it is this far: the advice does
+  /// not flicker at the limit.
+  static const looseTolerance = 7.0;
+
+  final bool inTune;
+
+  /// The sound is over, this is its last value.
+  final bool held;
 }
 
 @immutable
@@ -58,6 +68,7 @@ class TunerState {
     this.status = TunerStatus.stopped,
     this.problem,
     this.reading,
+    this.measure,
     this.selectedString,
     this.tuned = const {},
     this.playing,
@@ -71,6 +82,10 @@ class TunerState {
 
   /// Null when nothing is played.
   final Reading? reading;
+
+  /// [reading] as shown in figures: it changes a few times a second only, to
+  /// be readable.
+  final Reading? measure;
 
   /// String chosen by hand; null to recognise the one being played.
   final int? selectedString;
@@ -88,6 +103,7 @@ class TunerState {
     TunerStatus? status,
     MicrophoneProblem? Function()? problem,
     Reading? Function()? reading,
+    Reading? measure,
     int? Function()? selectedString,
     Set<int>? tuned,
     Note? Function()? playing,
@@ -97,6 +113,10 @@ class TunerState {
         status: status ?? this.status,
         problem: problem != null ? problem() : this.problem,
         reading: reading != null ? reading() : this.reading,
+        // Never shown without a reading.
+        measure: reading != null && reading() == null
+            ? null
+            : measure ?? this.measure,
         selectedString:
             selectedString != null ? selectedString() : this.selectedString,
         tuned: tuned ?? this.tuned,
@@ -113,11 +133,18 @@ class TunerController extends Notifier<TunerState> {
   /// second).
   static const _steadyReadings = 12;
 
+  /// Readings between two changes of the figures (about a third of a second).
+  static const _measureReadings = 14;
+
+  static const _hopSize = 1024;
+
   StreamSubscription<Uint8List>? _subscription;
   PitchTracker? _tracker;
+  PitchSmoother? _smoother;
   int _trackerRate = 0;
   int _steady = 0;
   int? _steadyString;
+  int _sinceMeasure = 0;
 
   /// Last start or stop asked for: a slower, older one gives up.
   int _request = 0;
@@ -319,33 +346,60 @@ class TunerController extends Notifier<TunerState> {
           windowSize: windowSizeFor(_strings),
         ),
         // Same pace, about 40 readings a second, whatever the window.
-        hopSize: 1024,
+        hopSize: _hopSize,
       );
+      _smoother = PitchSmoother(interval: _hopSize / rate);
     }
     final pitches = tracker.add(bytes);
     if (pitches.isEmpty) return;
     var tuned = state.tuned;
-    Reading? reading;
+    var reading = state.reading;
+    var measure = state.measure;
+    final smoother = _smoother!;
     for (final pitch in pitches) {
-      reading = pitch == null ? null : _read(pitch.frequency);
+      final frequency = smoother.add(pitch?.frequency);
+      reading = frequency == null
+          ? null
+          : _read(frequency, before: reading, held: smoother.holding);
+      _sinceMeasure++;
+      // Another note shows its figures at once.
+      if (reading != null &&
+          (measure == null ||
+              reading.target != measure.target ||
+              _sinceMeasure >= _measureReadings)) {
+        measure = reading;
+        _sinceMeasure = 0;
+      }
       final string = _steadyStringAfter(reading);
       if (string != null && !tuned.contains(string)) {
         tuned = {...tuned, string};
       }
     }
-    state = state.copyWith(reading: () => reading, tuned: tuned);
+    state = state.copyWith(
+      reading: () => reading,
+      measure: measure,
+      tuned: tuned,
+    );
   }
 
-  Reading _read(double frequency) {
+  Reading _read(double frequency, {Reading? before, required bool held}) {
+    Reading reading(Note target, double cents, [int? string]) => Reading(
+          frequency: frequency,
+          target: target,
+          cents: cents,
+          inTune: cents.abs() <=
+              (before != null && before.inTune && before.target == target
+                  ? Reading.looseTolerance
+                  : Reading.tolerance),
+          held: held,
+          string: string,
+        );
+
     final a4 = ref.read(a4Provider).toDouble();
     final strings = _strings;
     if (strings.isEmpty) {
       final note = Note.nearest(frequency, a4: a4);
-      return Reading(
-        frequency: frequency,
-        target: note,
-        cents: note.centsFrom(frequency, a4: a4),
-      );
+      return reading(note, note.centsFrom(frequency, a4: a4));
     }
     var best = state.selectedString ?? 0;
     if (state.selectedString == null) {
@@ -356,18 +410,19 @@ class TunerController extends Notifier<TunerState> {
         }
       }
     }
-    return Reading(
-      frequency: frequency,
-      target: strings[best],
-      cents: strings[best].centsFrom(frequency, a4: a4),
-      string: best,
+    return reading(
+      strings[best],
+      strings[best].centsFrom(frequency, a4: a4),
+      best,
     );
   }
 
   /// The string of [reading] once it stayed in tune long enough.
   int? _steadyStringAfter(Reading? reading) {
     final string = reading?.string;
-    if (string == null || !reading!.inTune) {
+    if (string == null ||
+        reading!.held ||
+        reading.cents.abs() > Reading.tolerance) {
       _resetSteady();
       return null;
     }

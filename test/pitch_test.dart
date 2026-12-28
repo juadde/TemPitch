@@ -139,6 +139,17 @@ void main() {
       }
     });
 
+    test('a short wrong value is never shown', () {
+      final t = tracker()..add(pcm16(pluck(110, length: 20000)));
+      final heard = [
+        ...t.add(pcm16(pluck(300, length: 2500))),
+        ...t.add(pcm16(pluck(110, length: 20000))),
+      ];
+      for (final pitch in heard) {
+        expect(cents(pitch!.frequency, 110).abs(), lessThan(40));
+      }
+    });
+
     test('forgets the note once it stops', () {
       final t = tracker();
       expect(t.add(pcm16(pluck(110, length: 20000))).last, isNotNull);
