@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const nb = Translation(
+  languageName: 'Norsk bokmål',
+  naming: NoteNaming.german,
+  start: 'Begynn å stemme',
+  stop: 'Stopp',
+  playString: 'Spill på en streng',
+  playNote: 'Spill en tone',
+  microphoneUse:
+      'Mikrofonen brukes bare til å kjenne igjen tonen. Ingenting tas opp eller sendes.',
+  inTune: 'Stemt',
+  tooLow: 'For lavt: stram',
+  tooHigh: 'For høyt: løsne',
+  allTuned: 'Alle strengene er stemt',
+  auto: 'Auto',
+  autoHint: 'Kjenn igjen strengen som spilles',
+  referenceTone: 'Referansetone',
+  stopTone: 'Stopp tonen',
+  toneFailed: 'Tonen kan ikke spilles av. Kontroller lydutgangen.',
+  microphoneDenied:
+      'Tillat mikrofonen i innstillingene på enheten eller i nettleseren, og prøv igjen.',
+  microphoneUnavailable:
+      'Ingen lyd fra mikrofonen. Kontroller at den er koblet til.',
+  instrument: 'Instrument',
+  tuning: 'Stemming',
+  settings: 'Innstillinger',
+  language: 'Språk',
+  deviceLanguage: 'Enhetens språk',
+  noteNames: 'Tonenavn',
+  byLanguage: 'Etter språket',
+  referencePitch: 'Frekvens for A4',
+  lower: 'Lavere',
+  higher: 'Høyere',
+  license: 'Fri programvare (GNU GPL v3). Ingen reklame, konto eller sporing.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromatisk (alle toner)',
+    InstrumentId.guitar: 'Gitar',
+    InstrumentId.guitar7: '7-strengs gitar',
+    InstrumentId.bass: 'Bass',
+    InstrumentId.bass5: '5-strengs bass',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Barytonukulele',
+    InstrumentId.violin: 'Fiolin',
+    InstrumentId.viola: 'Bratsj',
+    InstrumentId.cello: 'Cello',
+    InstrumentId.doubleBass: 'Kontrabass',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: '5-strengs banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Standard',
+    TuningId.halfStepDown: 'En halv tone ned',
+    TuningId.wholeStepDown: 'En hel tone ned',
+    TuningId.lowG: 'Lav G',
+    TuningId.dTuning: 'D-stemming',
+    TuningId.solo: 'Solo',
+  },
+);

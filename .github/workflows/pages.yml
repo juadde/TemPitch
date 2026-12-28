@@ -1,0 +1,67 @@
+name: GitHub Pages
+
+# Puts together and deploys the site from the web app of the GitHub releases,
+# without building anything:
+#
+#   /TemPitch/        stable
+#   /TemPitch/rc/     open tests
+#   /TemPitch/beta/   closed tests
+#   /TemPitch/alpha/  nightly
+#
+# Each address serves the newest release of its level or of a higher one; a
+# level nothing reached yet serves the newest release of all.
+#
+# Called by the pipeline (ci.yml) once PAGES_ENABLED is "true", and by hand.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the site together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          base="/${GH_REPO#*/}/"
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft | not) | .tag_name' \
+            | python3 tool/site_plan.py > "$RUNNER_TEMP/site"
+          cat "$RUNNER_TEMP/site" >> "$GITHUB_STEP_SUMMARY"
+          while read -r level tag; do
+            dir="public/$level"; address="$base$level/"
+            if [ "$level" = stable ]; then dir=public; address="$base"; fi
+            mkdir -p "$dir"
+            zip="$RUNNER_TEMP/$tag.zip"
+            [ -f "$zip" ] || gh release download "$tag" --pattern tempitch-web.zip --output "$zip" </dev/null
+            unzip -q "$zip" -d "$dir"
+            grep -q "<base href=\"$base\">" "$dir/index.html"
+            sed -i "s|<base href=\"$base\">|<base href=\"$address\">|" "$dir/index.html"
+          done < "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    name: Deploy
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const cs = Translation(
+  languageName: 'Čeština',
+  naming: NoteNaming.german,
+  start: 'Začít ladit',
+  stop: 'Zastavit',
+  playString: 'Zahrajte na strunu',
+  playNote: 'Zahrajte tón',
+  microphoneUse:
+      'Mikrofon slouží jen k rozpoznání tónu. Nic se nenahrává ani neodesílá.',
+  inTune: 'Naladěno',
+  tooLow: 'Příliš nízko: utáhněte',
+  tooHigh: 'Příliš vysoko: povolte',
+  allTuned: 'Všechny struny jsou naladěné',
+  auto: 'Auto',
+  autoHint: 'Rozpoznat hranou strunu',
+  referenceTone: 'Referenční tón',
+  stopTone: 'Zastavit tón',
+  toneFailed: 'Tón nelze přehrát. Zkontrolujte zvukový výstup.',
+  microphoneDenied:
+      'Povolte mikrofon v nastavení zařízení nebo prohlížeče a zkuste to znovu.',
+  microphoneUnavailable:
+      'Z mikrofonu nepřichází zvuk. Zkontrolujte, zda je připojený.',
+  instrument: 'Nástroj',
+  tuning: 'Ladění',
+  settings: 'Nastavení',
+  language: 'Jazyk',
+  deviceLanguage: 'Jazyk zařízení',
+  noteNames: 'Názvy tónů',
+  byLanguage: 'Podle jazyka',
+  referencePitch: 'Frekvence a¹ (A4)',
+  lower: 'Snížit',
+  higher: 'Zvýšit',
+  license: 'Svobodný software (GNU GPL v3). Bez reklam, účtu a sledování.',
+  instruments: {
+    InstrumentId.chromatic: 'Chromatická (jakýkoli tón)',
+    InstrumentId.guitar: 'Kytara',
+    InstrumentId.guitar7: '7strunná kytara',
+    InstrumentId.bass: 'Baskytara',
+    InstrumentId.bass5: '5strunná baskytara',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Barytonové ukulele',
+    InstrumentId.violin: 'Housle',
+    InstrumentId.viola: 'Viola',
+    InstrumentId.cello: 'Violoncello',
+    InstrumentId.doubleBass: 'Kontrabas',
+    InstrumentId.mandolin: 'Mandolína',
+    InstrumentId.banjo: '5strunné banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Standardní',
+    TuningId.halfStepDown: 'O půltón níž',
+    TuningId.wholeStepDown: 'O celý tón níž',
+    TuningId.lowG: 'Nízké G',
+    TuningId.dTuning: 'Ladění D',
+    TuningId.solo: 'Sólové',
+  },
+);

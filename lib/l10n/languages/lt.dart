@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const lt = Translation(
+  languageName: 'Lietuvių',
+  naming: NoteNaming.german,
+  start: 'Pradėti derinti',
+  stop: 'Stabdyti',
+  playString: 'Užgaukite stygą',
+  playNote: 'Užgrokite natą',
+  microphoneUse:
+      'Mikrofonas naudojamas tik natai atpažinti. Niekas neįrašoma ir nesiunčiama.',
+  inTune: 'Suderinta',
+  tooLow: 'Per žemai: įtempkite',
+  tooHigh: 'Per aukštai: atleiskite',
+  allTuned: 'Visos stygos suderintos',
+  auto: 'Auto',
+  autoHint: 'Atpažinti grojamą stygą',
+  referenceTone: 'Etaloninė nata',
+  stopTone: 'Stabdyti natą',
+  toneFailed: 'Nepavyko groti natos. Patikrinkite garso išvestį.',
+  microphoneDenied:
+      'Leiskite mikrofoną įrenginio ar naršyklės nustatymuose ir bandykite dar kartą.',
+  microphoneUnavailable:
+      'Iš mikrofono nėra garso. Patikrinkite, ar jis prijungtas.',
+  instrument: 'Instrumentas',
+  tuning: 'Derinimas',
+  settings: 'Nustatymai',
+  language: 'Kalba',
+  deviceLanguage: 'Įrenginio kalba',
+  noteNames: 'Natų pavadinimai',
+  byLanguage: 'Pagal kalbą',
+  referencePitch: 'A4 natos dažnis',
+  lower: 'Žeminti',
+  higher: 'Aukštinti',
+  license: 'Laisvoji programa (GNU GPL v3). Be reklamų, paskyrų ir sekimo.',
+  instruments: {
+    InstrumentId.chromatic: 'Chromatinis (visos natos)',
+    InstrumentId.guitar: 'Gitara',
+    InstrumentId.guitar7: '7 stygų gitara',
+    InstrumentId.bass: 'Bosinė gitara',
+    InstrumentId.bass5: '5 stygų bosinė gitara',
+    InstrumentId.ukulele: 'Ukulėlė',
+    InstrumentId.baritoneUkulele: 'Baritoninė ukulėlė',
+    InstrumentId.violin: 'Smuikas',
+    InstrumentId.viola: 'Altas',
+    InstrumentId.cello: 'Violončelė',
+    InstrumentId.doubleBass: 'Kontrabosas',
+    InstrumentId.mandolin: 'Mandolina',
+    InstrumentId.banjo: '5 stygų bandža',
+  },
+  tunings: {
+    TuningId.standard: 'Standartinis',
+    TuningId.halfStepDown: 'Pustoniu žemiau',
+    TuningId.wholeStepDown: 'Tonu žemiau',
+    TuningId.lowG: 'Žemas G',
+    TuningId.dTuning: 'D derinimas',
+    TuningId.solo: 'Solinis',
+  },
+);

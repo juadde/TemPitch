@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#00696D"/>
+  <!-- A tuning fork inside the dial of the tuner. -->
+  <g transform="translate(-41 0) scale(1.08)" fill="none" stroke-linecap="round">
+    <path d="M 262 560 A 292 292 0 1 1 762 560" stroke="#9CE0DF" stroke-width="40"/>
+    <path d="M 474 127 A 292 292 0 0 1 550 127" stroke="#7BDC8B" stroke-width="56"/>
+    <path d="M 424 290 V 500 A 88 88 0 0 0 600 500 V 290" stroke="#FFFFFF" stroke-width="56"/>
+    <path d="M 512 590 V 800" stroke="#FFFFFF" stroke-width="56"/>
+  </g>
+</svg>

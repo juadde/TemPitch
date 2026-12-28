@@ -1,0 +1,395 @@
+name: Pipeline
+
+# Checks, builds and publishes the app, in one run:
+#
+#   plan ─┬─ checks (analysis, tests, up-to-date versions)
+#         ├─ security (vulnerability and configuration scans)
+#         ├─ android (APK, AAB)
+#         ├─ windows (zip)              ├─ release (GitHub release)
+#         ├─ linux (tar.gz) ─ packages  │     └─ pages (web app)
+#         ├─ macos (zip), ios (unsigned .ipa)
+#         └─ web (zip)
+#
+# What starts it decides the level (tool/release_plan.py):
+#
+#   pull request     nothing is published
+#   push on develop  alpha: the nightly build, v<version>-alpha.<build>
+#   push on main     beta: closed tests, v<version>-beta.<build>
+#   tag vX.Y.Z-rc.N  rc: open tests
+#   tag vX.Y.Z       stable: production
+#
+# Nothing is published unless every check and every build passed. The build
+# number of every platform is the run number of this workflow: keep the name
+# of this file, or the numbers would start again from 1.
+#
+# Setup: docs/MAINTAINING.md.
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  plan:
+    name: Version and level
+    runs-on: ubuntu-latest
+    outputs:
+      level: ${{ steps.plan.outputs.level }}
+      build: ${{ steps.plan.outputs.build }}
+      tag: ${{ steps.plan.outputs.tag }}
+      package-version: ${{ steps.plan.outputs.package-version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          python3 tool/release_plan.py --event "$EVENT" --ref "$REF" --build "$BUILD" \
+            | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          platforms: 'false'
+      - run: flutter analyze
+      - run: flutter test --coverage
+      # Covered lines per file, least covered first, in the job summary.
+      - name: Test coverage
+        run: python3 tool/coverage_summary.py coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
+      - name: Unit tests of the tool scripts
+        run: python3 -m unittest discover -s tool/tests -v
+      # Fails when a Dart package is below its newest usable version (raise
+      # the constraint in pubspec.yaml) or is discontinued.
+      - name: Dart packages up to date
+        run: |
+          flutter pub outdated
+          flutter pub outdated --json > "$RUNNER_TEMP/outdated.json"
+          python3 tool/check_outdated.py "$RUNNER_TEMP/outdated.json"
+      # Fails when a workflow or action uses an older major version of an action.
+      - name: GitHub Actions up to date
+        run: python3 tool/check_actions.py
+
+  security:
+    name: Security
+    permissions:
+      contents: write
+      security-events: write
+    uses: ./.github/workflows/security.yml
+
+  android:
+    name: Android
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          java: 'true'
+          platforms: android
+      - uses: ./.github/actions/android-signing
+        with:
+          level: ${{ needs.plan.outputs.level }}
+          keystore-base64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          # A variable, not a secret: GitHub would mask the alias ("upload")
+          # everywhere in the logs.
+          key-alias: ${{ vars.ANDROID_KEY_ALIAS }}
+          key-password: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Build the signed APK and App Bundle
+        env:
+          BUILD_NUMBER: ${{ needs.plan.outputs.build }}
+        run: |
+          ANDROID_ARTIFACT=appbundle bash tool/build_android_release.sh
+          ANDROID_ARTIFACT=apk bash tool/build_android_release.sh
+          mkdir -p dist
+          cp build/app/outputs/bundle/release/app-release.aab dist/tempitch-android.aab
+          cp build/app/outputs/flutter-apk/app-release.apk dist/tempitch-android.apk
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/tempitch-android.spdx.json
+          upload-artifact: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: dist
+          retention-days: 30
+
+  windows:
+    name: Windows
+    needs: plan
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          platforms: windows
+      - run: flutter build windows --release --build-number ${{ needs.plan.outputs.build }}
+      - name: Add the Visual C++ runtime
+        shell: pwsh
+        run: ./tool/windows_vc_runtime.ps1 build/windows/x64/runner/Release
+      - name: Zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/tempitch-windows-x64.zip
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/tempitch-windows.spdx.json
+          upload-artifact: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist
+          retention-days: 30
+
+  linux:
+    name: Linux
+    needs: plan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          linux: 'true'
+          platforms: linux
+      - run: flutter build linux --release --build-number ${{ needs.plan.outputs.build }}
+      - name: tar.gz
+        run: |
+          mkdir -p dist
+          tar -czf dist/tempitch-linux-x64.tar.gz -C build/linux/x64/release/bundle .
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/tempitch-linux.spdx.json
+          upload-artifact: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: dist
+          retention-days: 30
+
+  # .deb, .rpm and Arch Linux packages of the bundle above, made with nFPM
+  # (linux/packaging/nfpm.yaml), then installed on their distributions.
+  linux-packages:
+    name: Linux packages
+    needs: [plan, linux]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux
+          path: in
+      - name: Bundle
+        run: |
+          mkdir -p build/linux/x64/release/bundle
+          tar -xzf in/tempitch-linux-x64.tar.gz -C build/linux/x64/release/bundle
+      # Exact version: tool/check_actions.py (Checks job) says when a newer
+      # one is out, as Dependabot does not follow go install.
+      - name: nFPM
+        run: |
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.2
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Packages
+        env:
+          VERSION: ${{ needs.plan.outputs.package-version }}
+          RELEASE: ${{ needs.plan.outputs.build }}
+        run: bash tool/linux_packages.sh
+      - name: Install on Debian, Ubuntu, Fedora, openSUSE and Arch Linux
+        run: |
+          check='test -x /usr/bin/tempitch && test -f /usr/share/applications/tempitch.desktop'
+          # The recorder calls these two.
+          check="$check"' && command -v parecord pactl'
+          # As when the app runs, where the Flutter engine is already loaded.
+          # libdartjni.so (Java) comes with a dependency for Android and is
+          # never loaded on Linux.
+          check="$check"' && ! LD_LIBRARY_PATH=/usr/lib/tempitch/lib ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so | grep "not found" | grep -v libjvm.so'
+          status=0
+          run() {
+            echo "::group::$1"
+            if ! docker run --rm -v "$PWD/dist:/dist:ro" "$1" sh -c "$2 && $check"; then
+              echo "::error::Installation failed on $1"
+              status=1
+            fi
+            echo "::endgroup::"
+          }
+          deb='apt-get update -qq && apt-get install -y -qq /dist/tempitch-linux-amd64.deb'
+          run debian:stable-slim "$deb"
+          run ubuntu:latest "$deb"
+          run fedora:latest 'dnf install -y -q /dist/tempitch-linux-x86_64.rpm'
+          run opensuse/tumbleweed 'zypper --non-interactive install --allow-unsigned-rpm /dist/tempitch-linux-x86_64.rpm'
+          run archlinux:latest 'pacman -Syu --noconfirm && pacman -U --noconfirm /dist/tempitch-linux-x86_64.pkg.tar.zst'
+          exit $status
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-packages
+          path: dist
+          retention-days: 30
+
+  # Universal (Apple silicon and Intel). Signed ad hoc only, not notarized:
+  # that needs an Apple Developer account.
+  macos:
+    name: macOS
+    needs: plan
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          platforms: macos
+      - run: flutter build macos --release --build-number ${{ needs.plan.outputs.build }}
+      - name: Zip
+        run: |
+          source tool/app.env
+          mkdir -p dist
+          ditto -c -k --keepParent "build/macos/Build/Products/Release/$APP_NAME.app" dist/tempitch-macos.zip
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/tempitch-macos.spdx.json
+          upload-artifact: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist
+          retention-days: 30
+
+  # Not signed (no Apple Developer account): an .ipa for the sideloading
+  # tools that sign it with the user's own Apple account.
+  ios:
+    name: iOS
+    needs: plan
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          platforms: ios
+      - run: flutter build ios --release --no-codesign --build-number ${{ needs.plan.outputs.build }}
+      - name: Unsigned .ipa
+        run: |
+          mkdir -p dist ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app ipa/Payload/
+          (cd ipa && zip -qry ../dist/tempitch-ios-unsigned.ipa Payload)
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/tempitch-ios.spdx.json
+          upload-artifact: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios
+          path: dist
+          retention-days: 30
+
+  web:
+    name: Web
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        with:
+          platforms: web
+      - name: Build
+        run: >-
+          flutter build web --release
+          --base-href "/${{ github.event.repository.name }}/"
+          --build-number ${{ needs.plan.outputs.build }}
+      - name: Zip
+        run: |
+          mkdir -p dist
+          (cd build/web && zip -qr ../../dist/tempitch-web.zip .)
+      - name: SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/tempitch-web.spdx.json
+          upload-artifact: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: dist
+          retention-days: 30
+
+  release:
+    name: GitHub release
+    needs: [plan, checks, security, android, windows, linux, linux-packages, macos, ios, web]
+    if: needs.plan.outputs.level != 'none'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      # Signed statement (Sigstore) that each file was built by this workflow
+      # from this commit. Check with: gh attestation verify <file> -R <repo>
+      - uses: actions/attest@v4
+        with:
+          subject-path: dist/*
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          LEVEL: ${{ needs.plan.outputs.level }}
+        run: |
+          source tool/app.env
+          # A re-run: the release is already there.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::warning::Release $TAG already exists, not created again."
+            exit 0
+          fi
+          args=(--title "$APP_NAME ${TAG#v}" --generate-notes)
+          case "$LEVEL" in
+            stable) args+=(--verify-tag --latest) ;;
+            rc) args+=(--verify-tag --prerelease) ;;
+            *) args+=(--target "$GITHUB_SHA" --prerelease) ;;
+          esac
+          gh release create "$TAG" dist/* "${args[@]}"
+
+  pages:
+    name: GitHub Pages
+    needs: [plan, release]
+    if: vars.PAGES_ENABLED == 'true'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

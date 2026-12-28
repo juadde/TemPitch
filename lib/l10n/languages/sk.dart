@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const sk = Translation(
+  languageName: 'Slovenčina',
+  naming: NoteNaming.german,
+  start: 'Začať ladiť',
+  stop: 'Zastaviť',
+  playString: 'Zahrajte na strunu',
+  playNote: 'Zahrajte tón',
+  microphoneUse:
+      'Mikrofón slúži len na rozpoznanie tónu. Nič sa nenahráva ani neodosiela.',
+  inTune: 'Naladené',
+  tooLow: 'Príliš nízko: utiahnite',
+  tooHigh: 'Príliš vysoko: povoľte',
+  allTuned: 'Všetky struny sú naladené',
+  auto: 'Auto',
+  autoHint: 'Rozpoznať hranú strunu',
+  referenceTone: 'Referenčný tón',
+  stopTone: 'Zastaviť tón',
+  toneFailed: 'Tón sa nedá prehrať. Skontrolujte zvukový výstup.',
+  microphoneDenied:
+      'Povoľte mikrofón v nastaveniach zariadenia alebo prehliadača a skúste to znova.',
+  microphoneUnavailable:
+      'Z mikrofónu neprichádza zvuk. Skontrolujte, či je pripojený.',
+  instrument: 'Nástroj',
+  tuning: 'Ladenie',
+  settings: 'Nastavenia',
+  language: 'Jazyk',
+  deviceLanguage: 'Jazyk zariadenia',
+  noteNames: 'Názvy tónov',
+  byLanguage: 'Podľa jazyka',
+  referencePitch: 'Frekvencia a¹ (A4)',
+  lower: 'Znížiť',
+  higher: 'Zvýšiť',
+  license: 'Slobodný softvér (GNU GPL v3). Bez reklám, účtu a sledovania.',
+  instruments: {
+    InstrumentId.chromatic: 'Chromatická (akýkoľvek tón)',
+    InstrumentId.guitar: 'Gitara',
+    InstrumentId.guitar7: '7-strunová gitara',
+    InstrumentId.bass: 'Basgitara',
+    InstrumentId.bass5: '5-strunová basgitara',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Barytónové ukulele',
+    InstrumentId.violin: 'Husle',
+    InstrumentId.viola: 'Viola',
+    InstrumentId.cello: 'Violončelo',
+    InstrumentId.doubleBass: 'Kontrabas',
+    InstrumentId.mandolin: 'Mandolína',
+    InstrumentId.banjo: '5-strunové banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Štandardné',
+    TuningId.halfStepDown: 'O poltón nižšie',
+    TuningId.wholeStepDown: 'O celý tón nižšie',
+    TuningId.lowG: 'Nízke G',
+    TuningId.dTuning: 'Ladenie D',
+    TuningId.solo: 'Sólové',
+  },
+);

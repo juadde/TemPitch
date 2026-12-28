@@ -1,0 +1,56 @@
+# Linux packages of the bundle, made by tool/linux_packages.sh.
+name: tempitch
+arch: amd64
+platform: linux
+version: ${VERSION}
+version_schema: none
+release: ${RELEASE}
+maintainer: juadde <https://github.com/juadde>
+description: |-
+  Tuner for guitar, bass, ukulele, violin and other string instruments.
+  Recognizes the string being played, shows how far it is from the right
+  note and plays reference notes. No ads, no account, no trackers.
+homepage: https://github.com/juadde/TemPitch
+license: GPL-3.0-or-later
+section: sound
+
+contents:
+  # The whole folder, keeping its layout.
+  - src: build/linux/x64/release/bundle
+    dst: /usr/lib/tempitch
+    type: tree
+  - src: /usr/lib/tempitch/tempitch
+    dst: /usr/bin/tempitch
+    type: symlink
+  - src: linux/packaging/tempitch.desktop
+    dst: /usr/share/applications/tempitch.desktop
+  - src: assets/icon/icon.png
+    dst: /usr/share/icons/hicolor/1024x1024/apps/tempitch.png
+  - src: assets/icon/fork.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/tempitch.svg
+  - src: LICENSE
+    dst: /usr/share/licenses/tempitch/LICENSE
+    packager: archlinux
+  - src: LICENSE
+    dst: /usr/share/doc/tempitch/copyright
+    packager: deb
+  - src: LICENSE
+    dst: /usr/share/licenses/tempitch/LICENSE
+    type: license
+    packager: rpm
+
+# GTK 3 brings the rest of the interface. parecord and pactl record the
+# microphone, with PulseAudio as with PipeWire.
+overrides:
+  deb:
+    depends:
+      - libgtk-3-0t64 | libgtk-3-0
+      - pulseaudio-utils
+  rpm:
+    depends:
+      - gtk3
+      - pulseaudio-utils
+  archlinux:
+    depends:
+      - gtk3
+      - libpulse

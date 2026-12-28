@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const vi = Translation(
+  languageName: 'Tiếng Việt',
+  naming: NoteNaming.english,
+  start: 'Bắt đầu lên dây',
+  stop: 'Dừng',
+  playString: 'Hãy gảy một dây',
+  playNote: 'Hãy chơi một nốt',
+  microphoneUse:
+      'Micrô chỉ dùng để nhận ra nốt nhạc. Không có gì được ghi âm hay gửi đi.',
+  inTune: 'Đúng cao độ',
+  tooLow: 'Quá thấp: căng dây',
+  tooHigh: 'Quá cao: chùng dây',
+  allTuned: 'Tất cả các dây đã đúng',
+  auto: 'Tự động',
+  autoHint: 'Nhận ra dây đang gảy',
+  referenceTone: 'Nốt chuẩn',
+  stopTone: 'Dừng nốt',
+  toneFailed: 'Không thể phát nốt nhạc. Hãy kiểm tra đầu ra âm thanh.',
+  microphoneDenied:
+      'Hãy cho phép micrô trong cài đặt của thiết bị hoặc trình duyệt rồi thử lại.',
+  microphoneUnavailable: 'Không có âm thanh từ micrô. Hãy kiểm tra kết nối.',
+  instrument: 'Nhạc cụ',
+  tuning: 'Kiểu lên dây',
+  settings: 'Cài đặt',
+  language: 'Ngôn ngữ',
+  deviceLanguage: 'Ngôn ngữ của thiết bị',
+  noteNames: 'Tên nốt',
+  byLanguage: 'Theo ngôn ngữ',
+  referencePitch: 'Tần số của A4',
+  lower: 'Giảm',
+  higher: 'Tăng',
+  license:
+      'Phần mềm tự do (GNU GPL v3). Không quảng cáo, tài khoản hay theo dõi.',
+  instruments: {
+    InstrumentId.chromatic: 'Bán cung (mọi nốt)',
+    InstrumentId.guitar: 'Guitar',
+    InstrumentId.guitar7: 'Guitar 7 dây',
+    InstrumentId.bass: 'Guitar bass',
+    InstrumentId.bass5: 'Guitar bass 5 dây',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Ukulele baritone',
+    InstrumentId.violin: 'Vĩ cầm',
+    InstrumentId.viola: 'Viola',
+    InstrumentId.cello: 'Cello',
+    InstrumentId.doubleBass: 'Công-tra-bát',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: 'Banjo 5 dây',
+  },
+  tunings: {
+    TuningId.standard: 'Chuẩn',
+    TuningId.halfStepDown: 'Thấp nửa cung',
+    TuningId.wholeStepDown: 'Thấp một cung',
+    TuningId.lowG: 'Sol trầm',
+    TuningId.dTuning: 'Lên dây D',
+    TuningId.solo: 'Độc tấu',
+  },
+);

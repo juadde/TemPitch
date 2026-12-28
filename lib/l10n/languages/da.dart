@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const da = Translation(
+  languageName: 'Dansk',
+  naming: NoteNaming.german,
+  start: 'Begynd at stemme',
+  stop: 'Stop',
+  playString: 'Spil på en streng',
+  playNote: 'Spil en tone',
+  microphoneUse:
+      'Mikrofonen bruges kun til at genkende tonen. Intet optages eller sendes.',
+  inTune: 'Stemt',
+  tooLow: 'For lav: stram',
+  tooHigh: 'For høj: løsn',
+  allTuned: 'Alle strenge er stemt',
+  auto: 'Auto',
+  autoHint: 'Genkend den spillede streng',
+  referenceTone: 'Referencetone',
+  stopTone: 'Stop tonen',
+  toneFailed: 'Tonen kan ikke afspilles. Kontrollér lydudgangen.',
+  microphoneDenied:
+      'Tillad mikrofonen i enhedens eller browserens indstillinger, og prøv igen.',
+  microphoneUnavailable:
+      'Ingen lyd fra mikrofonen. Kontrollér, at den er tilsluttet.',
+  instrument: 'Instrument',
+  tuning: 'Stemning',
+  settings: 'Indstillinger',
+  language: 'Sprog',
+  deviceLanguage: 'Enhedens sprog',
+  noteNames: 'Tonenavne',
+  byLanguage: 'Efter sproget',
+  referencePitch: 'Frekvens for A4',
+  lower: 'Lavere',
+  higher: 'Højere',
+  license: 'Fri software (GNU GPL v3). Ingen reklamer, konto eller sporing.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromatisk (alle toner)',
+    InstrumentId.guitar: 'Guitar',
+    InstrumentId.guitar7: '7-strenget guitar',
+    InstrumentId.bass: 'Bas',
+    InstrumentId.bass5: '5-strenget bas',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Barytonukulele',
+    InstrumentId.violin: 'Violin',
+    InstrumentId.viola: 'Bratsch',
+    InstrumentId.cello: 'Cello',
+    InstrumentId.doubleBass: 'Kontrabas',
+    InstrumentId.mandolin: 'Mandolin',
+    InstrumentId.banjo: '5-strenget banjo',
+  },
+  tunings: {
+    TuningId.standard: 'Standard',
+    TuningId.halfStepDown: 'En halv tone ned',
+    TuningId.wholeStepDown: 'En hel tone ned',
+    TuningId.lowG: 'Dybt G',
+    TuningId.dTuning: 'D-stemning',
+    TuningId.solo: 'Solo',
+  },
+);

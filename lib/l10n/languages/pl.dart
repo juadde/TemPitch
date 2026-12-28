@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const pl = Translation(
+  languageName: 'Polski',
+  naming: NoteNaming.german,
+  start: 'Zacznij stroić',
+  stop: 'Zatrzymaj',
+  playString: 'Zagraj na strunie',
+  playNote: 'Zagraj dźwięk',
+  microphoneUse:
+      'Mikrofon służy tylko do rozpoznania dźwięku. Nic nie jest nagrywane ani wysyłane.',
+  inTune: 'Nastrojona',
+  tooLow: 'Za nisko: napnij',
+  tooHigh: 'Za wysoko: poluzuj',
+  allTuned: 'Wszystkie struny są nastrojone',
+  auto: 'Auto',
+  autoHint: 'Rozpoznawaj graną strunę',
+  referenceTone: 'Dźwięk wzorcowy',
+  stopTone: 'Zatrzymaj dźwięk',
+  toneFailed: 'Nie można odtworzyć dźwięku. Sprawdź wyjście audio.',
+  microphoneDenied:
+      'Zezwól na mikrofon w ustawieniach urządzenia lub przeglądarki i spróbuj ponownie.',
+  microphoneUnavailable:
+      'Brak dźwięku z mikrofonu. Sprawdź, czy jest podłączony.',
+  instrument: 'Instrument',
+  tuning: 'Strój',
+  settings: 'Ustawienia',
+  language: 'Język',
+  deviceLanguage: 'Język urządzenia',
+  noteNames: 'Nazwy dźwięków',
+  byLanguage: 'Według języka',
+  referencePitch: 'Częstotliwość a¹ (A4)',
+  lower: 'Obniż',
+  higher: 'Podwyższ',
+  license: 'Wolne oprogramowanie (GNU GPL v3). Bez reklam, konta i śledzenia.',
+  instruments: {
+    InstrumentId.chromatic: 'Chromatyczny (każdy dźwięk)',
+    InstrumentId.guitar: 'Gitara',
+    InstrumentId.guitar7: 'Gitara 7-strunowa',
+    InstrumentId.bass: 'Gitara basowa',
+    InstrumentId.bass5: 'Gitara basowa 5-strunowa',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Ukulele barytonowe',
+    InstrumentId.violin: 'Skrzypce',
+    InstrumentId.viola: 'Altówka',
+    InstrumentId.cello: 'Wiolonczela',
+    InstrumentId.doubleBass: 'Kontrabas',
+    InstrumentId.mandolin: 'Mandolina',
+    InstrumentId.banjo: 'Banjo 5-strunowe',
+  },
+  tunings: {
+    TuningId.standard: 'Standardowy',
+    TuningId.halfStepDown: 'Pół tonu niżej',
+    TuningId.wholeStepDown: 'Ton niżej',
+    TuningId.lowG: 'Niskie G',
+    TuningId.dTuning: 'Strój D',
+    TuningId.solo: 'Solowy',
+  },
+);

@@ -1,0 +1,61 @@
+import '../../music/instruments.dart';
+import '../../music/note.dart';
+import '../translation.dart';
+
+const hr = Translation(
+  languageName: 'Hrvatski',
+  naming: NoteNaming.german,
+  start: 'Počni ugađati',
+  stop: 'Zaustavi',
+  playString: 'Odsvirajte žicu',
+  playNote: 'Odsvirajte ton',
+  microphoneUse:
+      'Mikrofon služi samo za prepoznavanje tona. Ništa se ne snima niti šalje.',
+  inTune: 'Ugođeno',
+  tooLow: 'Prenisko: zategnite',
+  tooHigh: 'Previsoko: otpustite',
+  allTuned: 'Sve su žice ugođene',
+  auto: 'Automatski',
+  autoHint: 'Prepoznaj odsviranu žicu',
+  referenceTone: 'Referentni ton',
+  stopTone: 'Zaustavi ton',
+  toneFailed: 'Ton se ne može reproducirati. Provjerite izlaz zvuka.',
+  microphoneDenied:
+      'Dopustite mikrofon u postavkama uređaja ili preglednika pa pokušajte ponovno.',
+  microphoneUnavailable:
+      'Nema zvuka iz mikrofona. Provjerite je li priključen.',
+  instrument: 'Instrument',
+  tuning: 'Ugodba',
+  settings: 'Postavke',
+  language: 'Jezik',
+  deviceLanguage: 'Jezik uređaja',
+  noteNames: 'Nazivi tonova',
+  byLanguage: 'Prema jeziku',
+  referencePitch: 'Frekvencija a¹ (A4)',
+  lower: 'Snizi',
+  higher: 'Povisi',
+  license: 'Slobodan softver (GNU GPL v3). Bez oglasa, računa i praćenja.',
+  instruments: {
+    InstrumentId.chromatic: 'Kromatski (bilo koji ton)',
+    InstrumentId.guitar: 'Gitara',
+    InstrumentId.guitar7: '7-žičana gitara',
+    InstrumentId.bass: 'Bas-gitara',
+    InstrumentId.bass5: '5-žičana bas-gitara',
+    InstrumentId.ukulele: 'Ukulele',
+    InstrumentId.baritoneUkulele: 'Bariton ukulele',
+    InstrumentId.violin: 'Violina',
+    InstrumentId.viola: 'Viola',
+    InstrumentId.cello: 'Violončelo',
+    InstrumentId.doubleBass: 'Kontrabas',
+    InstrumentId.mandolin: 'Mandolina',
+    InstrumentId.banjo: '5-žičani bendžo',
+  },
+  tunings: {
+    TuningId.standard: 'Standardna',
+    TuningId.halfStepDown: 'Pola tona niže',
+    TuningId.wholeStepDown: 'Cijeli ton niže',
+    TuningId.lowG: 'Niski G',
+    TuningId.dTuning: 'Ugodba D',
+    TuningId.solo: 'Solo',
+  },
+);
