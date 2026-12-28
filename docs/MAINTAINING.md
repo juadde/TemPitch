@@ -20,7 +20,7 @@ git tag v1.0.0 && git push origin v1.0.0             # production
 
 One pipeline does everything, `.github/workflows/ci.yml`: checks, security scans, every build, then the release. Nothing is published unless all of it passed. The build number is the run number of that workflow: keep its file name. `tool/release_plan.py` decides the level, `tool/site_plan.py` which release each web address serves.
 
-The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet.
+The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet: uploads are made by hand (see [Google Play](#google-play)).
 
 ## Settings to make once on GitHub
 
@@ -39,6 +39,25 @@ base64 -w0 upload-keystore.jks   # macOS: base64 -i upload-keystore.jks
 
 Keep the file and its password safe, outside the repository. Then, in Settings > Secrets and variables > Actions: secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and, if it differs, `ANDROID_KEY_PASSWORD`; variable `ANDROID_KEY_ALIAS` = `upload`.
 
+## Google Play
+
+The listing is in `fastlane/metadata/android/<locale>/`: texts, release notes and images. `tool/check_store_listing.py` checks the limits of the store. After a change to a screen, `make store-images` draws the screenshots and the feature graphic again (`screenshots/screenshots_test.dart`, needs `pip install pillow` and the DejaVu Sans font, or the path of another font with ♯ and ♭ in `SIGNS_FONT`).
+
+The privacy policy is `site/privacy.html`, published at <https://juadde.github.io/TemPitch/privacy.html> with the web app.
+
+Until the uploads are automatic: set up the Android key above, then upload `tempitch-android.aab` of a GitHub release in the Play Console. The builds made before the key was set up have a throwaway key: never upload them, Google would register that key for the app.
+
+| Question in the Play Console | Answer |
+| --- | --- |
+| Package name | `com.juadde.tempitch` |
+| App or game, price | App, free |
+| Category | Music & Audio |
+| Privacy policy | <https://juadde.github.io/TemPitch/privacy.html> |
+| Ads, advertising ID | No |
+| Sign-in details | Everything is available without signing in |
+| Data safety | No data collected or shared: the sound stays on the device |
+| Government, financial, health | No |
+
 ## Code
 
 | Folder | Content |
@@ -48,6 +67,8 @@ Keep the file and its password safe, outside the repository. Then, in Settings >
 | `lib/state` | Riverpod providers: tuner, chords, tuning fork, metronome and settings |
 | `lib/ui` | Screens |
 | `lib/l10n` | Texts, one file per language |
+| `screenshots`, `fastlane` | Images and texts of the store listing |
+| `site` | Privacy policy |
 | `tool` | Platform folders, packages and pipeline scripts |
 
 The `android/`, `ios/`, `linux/runner/`, `macos/`, `web/` and `windows/` folders are not in the repository: `tool/bootstrap_platforms.sh` generates them with the Flutter in use and applies the changes of the app (microphone permission, name, icons). Name and identifiers are in `tool/app.env`.

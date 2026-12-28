@@ -7,6 +7,7 @@ name: GitHub Pages
 #   /TemPitch/rc/     open tests
 #   /TemPitch/beta/   closed tests
 #   /TemPitch/alpha/  nightly
+#   /TemPitch/privacy.html  privacy policy (site/)
 #
 # Each address serves the newest release of its level or of a higher one; a
 # level nothing reached yet serves the newest release of all.
@@ -45,6 +46,7 @@ jobs:
             grep -q "<base href=\"$base\">" "$dir/index.html"
             sed -i "s|<base href=\"$base\">|<base href=\"$address\">|" "$dir/index.html"
           done < "$RUNNER_TEMP/site"
+          cp site/privacy.html public/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

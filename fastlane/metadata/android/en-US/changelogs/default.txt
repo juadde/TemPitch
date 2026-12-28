@@ -1,0 +1,1 @@
+First version of TemPitch: tuner, chord library, tuning fork and metronome. Tell us what you think!

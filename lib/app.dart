@@ -7,7 +7,11 @@ import 'state/settings.dart';
 import 'ui/home_page.dart';
 
 class TemPitchApp extends ConsumerWidget {
-  const TemPitchApp({super.key});
+  const TemPitchApp({super.key, this.fontFamilyFallback});
+
+  /// Fonts for the signs missing from the main one, such as ♯. Devices choose
+  /// their own; the images of the store need one.
+  final List<String>? fontFamilyFallback;
 
   static const _seed = Color(0xFF00696D);
 
@@ -19,11 +23,16 @@ class TemPitchApp extends ConsumerWidget {
     return MaterialApp(
       title: appName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: _seed, appBarTheme: _appBar),
+      theme: ThemeData(
+        colorSchemeSeed: _seed,
+        appBarTheme: _appBar,
+        fontFamilyFallback: fontFamilyFallback,
+      ),
       darkTheme: ThemeData(
         colorSchemeSeed: _seed,
         appBarTheme: _appBar,
         brightness: Brightness.dark,
+        fontFamilyFallback: fontFamilyFallback,
       ),
       // Null follows the device language.
       locale: ref.watch(languageProvider),

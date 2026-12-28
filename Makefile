@@ -2,7 +2,7 @@
 # platform folders. Needs Flutter (stable): https://docs.flutter.dev/install
 
 .DEFAULT_GOAL := help
-.PHONY: help setup deps run test check apk linux windows macos ios web serve-web linux-packages clean
+.PHONY: help setup deps run test check store-images apk linux windows macos ios web serve-web linux-packages clean
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 18
@@ -23,7 +23,12 @@ test: ## Run every test
 
 check: ## Analysis and tests, as in the pipeline
 	flutter analyze
+	python3 tool/check_store_listing.py
 	$(MAKE) test
+
+store-images: ## Images of the store listing (needs Python Pillow)
+	flutter test --update-goldens screenshots/
+	python3 tool/store_images.py
 
 apk: ## Android APK, signed with the debug key
 	@[ -d android ] || bash tool/bootstrap_platforms.sh android

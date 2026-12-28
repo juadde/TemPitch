@@ -5,6 +5,7 @@ import io
 import json
 import os
 import pathlib
+import struct
 import sys
 import tempfile
 import unittest
@@ -12,6 +13,7 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import check_actions  # noqa: E402
 import check_outdated  # noqa: E402
+import check_store_listing  # noqa: E402
 import coverage_summary  # noqa: E402
 import release_plan  # noqa: E402
 import site_plan  # noqa: E402
@@ -47,6 +49,48 @@ class ReleasePlanTest(unittest.TestCase):
         self.assertEqual(release_plan.pubspec_version("name: x\nversion: 0.1.0+1\n"), "0.1.0")
         with self.assertRaises(ValueError):
             release_plan.pubspec_version("name: x\n")
+
+
+class StoreListingTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.base = pathlib.Path(folder.name)
+
+    def png(self, name, size, color=2):
+        path = self.base / "en-US" / "images" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(
+            ">I4sIIBB", 13, b"IHDR", *size, 8, color))
+
+    def listing(self):
+        for name in check_store_listing.LIMITS:
+            path = self.base / "en-US" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("text\n")
+        self.png("icon.png", (512, 512), color=6)
+        self.png("featureGraphic.png", (1024, 500))
+        for i in range(2):
+            self.png(f"phoneScreenshots/{i}.png", (1080, 1920))
+
+    def test_complete(self):
+        self.listing()
+        self.assertEqual(check_store_listing.check(self.base), [])
+
+    def test_problems(self):
+        self.listing()
+        (self.base / "en-US/title.txt").write_text("x" * 31)
+        (self.base / "en-US/full_description.txt").unlink()
+        self.png("icon.png", (100, 100))
+        self.png("featureGraphic.png", (1024, 500), color=6)
+        (self.base / "en-US/images/phoneScreenshots/0.png").unlink()
+        errors = "\n".join(check_store_listing.check(self.base))
+        for expected in ("title.txt: 31 characters", "full_description.txt: missing",
+                         "icon.png: 100 x 100", "transparency", "1 screenshots"):
+            self.assertIn(expected, errors)
+
+    def test_no_listing(self):
+        self.assertEqual(len(check_store_listing.check(self.base)), 1)
 
 
 class SitePlanTest(unittest.TestCase):

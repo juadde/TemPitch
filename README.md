@@ -14,7 +14,7 @@ A free tuner for guitar, bass, ukulele, violin and other string instruments, wit
 - **Adjustable pitch of A4**, from 415 to 466 Hz, and **needle speed**: slow, normal or fast.
 - **Notes as you write them:** C D E, Do Re Mi, or the German names with H.
 - **44 languages**, light and dark themes.
-- **Private:** the sound is analyzed on your device, and never recorded or sent.
+- **Private:** the sound is analyzed on your device, and never recorded or sent. [Privacy policy](https://juadde.github.io/TemPitch/privacy.html)
 
 ## Install
 
