@@ -44,6 +44,14 @@ const fa = Translation(
   clicksPerBeat: 'کلیک در هر ضرب',
   accentFirst: 'تأکید بر ضرب اول',
   tapTempo: 'ضربه برای تمپو',
+  chords: 'آکوردها',
+  favorites: 'برگزیده‌ها',
+  noFavorite:
+      'هنوز برگزیده‌ای نیست. برای نگه داشتن آکورد در اینجا، ستارهٔ کنار آن را لمس کنید.',
+  addFavorite: 'افزودن به برگزیده‌ها',
+  removeFavorite: 'حذف از برگزیده‌ها',
+  previousPosition: 'پوزیسیون قبلی',
+  nextPosition: 'پوزیسیون بعدی',
   instruments: {
     InstrumentId.chromatic: 'کروماتیک (هر نت)',
     InstrumentId.guitar: 'گیتار',

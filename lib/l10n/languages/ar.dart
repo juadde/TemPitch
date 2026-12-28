@@ -44,6 +44,13 @@ const ar = Translation(
   clicksPerBeat: 'النقرات في النبضة',
   accentFirst: 'إبراز النبضة الأولى',
   tapTempo: 'انقر الإيقاع',
+  chords: 'التآلفات',
+  favorites: 'المفضلة',
+  noFavorite: 'لا توجد مفضلة بعد. المس النجمة بجانب أي تآلف لحفظه هنا.',
+  addFavorite: 'إضافة إلى المفضلة',
+  removeFavorite: 'إزالة من المفضلة',
+  previousPosition: 'الوضعية السابقة',
+  nextPosition: 'الوضعية التالية',
   instruments: {
     InstrumentId.chromatic: 'كروماتي (أي نغمة)',
     InstrumentId.guitar: 'غيتار',

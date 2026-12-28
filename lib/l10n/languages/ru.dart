@@ -44,6 +44,14 @@ const ru = Translation(
   clicksPerBeat: 'Щелчков на долю',
   accentFirst: 'Акцент на первой доле',
   tapTempo: 'Настучать темп',
+  chords: 'Аккорды',
+  favorites: 'Избранное',
+  noFavorite:
+      'В избранном пока пусто. Нажмите на звезду рядом с аккордом, чтобы сохранить его здесь.',
+  addFavorite: 'Добавить в избранное',
+  removeFavorite: 'Удалить из избранного',
+  previousPosition: 'Предыдущая позиция',
+  nextPosition: 'Следующая позиция',
   instruments: {
     InstrumentId.chromatic: 'Хроматический (любая нота)',
     InstrumentId.guitar: 'Гитара',

@@ -45,6 +45,14 @@ const es = Translation(
   clicksPerBeat: 'Clics por tiempo',
   accentFirst: 'Acentuar el primer tiempo',
   tapTempo: 'Marcar el tempo',
+  chords: 'Acordes',
+  favorites: 'Favoritos',
+  noFavorite:
+      'Aún no hay favoritos. Toca la estrella junto a un acorde para guardarlo aquí.',
+  addFavorite: 'Añadir a favoritos',
+  removeFavorite: 'Quitar de favoritos',
+  previousPosition: 'Posición anterior',
+  nextPosition: 'Posición siguiente',
   instruments: {
     InstrumentId.chromatic: 'Cromático (cualquier nota)',
     InstrumentId.guitar: 'Guitarra',

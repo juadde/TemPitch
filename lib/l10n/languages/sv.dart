@@ -45,6 +45,14 @@ const sv = Translation(
   clicksPerBeat: 'Klick per slag',
   accentFirst: 'Betona första slaget',
   tapTempo: 'Slå takten',
+  chords: 'Ackord',
+  favorites: 'Favoriter',
+  noFavorite:
+      'Inga favoriter än. Tryck på stjärnan bredvid ett ackord för att spara det här.',
+  addFavorite: 'Lägg till i favoriter',
+  removeFavorite: 'Ta bort från favoriter',
+  previousPosition: 'Föregående läge',
+  nextPosition: 'Nästa läge',
   instruments: {
     InstrumentId.chromatic: 'Kromatisk (alla toner)',
     InstrumentId.guitar: 'Gitarr',

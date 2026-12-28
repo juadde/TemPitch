@@ -66,6 +66,30 @@ class Note {
     return position < 0 ? '$syllable♯' : syllable;
   }
 
+  /// Name of the [step] of the scale of C (0 to 6), raised (1) or lowered
+  /// (-1) by [accidental].
+  static String spell(
+    int step,
+    int accidental,
+    NoteNaming naming, {
+    String solfege = 'Do Re Mi Fa Sol La Si',
+  }) {
+    if (naming == NoteNaming.german) {
+      final letter = 'CDEFGAH'[step];
+      return switch (accidental) {
+        1 => '${letter}is',
+        -1 when letter == 'H' => 'B',
+        -1 when letter == 'E' || letter == 'A' => '${letter}s',
+        -1 => '${letter}es',
+        _ => letter,
+      };
+    }
+    final letter = naming == NoteNaming.solfege
+        ? solfege.split(' ')[step]
+        : 'CDEFGAB'[step];
+    return letter + switch (accidental) { 1 => '♯', -1 => '♭', _ => '' };
+  }
+
   double frequency({double a4 = defaultA4}) =>
       a4 * math.pow(2, (midi - 69) / 12);
 

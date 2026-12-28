@@ -44,6 +44,14 @@ const pl = Translation(
   clicksPerBeat: 'Kliknięcia na uderzenie',
   accentFirst: 'Akcent na pierwsze uderzenie',
   tapTempo: 'Wystukaj tempo',
+  chords: 'Akordy',
+  favorites: 'Ulubione',
+  noFavorite:
+      'Brak ulubionych. Dotknij gwiazdki obok akordu, aby zachować go tutaj.',
+  addFavorite: 'Dodaj do ulubionych',
+  removeFavorite: 'Usuń z ulubionych',
+  previousPosition: 'Poprzednia pozycja',
+  nextPosition: 'Następna pozycja',
   instruments: {
     InstrumentId.chromatic: 'Chromatyczny (każdy dźwięk)',
     InstrumentId.guitar: 'Gitara',

@@ -45,6 +45,14 @@ const it = Translation(
   clicksPerBeat: 'Clic per tempo',
   accentFirst: 'Accenta il primo tempo',
   tapTempo: 'Batti il tempo',
+  chords: 'Accordi',
+  favorites: 'Preferiti',
+  noFavorite:
+      'Nessun preferito. Tocca la stella accanto a un accordo per conservarlo qui.',
+  addFavorite: 'Aggiungi ai preferiti',
+  removeFavorite: 'Rimuovi dai preferiti',
+  previousPosition: 'Posizione precedente',
+  nextPosition: 'Posizione successiva',
   instruments: {
     InstrumentId.chromatic: 'Cromatico (tutte le note)',
     InstrumentId.guitar: 'Chitarra',

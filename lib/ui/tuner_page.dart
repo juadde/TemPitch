@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../audio/microphone.dart';
 import '../l10n/app_strings.dart';
-import '../music/instruments.dart';
 import '../music/note.dart';
 import '../state/settings.dart';
 import '../state/tuner.dart';
@@ -27,7 +26,7 @@ class TunerPage extends ConsumerWidget {
     final (:instrument, :tuning) = ref.watch(selectionProvider);
     return Scaffold(
       appBar: AppBar(
-        title: _InstrumentButton(instrument: instrument, tuning: tuning),
+        title: InstrumentButton(instrument: instrument, tuning: tuning),
         titleSpacing: 8,
         actions: [settings],
       ),
@@ -41,58 +40,6 @@ class TunerPage extends ConsumerWidget {
           const SizedBox(height: 16),
           const _Controls(),
         ],
-      ),
-    );
-  }
-}
-
-/// The instrument and its tuning, and the way to change them.
-class _InstrumentButton extends StatelessWidget {
-  const _InstrumentButton({required this.instrument, required this.tuning});
-
-  final Instrument instrument;
-  final Tuning? tuning;
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = AppStrings.of(context);
-    final text = strings.text;
-    final theme = Theme.of(context);
-    final tuning = this.tuning;
-    return Tooltip(
-      message: text.instrument,
-      child: InkWell(
-        key: const Key('instrument'),
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => showInstrumentSheet(context),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      strings.instrumentName(instrument.id),
-                      style: theme.textTheme.titleMedium,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (tuning != null)
-                      Text(
-                        strings.tuningName(tuning.id),
-                        style: theme.textTheme.bodySmall,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.arrow_drop_down),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -41,6 +41,13 @@ const zh = Translation(
   clicksPerBeat: '每拍点击数',
   accentFirst: '重音第一拍',
   tapTempo: '点击测速',
+  chords: '和弦',
+  favorites: '收藏',
+  noFavorite: '还没有收藏。点按和弦旁的星标，即可保存到这里。',
+  addFavorite: '添加到收藏',
+  removeFavorite: '取消收藏',
+  previousPosition: '上一个把位',
+  nextPosition: '下一个把位',
   instruments: {
     InstrumentId.chromatic: '半音阶（任意音）',
     InstrumentId.guitar: '吉他',

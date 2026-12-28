@@ -44,6 +44,14 @@ const lt = Translation(
   clicksPerBeat: 'Spragtelėjimai per dūžį',
   accentFirst: 'Pabrėžti pirmą dūžį',
   tapTempo: 'Mušti tempą',
+  chords: 'Akordai',
+  favorites: 'Mėgstami',
+  noFavorite:
+      'Mėgstamų dar nėra. Palieskite žvaigždutę šalia akordo, kad išsaugotumėte jį čia.',
+  addFavorite: 'Pridėti prie mėgstamų',
+  removeFavorite: 'Pašalinti iš mėgstamų',
+  previousPosition: 'Ankstesnė pozicija',
+  nextPosition: 'Kita pozicija',
   instruments: {
     InstrumentId.chromatic: 'Chromatinis (visos natos)',
     InstrumentId.guitar: 'Gitara',

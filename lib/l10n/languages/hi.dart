@@ -44,6 +44,14 @@ const hi = Translation(
   clicksPerBeat: 'प्रति ताल क्लिक',
   accentFirst: 'पहली ताल पर ज़ोर',
   tapTempo: 'टैप करके टेम्पो दें',
+  chords: 'कॉर्ड',
+  favorites: 'पसंदीदा',
+  noFavorite:
+      'अभी कोई पसंदीदा नहीं है। किसी कॉर्ड को यहाँ रखने के लिए उसके पास के तारे पर टैप करें।',
+  addFavorite: 'पसंदीदा में जोड़ें',
+  removeFavorite: 'पसंदीदा से हटाएँ',
+  previousPosition: 'पिछली पोज़िशन',
+  nextPosition: 'अगली पोज़िशन',
   instruments: {
     InstrumentId.chromatic: 'क्रोमैटिक (कोई भी सुर)',
     InstrumentId.guitar: 'गिटार',

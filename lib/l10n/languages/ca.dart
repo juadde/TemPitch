@@ -45,6 +45,14 @@ const ca = Translation(
   clicksPerBeat: 'Clics per temps',
   accentFirst: 'Accentua el primer temps',
   tapTempo: 'Marca el tempo',
+  chords: 'Acords',
+  favorites: 'Preferits',
+  noFavorite:
+      'Encara no hi ha preferits. Toca l’estrella al costat d’un acord per desar-lo aquí.',
+  addFavorite: 'Afegeix als preferits',
+  removeFavorite: 'Treu dels preferits',
+  previousPosition: 'Posició anterior',
+  nextPosition: 'Posició següent',
   instruments: {
     InstrumentId.chromatic: 'Cromàtic (qualsevol nota)',
     InstrumentId.guitar: 'Guitarra',

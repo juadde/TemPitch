@@ -44,6 +44,14 @@ const ms = Translation(
   clicksPerBeat: 'Klik setiap rentak',
   accentFirst: 'Tekankan rentak pertama',
   tapTempo: 'Ketik tempo',
+  chords: 'Kord',
+  favorites: 'Kegemaran',
+  noFavorite:
+      'Belum ada kegemaran. Ketik bintang di sebelah kord untuk menyimpannya di sini.',
+  addFavorite: 'Tambah pada kegemaran',
+  removeFavorite: 'Alih keluar daripada kegemaran',
+  previousPosition: 'Kedudukan sebelumnya',
+  nextPosition: 'Kedudukan seterusnya',
   instruments: {
     InstrumentId.chromatic: 'Kromatik (semua not)',
     InstrumentId.guitar: 'Gitar',

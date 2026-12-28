@@ -45,6 +45,14 @@ const id = Translation(
   clicksPerBeat: 'Klik per ketukan',
   accentFirst: 'Tekankan ketukan pertama',
   tapTempo: 'Ketuk tempo',
+  chords: 'Akor',
+  favorites: 'Favorit',
+  noFavorite:
+      'Belum ada favorit. Ketuk bintang di samping akor untuk menyimpannya di sini.',
+  addFavorite: 'Tambahkan ke favorit',
+  removeFavorite: 'Hapus dari favorit',
+  previousPosition: 'Posisi sebelumnya',
+  nextPosition: 'Posisi berikutnya',
   instruments: {
     InstrumentId.chromatic: 'Kromatik (semua nada)',
     InstrumentId.guitar: 'Gitar',

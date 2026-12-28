@@ -43,6 +43,13 @@ const th = Translation(
   clicksPerBeat: 'คลิกต่อจังหวะ',
   accentFirst: 'เน้นจังหวะแรก',
   tapTempo: 'แตะตามจังหวะ',
+  chords: 'คอร์ด',
+  favorites: 'รายการโปรด',
+  noFavorite: 'ยังไม่มีรายการโปรด แตะดาวข้างคอร์ดเพื่อเก็บไว้ที่นี่',
+  addFavorite: 'เพิ่มในรายการโปรด',
+  removeFavorite: 'นำออกจากรายการโปรด',
+  previousPosition: 'ตำแหน่งก่อนหน้า',
+  nextPosition: 'ตำแหน่งถัดไป',
   instruments: {
     InstrumentId.chromatic: 'โครมาติก (ทุกโน้ต)',
     InstrumentId.guitar: 'กีตาร์',

@@ -45,6 +45,14 @@ const sr = Translation(
   clicksPerBeat: 'Кликови по откуцају',
   accentFirst: 'Нагласи први откуцај',
   tapTempo: 'Откуцај темпо',
+  chords: 'Акорди',
+  favorites: 'Омиљени',
+  noFavorite:
+      'Још нема омиљених. Додирните звездицу поред акорда да га сачувате овде.',
+  addFavorite: 'Додај у омиљене',
+  removeFavorite: 'Уклони из омиљених',
+  previousPosition: 'Претходни положај',
+  nextPosition: 'Следећи положај',
   instruments: {
     InstrumentId.chromatic: 'Хроматски (било који тон)',
     InstrumentId.guitar: 'Гитара',

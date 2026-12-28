@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/widgets.dart';
 
+import '../music/chords.dart';
 import '../music/instruments.dart';
 import '../music/note.dart';
 import 'languages/ar.dart';
@@ -167,6 +168,14 @@ class AppStrings {
   /// Name of [note] without its octave; [naming] null follows the language.
   String noteName(Note note, NoteNaming? naming) =>
       note.name(naming ?? text.naming, solfege: text.solfege);
+
+  /// "Am7", "Lam7": the root as notes are written, then the symbol.
+  String chordName(Chord chord, NoteNaming? naming) =>
+      chordNotes(chord, naming).first + chord.type.symbol;
+
+  /// The notes of [chord] from its root up.
+  List<String> chordNotes(Chord chord, NoteNaming? naming) =>
+      chord.noteNames(naming ?? text.naming, solfege: text.solfege);
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

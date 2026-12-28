@@ -1,5 +1,5 @@
 name: tempitch
-description: Tuner for guitar, bass, ukulele, violin and other string instruments, with a tuning fork and a metronome.
+description: Tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.
 publish_to: none
 version: 0.1.0+1
 
