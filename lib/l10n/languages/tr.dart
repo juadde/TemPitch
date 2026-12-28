@@ -44,6 +44,14 @@ const tr = Translation(
   clicksPerBeat: 'Vuruş başına tık',
   accentFirst: 'İlk vuruşu vurgula',
   tapTempo: 'Tempoyu vur',
+  chords: 'Akorlar',
+  favorites: 'Favoriler',
+  noFavorite:
+      'Henüz favori yok. Bir akoru burada saklamak için yanındaki yıldıza dokunun.',
+  addFavorite: 'Favorilere ekle',
+  removeFavorite: 'Favorilerden kaldır',
+  previousPosition: 'Önceki pozisyon',
+  nextPosition: 'Sonraki pozisyon',
   instruments: {
     InstrumentId.chromatic: 'Kromatik (her nota)',
     InstrumentId.guitar: 'Gitar',

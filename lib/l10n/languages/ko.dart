@@ -41,6 +41,13 @@ const ko = Translation(
   clicksPerBeat: '박자당 클릭',
   accentFirst: '첫 박자 강조',
   tapTempo: '탭하여 템포 설정',
+  chords: '코드',
+  favorites: '즐겨찾기',
+  noFavorite: '아직 즐겨찾기가 없습니다. 코드 옆의 별을 탭하면 여기에 저장됩니다.',
+  addFavorite: '즐겨찾기에 추가',
+  removeFavorite: '즐겨찾기에서 삭제',
+  previousPosition: '이전 포지션',
+  nextPosition: '다음 포지션',
   instruments: {
     InstrumentId.chromatic: '크로매틱(모든 음)',
     InstrumentId.guitar: '기타',

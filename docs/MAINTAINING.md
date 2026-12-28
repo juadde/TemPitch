@@ -44,8 +44,8 @@ Keep the file and its password safe, outside the repository. Then, in Settings >
 | Folder | Content |
 | --- | --- |
 | `lib/audio` | Pitch detection, microphone, notes and metronome sounds |
-| `lib/music` | Notes, instruments and tunings |
-| `lib/state` | Riverpod providers: tuner, tuning fork, metronome and settings |
+| `lib/music` | Notes, instruments, tunings and chords |
+| `lib/state` | Riverpod providers: tuner, chords, tuning fork, metronome and settings |
 | `lib/ui` | Screens |
 | `lib/l10n` | Texts, one file per language |
 | `tool` | Platform folders, packages and pipeline scripts |
@@ -60,9 +60,13 @@ The `android/`, `ios/`, `linux/runner/`, `macos/`, `web/` and `windows/` folders
 
 `barWav` computes a whole bar, with each click on its sample, and the audio engine repeats it. No timer decides when a click sounds, so a busy device cannot make it late. The dots on the screen follow the position of the player.
 
+### How chords are found
+
+No list of shapes: `voicingsFor` in `lib/music/chords.dart` tries every way to press the strings of a tuning, keeps those a hand can hold with the right notes, and sorts them by difficulty. A new tuning therefore has its chords at once. `test/chords_test.dart` checks that the first shape is the one chord books show, for the common chords of each instrument: after a change to the sorting, or when a musician reports a strange shape, add the expected one there. Favorites are saved as `Chord.id` (`9:minor`): never rename a `ChordType`.
+
 ### Add an instrument or a tuning
 
-Add its id and notes in `lib/music/instruments.dart`, its name in every file of `lib/l10n/languages/`, and its number of strings in `test/music_test.dart`.
+Add its id and notes in `lib/music/instruments.dart`, its name in every file of `lib/l10n/languages/`, and its number of strings in `test/music_test.dart`. If chords are played on it, add it to `chordInstruments`.
 
 ### Add or correct a language
 

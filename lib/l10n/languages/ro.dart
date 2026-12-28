@@ -45,6 +45,14 @@ const ro = Translation(
   clicksPerBeat: 'Clicuri pe timp',
   accentFirst: 'Accentuează primul timp',
   tapTempo: 'Bate tempoul',
+  chords: 'Acorduri',
+  favorites: 'Favorite',
+  noFavorite:
+      'Niciun favorit încă. Atinge steaua de lângă un acord ca să îl păstrezi aici.',
+  addFavorite: 'Adaugă la favorite',
+  removeFavorite: 'Elimină din favorite',
+  previousPosition: 'Poziția anterioară',
+  nextPosition: 'Poziția următoare',
   instruments: {
     InstrumentId.chromatic: 'Cromatic (orice notă)',
     InstrumentId.guitar: 'Chitară',

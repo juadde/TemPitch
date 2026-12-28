@@ -73,8 +73,8 @@ if [ -f web/index.html ]; then
   # already there, so that a change to it applies.
   perl -0pi -e 'BEGIN { open(my $file, "<", "tool/web/loading.html") or die $!; local $/; $loading = <$file>; }
     s|  <!-- loading: start.*<!-- loading: end -->\n||s; s|<body>\n|<body>\n$loading|' web/index.html
-  perl -pi -e "s|<title>[^<]*</title>|<title>$APP_NAME</title>|; s|(apple-mobile-web-app-title\" content=\")[^\"]*|\${1}$APP_NAME|; s|(name=\"description\" content=\")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a tuning fork and a metronome.|" web/index.html
-  perl -pi -e "s|(\"(?:name\|short_name)\": \")[^\"]*|\${1}$APP_NAME|; s|(\"description\": \")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a tuning fork and a metronome.|" web/manifest.json
+  perl -pi -e "s|<title>[^<]*</title>|<title>$APP_NAME</title>|; s|(apple-mobile-web-app-title\" content=\")[^\"]*|\${1}$APP_NAME|; s|(name=\"description\" content=\")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.|" web/index.html
+  perl -pi -e "s|(\"(?:name\|short_name)\": \")[^\"]*|\${1}$APP_NAME|; s|(\"description\": \")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.|" web/manifest.json
   require web/index.html 'init_soloud.js'
   require web/index.html 'id="loading"'
   require web/index.html "<title>$APP_NAME</title>"

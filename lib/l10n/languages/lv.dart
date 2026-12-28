@@ -45,6 +45,14 @@ const lv = Translation(
   clicksPerBeat: 'Klikšķi sitienā',
   accentFirst: 'Uzsvērt pirmo sitienu',
   tapTempo: 'Piesist tempu',
+  chords: 'Akordi',
+  favorites: 'Izlase',
+  noFavorite:
+      'Izlase vēl ir tukša. Pieskarieties zvaigznītei blakus akordam, lai to saglabātu šeit.',
+  addFavorite: 'Pievienot izlasei',
+  removeFavorite: 'Noņemt no izlases',
+  previousPosition: 'Iepriekšējā pozīcija',
+  nextPosition: 'Nākamā pozīcija',
   instruments: {
     InstrumentId.chromatic: 'Hromatisks (jebkura nots)',
     InstrumentId.guitar: 'Ģitāra',

@@ -44,6 +44,14 @@ const hr = Translation(
   clicksPerBeat: 'Klikovi po dobi',
   accentFirst: 'Naglasi prvu dobu',
   tapTempo: 'Otkucaj tempo',
+  chords: 'Akordi',
+  favorites: 'Omiljeni',
+  noFavorite:
+      'Još nema omiljenih. Dodirnite zvjezdicu pokraj akorda da ga spremite ovdje.',
+  addFavorite: 'Dodaj u omiljene',
+  removeFavorite: 'Ukloni iz omiljenih',
+  previousPosition: 'Prethodni položaj',
+  nextPosition: 'Sljedeći položaj',
   instruments: {
     InstrumentId.chromatic: 'Kromatski (bilo koji ton)',
     InstrumentId.guitar: 'Gitara',

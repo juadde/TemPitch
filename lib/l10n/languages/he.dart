@@ -42,6 +42,13 @@ const he = Translation(
   clicksPerBeat: 'נקישות בפעמה',
   accentFirst: 'הדגשת הפעמה הראשונה',
   tapTempo: 'הקישו את הקצב',
+  chords: 'אקורדים',
+  favorites: 'מועדפים',
+  noFavorite: 'אין עדיין מועדפים. הקישו על הכוכב ליד אקורד כדי לשמור אותו כאן.',
+  addFavorite: 'הוספה למועדפים',
+  removeFavorite: 'הסרה מהמועדפים',
+  previousPosition: 'התנוחה הקודמת',
+  nextPosition: 'התנוחה הבאה',
   instruments: {
     InstrumentId.chromatic: 'כרומטי (כל צליל)',
     InstrumentId.guitar: 'גיטרה',

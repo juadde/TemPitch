@@ -44,6 +44,13 @@ class Translation {
     required this.clicksPerBeat,
     required this.accentFirst,
     required this.tapTempo,
+    required this.chords,
+    required this.favorites,
+    required this.noFavorite,
+    required this.addFavorite,
+    required this.removeFavorite,
+    required this.previousPosition,
+    required this.nextPosition,
     required this.instruments,
     required this.tunings,
   });
@@ -93,6 +100,13 @@ class Translation {
   final String clicksPerBeat;
   final String accentFirst;
   final String tapTempo;
+  final String chords;
+  final String favorites;
+  final String noFavorite;
+  final String addFavorite;
+  final String removeFavorite;
+  final String previousPosition;
+  final String nextPosition;
   final Map<InstrumentId, String> instruments;
 
   /// Only the tunings with a name to translate: guitarists say "Drop D" or

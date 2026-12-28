@@ -41,6 +41,13 @@ const ja = Translation(
   clicksPerBeat: '1拍のクリック数',
   accentFirst: '1拍目を強調',
   tapTempo: 'タップでテンポ設定',
+  chords: 'コード',
+  favorites: 'お気に入り',
+  noFavorite: 'お気に入りはまだありません。コードの横の星をタップすると、ここに保存されます。',
+  addFavorite: 'お気に入りに追加',
+  removeFavorite: 'お気に入りから削除',
+  previousPosition: '前のポジション',
+  nextPosition: '次のポジション',
   instruments: {
     InstrumentId.chromatic: 'クロマチック（すべての音）',
     InstrumentId.guitar: 'ギター',

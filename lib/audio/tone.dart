@@ -46,3 +46,47 @@ Uint8List toneWav(
   }
   return wavFile(samples, sampleRate: sampleRate);
 }
+
+/// A strummed chord, as a WAV file: the strings start one after the other,
+/// then die away.
+Uint8List strumWav(List<double> frequencies, {int sampleRate = 44100}) {
+  const seconds = 2.5;
+  const between = 0.035;
+  final samples = Float64List((seconds * sampleRate).round());
+  final attack = sampleRate ~/ 500;
+  for (final (string, frequency) in frequencies.indexed) {
+    final start = (string * between * sampleRate).round();
+    for (final (h, strength) in Timbre.string.harmonics.indexed) {
+      final pitch = (h + 1) * frequency;
+      if (pitch >= sampleRate / 2) break;
+      // A decaying sine, each sample from the one before: many times faster
+      // than sin() and exp(), which a phone would make the player wait for.
+      // The high harmonics fade first, as on a string.
+      final decay = math.exp(-(1.2 + 0.7 * h) / sampleRate);
+      final angle = 2 * math.pi * pitch / sampleRate;
+      final cos = decay * math.cos(angle);
+      final sin = decay * math.sin(angle);
+      var re = strength;
+      var im = 0.0;
+      for (var i = start; i < samples.length; i++) {
+        final rise = i - start < attack ? (i - start) / attack : 1.0;
+        samples[i] += im * rise;
+        final next = re * cos - im * sin;
+        im = re * sin + im * cos;
+        re = next;
+      }
+    }
+  }
+  var peak = 0.0;
+  for (final sample in samples) {
+    peak = math.max(peak, sample.abs());
+  }
+  if (peak == 0) return wavFile(samples, sampleRate: sampleRate);
+  final release = sampleRate ~/ 5;
+  for (var i = 0; i < samples.length; i++) {
+    // Silent at the end, not cut.
+    final fall = math.min(1.0, (samples.length - 1 - i) / release);
+    samples[i] *= 0.8 / peak * fall;
+  }
+  return wavFile(samples, sampleRate: sampleRate);
+}

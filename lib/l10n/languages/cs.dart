@@ -44,6 +44,14 @@ const cs = Translation(
   clicksPerBeat: 'Kliknutí na dobu',
   accentFirst: 'Přízvuk na první době',
   tapTempo: 'Vyťukat tempo',
+  chords: 'Akordy',
+  favorites: 'Oblíbené',
+  noFavorite:
+      'Zatím nic oblíbeného. Klepnutím na hvězdičku vedle akordu ho uložíte sem.',
+  addFavorite: 'Přidat do oblíbených',
+  removeFavorite: 'Odebrat z oblíbených',
+  previousPosition: 'Předchozí poloha',
+  nextPosition: 'Další poloha',
   instruments: {
     InstrumentId.chromatic: 'Chromatická (jakýkoli tón)',
     InstrumentId.guitar: 'Kytara',

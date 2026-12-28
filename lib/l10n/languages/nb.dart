@@ -44,6 +44,14 @@ const nb = Translation(
   clicksPerBeat: 'Klikk per slag',
   accentFirst: 'Betone første slag',
   tapTempo: 'Slå tempoet',
+  chords: 'Akkorder',
+  favorites: 'Favoritter',
+  noFavorite:
+      'Ingen favoritter ennå. Trykk på stjernen ved siden av en akkord for å lagre den her.',
+  addFavorite: 'Legg til i favoritter',
+  removeFavorite: 'Fjern fra favoritter',
+  previousPosition: 'Forrige posisjon',
+  nextPosition: 'Neste posisjon',
   instruments: {
     InstrumentId.chromatic: 'Kromatisk (alle toner)',
     InstrumentId.guitar: 'Gitar',

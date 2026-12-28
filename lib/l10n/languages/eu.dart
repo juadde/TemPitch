@@ -45,6 +45,14 @@ const eu = Translation(
   clicksPerBeat: 'Klikak pultsuko',
   accentFirst: 'Azentuatu lehen pultsua',
   tapTempo: 'Markatu tempoa',
+  chords: 'Akordeak',
+  favorites: 'Gogokoak',
+  noFavorite:
+      'Oraindik ez dago gogokorik. Ukitu akorde baten ondoko izarra hemen gordetzeko.',
+  addFavorite: 'Gehitu gogokoetara',
+  removeFavorite: 'Kendu gogokoetatik',
+  previousPosition: 'Aurreko posizioa',
+  nextPosition: 'Hurrengo posizioa',
   instruments: {
     InstrumentId.chromatic: 'Kromatikoa (edozein nota)',
     InstrumentId.guitar: 'Gitarra',
