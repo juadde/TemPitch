@@ -5,18 +5,83 @@ import '../l10n/app_strings.dart';
 import '../music/instruments.dart';
 import '../state/settings.dart';
 
-Future<void> showInstrumentSheet(BuildContext context) =>
+/// The instrument and its tuning, and the way to change them.
+class InstrumentButton extends StatelessWidget {
+  const InstrumentButton({
+    super.key,
+    required this.instrument,
+    required this.tuning,
+    this.choices = instruments,
+  });
+
+  final Instrument instrument;
+  final Tuning? tuning;
+
+  /// The instruments to choose from.
+  final List<Instrument> choices;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
+    final text = strings.text;
+    final theme = Theme.of(context);
+    final tuning = this.tuning;
+    return Tooltip(
+      message: text.instrument,
+      child: InkWell(
+        key: const Key('instrument'),
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => showInstrumentSheet(context, choices),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      strings.instrumentName(instrument.id),
+                      style: theme.textTheme.titleMedium,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (tuning != null)
+                      Text(
+                        strings.tuningName(tuning.id),
+                        style: theme.textTheme.bodySmall,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_drop_down),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> showInstrumentSheet(
+  BuildContext context,
+  List<Instrument> choices,
+) =>
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => const _InstrumentSheet(),
+      builder: (context) => _InstrumentSheet(choices),
     );
 
 /// Instruments, each with its tunings once chosen.
 class _InstrumentSheet extends ConsumerWidget {
-  const _InstrumentSheet();
+  const _InstrumentSheet(this.choices);
+
+  final List<Instrument> choices;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,7 +98,7 @@ class _InstrumentSheet extends ConsumerWidget {
         controller: scroll,
         padding: const EdgeInsets.only(bottom: 16),
         children: [
-          for (final instrument in instruments) ...[
+          for (final instrument in choices) ...[
             ListTile(
               key: Key('instrument-${instrument.id.name}'),
               title: Text(strings.instrumentName(instrument.id)),

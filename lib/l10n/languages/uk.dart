@@ -46,6 +46,14 @@ const uk = Translation(
   clicksPerBeat: 'Клацань на долю',
   accentFirst: 'Акцент на першій долі',
   tapTempo: 'Настукати темп',
+  chords: 'Акорди',
+  favorites: 'Вибране',
+  noFavorite:
+      'У вибраному ще нічого немає. Торкніться зірки біля акорду, щоб зберегти його тут.',
+  addFavorite: 'Додати до вибраного',
+  removeFavorite: 'Вилучити з вибраного',
+  previousPosition: 'Попередня позиція',
+  nextPosition: 'Наступна позиція',
   instruments: {
     InstrumentId.chromatic: 'Хроматичний (будь-яка нота)',
     InstrumentId.guitar: 'Гітара',

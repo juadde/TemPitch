@@ -44,6 +44,14 @@ const et = Translation(
   clicksPerBeat: 'Klõpse löögi kohta',
   accentFirst: 'Rõhuta esimest lööki',
   tapTempo: 'Koputa tempot',
+  chords: 'Akordid',
+  favorites: 'Lemmikud',
+  noFavorite:
+      'Lemmikuid veel pole. Akordi siia salvestamiseks puuduta selle kõrval olevat tähte.',
+  addFavorite: 'Lisa lemmikutesse',
+  removeFavorite: 'Eemalda lemmikutest',
+  previousPosition: 'Eelmine asend',
+  nextPosition: 'Järgmine asend',
   instruments: {
     InstrumentId.chromatic: 'Kromaatiline (iga noot)',
     InstrumentId.guitar: 'Kitarr',

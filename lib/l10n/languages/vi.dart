@@ -44,6 +44,14 @@ const vi = Translation(
   clicksPerBeat: 'Số tiếng mỗi phách',
   accentFirst: 'Nhấn phách đầu',
   tapTempo: 'Gõ nhịp',
+  chords: 'Hợp âm',
+  favorites: 'Yêu thích',
+  noFavorite:
+      'Chưa có mục yêu thích. Chạm vào ngôi sao cạnh hợp âm để lưu vào đây.',
+  addFavorite: 'Thêm vào yêu thích',
+  removeFavorite: 'Xóa khỏi yêu thích',
+  previousPosition: 'Thế bấm trước',
+  nextPosition: 'Thế bấm tiếp theo',
   instruments: {
     InstrumentId.chromatic: 'Bán cung (mọi nốt)',
     InstrumentId.guitar: 'Guitar',

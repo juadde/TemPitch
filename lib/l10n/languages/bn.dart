@@ -45,6 +45,14 @@ const bn = Translation(
   clicksPerBeat: 'প্রতি বিটে ক্লিক',
   accentFirst: 'প্রথম বিটে জোর',
   tapTempo: 'ট্যাপ করে টেম্পো দিন',
+  chords: 'কর্ড',
+  favorites: 'পছন্দের',
+  noFavorite:
+      'এখনও পছন্দের কিছু নেই। কোনো কর্ড এখানে রাখতে তার পাশের তারায় ট্যাপ করুন।',
+  addFavorite: 'পছন্দের তালিকায় যোগ করুন',
+  removeFavorite: 'পছন্দের তালিকা থেকে সরান',
+  previousPosition: 'আগের অবস্থান',
+  nextPosition: 'পরের অবস্থান',
   instruments: {
     InstrumentId.chromatic: 'ক্রোমাটিক (যেকোনো সুর)',
     InstrumentId.guitar: 'গিটার',

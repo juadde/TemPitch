@@ -44,6 +44,14 @@ const fi = Translation(
   clicksPerBeat: 'Naksahduksia iskussa',
   accentFirst: 'Korosta ensimmäistä iskua',
   tapTempo: 'Naputa tempo',
+  chords: 'Soinnut',
+  favorites: 'Suosikit',
+  noFavorite:
+      'Ei vielä suosikkeja. Tallenna sointu tänne napauttamalla sen vieressä olevaa tähteä.',
+  addFavorite: 'Lisää suosikkeihin',
+  removeFavorite: 'Poista suosikeista',
+  previousPosition: 'Edellinen asema',
+  nextPosition: 'Seuraava asema',
   instruments: {
     InstrumentId.chromatic: 'Kromaattinen (mikä tahansa nuotti)',
     InstrumentId.guitar: 'Kitara',

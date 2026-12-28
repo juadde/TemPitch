@@ -44,6 +44,14 @@ const hu = Translation(
   clicksPerBeat: 'Kattanások ütésenként',
   accentFirst: 'Az első ütés hangsúlyozása',
   tapTempo: 'Tempó kopogása',
+  chords: 'Akkordok',
+  favorites: 'Kedvencek',
+  noFavorite:
+      'Még nincs kedvenc. Koppints az akkord melletti csillagra, hogy ide kerüljön.',
+  addFavorite: 'Hozzáadás a kedvencekhez',
+  removeFavorite: 'Eltávolítás a kedvencek közül',
+  previousPosition: 'Előző fekvés',
+  nextPosition: 'Következő fekvés',
   instruments: {
     InstrumentId.chromatic: 'Kromatikus (bármely hang)',
     InstrumentId.guitar: 'Gitár',

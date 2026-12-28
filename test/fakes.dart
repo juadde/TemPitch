@@ -63,15 +63,17 @@ class FakeMicrophone implements Microphone {
 class FakeLoopPlayer implements LoopPlayer {
   Uint8List? wav;
   int plays = 0;
+  bool? looping;
   Object? error;
 
   @override
   Duration? position;
 
   @override
-  Future<void> play(Uint8List wav) async {
+  Future<void> play(Uint8List wav, {bool loop = true}) async {
     if (error case final error?) throw error;
     this.wav = wav;
+    looping = loop;
     plays++;
     position = Duration.zero;
   }

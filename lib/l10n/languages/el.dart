@@ -47,6 +47,14 @@ const el = Translation(
   clicksPerBeat: 'Κλικ ανά χτύπο',
   accentFirst: 'Τονισμός του πρώτου χτύπου',
   tapTempo: 'Χτυπήστε το τέμπο',
+  chords: 'Συγχορδίες',
+  favorites: 'Αγαπημένα',
+  noFavorite:
+      'Δεν υπάρχουν ακόμη αγαπημένα. Πατήστε το αστέρι δίπλα σε μια συγχορδία για να τη φυλάξετε εδώ.',
+  addFavorite: 'Προσθήκη στα αγαπημένα',
+  removeFavorite: 'Αφαίρεση από τα αγαπημένα',
+  previousPosition: 'Προηγούμενη θέση',
+  nextPosition: 'Επόμενη θέση',
   instruments: {
     InstrumentId.chromatic: 'Χρωματικό (κάθε νότα)',
     InstrumentId.guitar: 'Κιθάρα',

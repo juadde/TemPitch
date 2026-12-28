@@ -45,6 +45,14 @@ const icelandic = Translation(
   clicksPerBeat: 'Smellir í slagi',
   accentFirst: 'Áhersla á fyrsta slag',
   tapTempo: 'Sláðu taktinn',
+  chords: 'Hljómar',
+  favorites: 'Uppáhald',
+  noFavorite:
+      'Ekkert uppáhald enn. Ýttu á stjörnuna við hliðina á hljómi til að geyma hann hér.',
+  addFavorite: 'Bæta við uppáhald',
+  removeFavorite: 'Fjarlægja úr uppáhaldi',
+  previousPosition: 'Fyrri staða',
+  nextPosition: 'Næsta staða',
   instruments: {
     InstrumentId.chromatic: 'Krómatísk (allar nótur)',
     InstrumentId.guitar: 'Gítar',

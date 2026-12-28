@@ -233,6 +233,60 @@ void main() {
     expect(fakes.microphone.listening, isTrue);
   });
 
+  testWidgets('chords and favorites', (tester) async {
+    await launch(tester);
+    await tap(tester, 'tool-chords');
+    expect(textOf(tester, 'chord-name'), 'C');
+    expect(textOf(tester, 'chord-notes'), 'C · E · G');
+    expect(find.bySemanticsLabel('x 3 2 0 1 0'), findsOneWidget);
+
+    await tap(tester, 'favorites');
+    expect(find.text(en.noFavorite), findsOneWidget);
+    await tap(tester, 'favorites');
+
+    await tap(tester, 'root-9');
+    await tap(tester, 'type-minor');
+    expect(textOf(tester, 'chord-name'), 'Am');
+    await tap(tester, 'position-next');
+    expect(textOf(tester, 'position'), startsWith('2 / '));
+    expect(find.byTooltip(en.addFavorite), findsOneWidget);
+    await tap(tester, 'favorite');
+    expect(find.byTooltip(en.removeFavorite), findsOneWidget);
+    await tap(tester, 'root-2');
+    expect(find.byTooltip(en.addFavorite), findsOneWidget);
+
+    await tap(tester, 'favorites');
+    expect(find.bySemanticsLabel(RegExp('x 0 2 2 1 0')), findsOneWidget);
+    // The same favorites on another instrument, with its own shapes.
+    await tap(tester, 'instrument');
+    expect(find.byKey(const Key('instrument-violin')), findsNothing);
+    await scrollTo(tester, 'instrument-ukulele');
+    await tap(tester, 'instrument-ukulele');
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(RegExp('2 0 0 0')), findsOneWidget);
+    await tap(tester, 'favorite-9:minor');
+    expect(textOf(tester, 'chord-name'), 'Am');
+    await tap(tester, 'favorite');
+    await tap(tester, 'favorites');
+    expect(find.text(en.noFavorite), findsOneWidget);
+  });
+
+  testWidgets('plays a chord, until another tool is chosen', (tester) async {
+    await launch(tester);
+    await tap(tester, 'tool-chords');
+    await tap(tester, 'chord-play');
+    expect(fakes.player.wav, isNotNull);
+    expect(fakes.player.looping, isFalse);
+    await tap(tester, 'tool-tuner');
+    expect(fakes.player.wav, isNull);
+
+    await tap(tester, 'tool-chords');
+    fakes.player.error = StateError('no output');
+    await tap(tester, 'chord-play');
+    expect(find.text(en.toneFailed), findsOneWidget);
+  });
+
   testWidgets('tuning fork', (tester) async {
     await launch(tester);
     await tap(tester, 'tool-tuningFork');
@@ -317,7 +371,11 @@ void main() {
       ]) {
         tester.view.physicalSize = size;
         tester.platformDispatcher.textScaleFactorTestValue = scale;
-        await launch(tester, {'language': tag, 'instrument': 'guitar7'});
+        await launch(tester, {
+          'language': tag,
+          'instrument': 'guitar7',
+          'chord': '8:minorMajorSeventh',
+        });
         fakes.microphone.error =
             const MicrophoneException(MicrophoneProblem.permissionDenied);
         await tap(tester, 'start');
@@ -331,6 +389,11 @@ void main() {
         await tap(tester, 'instrument');
         await tester.tapAt(const Offset(5, 5));
         await tester.pumpAndSettle();
+        await tap(tester, 'tool-chords');
+        await tap(tester, 'favorites');
+        await tap(tester, 'favorites');
+        await tap(tester, 'favorite');
+        await tap(tester, 'favorites');
         await tap(tester, 'tool-tuningFork');
         await tap(tester, 'fork-play');
         await tap(tester, 'tool-metronome');
@@ -352,12 +415,18 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       expect(find.bySemanticsLabel('A 2, In tune'), findsOneWidget);
-      for (final tool in ['tool-tuningFork', 'tool-metronome']) {
+      for (final tool in ['tool-chords', 'tool-tuningFork', 'tool-metronome']) {
         await tap(tester, tool);
         await expectLater(tester, meetsGuideline(textContrastGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       }
+      await tap(tester, 'tool-chords');
+      await tap(tester, 'favorite');
+      await tap(tester, 'favorites');
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     }
     tester.platformDispatcher.clearAllTestValues();
     semantics.dispose();

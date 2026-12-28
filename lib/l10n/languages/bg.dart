@@ -44,6 +44,14 @@ const bg = Translation(
   clicksPerBeat: 'Кликове на удар',
   accentFirst: 'Акцент на първия удар',
   tapTempo: 'Почукай темпото',
+  chords: 'Акорди',
+  favorites: 'Любими',
+  noFavorite:
+      'Все още няма любими. Докоснете звездата до акорд, за да го запазите тук.',
+  addFavorite: 'Добавяне в любими',
+  removeFavorite: 'Премахване от любими',
+  previousPosition: 'Предишна позиция',
+  nextPosition: 'Следваща позиция',
   instruments: {
     InstrumentId.chromatic: 'Хроматичен (всяка нота)',
     InstrumentId.guitar: 'Китара',

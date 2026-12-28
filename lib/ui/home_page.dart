@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../l10n/app_strings.dart';
+import '../state/chords.dart';
 import '../state/metronome.dart';
 import '../state/tuner.dart';
 import '../state/tuning_fork.dart';
+import 'chords_page.dart';
 import 'metronome_page.dart';
 import 'settings_sheet.dart';
 import 'tuner_page.dart';
@@ -17,9 +19,9 @@ final keepAwakeProvider = Provider<Future<void> Function(bool)>(
   (ref) => (on) => WakelockPlus.toggle(enable: on),
 );
 
-enum _Tool { tuner, tuningFork, metronome }
+enum _Tool { tuner, chords, tuningFork, metronome }
 
-/// The three tools. Only the one on screen makes or hears sound.
+/// The tools. Only the one on screen makes or hears sound.
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
@@ -74,6 +76,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   void _stopSounds() {
+    if (_tool == _Tool.chords) ref.read(chordsProvider.notifier).stop();
     ref.read(tuningForkProvider.notifier).stop();
     if (ref.read(metronomeProvider).playing) {
       ref.read(metronomeProvider.notifier).stop();
@@ -109,6 +112,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       )
       ..listen(metronomeProvider.select((s) => s.playing), _keepAwake)
       ..listen(tunerProvider.select((s) => s.toneFailed), _onFailure)
+      ..listen(chordsProvider.select((s) => s.failed), _onFailure)
       ..listen(tuningForkProvider.select((s) => s.failed), _onFailure)
       ..listen(metronomeProvider.select((s) => s.failed), _onFailure);
     final text = AppStrings.of(context).text;
@@ -120,11 +124,13 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
     final page = switch (_tool) {
       _Tool.tuner => TunerPage(settings: settings),
+      _Tool.chords => ChordsPage(settings: settings),
       _Tool.tuningFork => TuningForkPage(settings: settings),
       _Tool.metronome => MetronomePage(settings: settings),
     };
     final tools = [
       (const Icon(Icons.speed, key: Key('tool-tuner')), text.tuner),
+      (const Icon(Icons.grid_on, key: Key('tool-chords')), text.chords),
       (
         const Icon(Icons.music_note, key: Key('tool-tuningFork')),
         text.tuningFork

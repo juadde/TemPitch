@@ -44,6 +44,14 @@ const da = Translation(
   clicksPerBeat: 'Klik pr. slag',
   accentFirst: 'Beton første slag',
   tapTempo: 'Slå tempoet',
+  chords: 'Akkorder',
+  favorites: 'Favoritter',
+  noFavorite:
+      'Ingen favoritter endnu. Tryk på stjernen ved siden af en akkord for at gemme den her.',
+  addFavorite: 'Føj til favoritter',
+  removeFavorite: 'Fjern fra favoritter',
+  previousPosition: 'Forrige position',
+  nextPosition: 'Næste position',
   instruments: {
     InstrumentId.chromatic: 'Kromatisk (alle toner)',
     InstrumentId.guitar: 'Guitar',

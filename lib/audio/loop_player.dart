@@ -2,10 +2,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_soloud/flutter_soloud.dart';
 
-/// Plays one sound at a time, in a loop.
+/// Plays one sound at a time, in a loop unless told otherwise.
 abstract interface class LoopPlayer {
   /// Replaces the sound being played, if any. [wav]: a whole WAV file.
-  Future<void> play(Uint8List wav);
+  Future<void> play(Uint8List wav, {bool loop = true});
   Future<void> stop();
 
   /// How long the sound has been playing, possibly counted again from zero
@@ -27,7 +27,7 @@ class SoLoudLoopPlayer implements LoopPlayer {
   int _request = 0;
 
   @override
-  Future<void> play(Uint8List wav) async {
+  Future<void> play(Uint8List wav, {bool loop = true}) async {
     final request = ++_request;
     if (!_soloud.isInitialized) await _soloud.init();
     if (request != _request) return;
@@ -38,7 +38,7 @@ class SoLoudLoopPlayer implements LoopPlayer {
     }
     _release();
     _source = source;
-    _handle = _soloud.play(source, looping: true);
+    _handle = _soloud.play(source, looping: loop);
   }
 
   @override

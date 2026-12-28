@@ -43,6 +43,14 @@ const sl = Translation(
   clicksPerBeat: 'Kliki na udarec',
   accentFirst: 'Poudari prvi udarec',
   tapTempo: 'Vtipkaj tempo',
+  chords: 'Akordi',
+  favorites: 'Priljubljeni',
+  noFavorite:
+      'Ni še priljubljenih. Tapnite zvezdico ob akordu, da ga shranite sem.',
+  addFavorite: 'Dodaj med priljubljene',
+  removeFavorite: 'Odstrani iz priljubljenih',
+  previousPosition: 'Prejšnja lega',
+  nextPosition: 'Naslednja lega',
   instruments: {
     InstrumentId.chromatic: 'Kromatično (kateri koli ton)',
     InstrumentId.guitar: 'Kitara',

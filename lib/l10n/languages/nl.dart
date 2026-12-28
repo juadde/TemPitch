@@ -46,6 +46,14 @@ const nl = Translation(
   clicksPerBeat: 'Klikken per tel',
   accentFirst: 'Accent op de eerste tel',
   tapTempo: 'Tik het tempo',
+  chords: 'Akkoorden',
+  favorites: 'Favorieten',
+  noFavorite:
+      'Nog geen favorieten. Tik op de ster naast een akkoord om het hier te bewaren.',
+  addFavorite: 'Toevoegen aan favorieten',
+  removeFavorite: 'Verwijderen uit favorieten',
+  previousPosition: 'Vorige positie',
+  nextPosition: 'Volgende positie',
   instruments: {
     InstrumentId.chromatic: 'Chromatisch (elke noot)',
     InstrumentId.guitar: 'Gitaar',
