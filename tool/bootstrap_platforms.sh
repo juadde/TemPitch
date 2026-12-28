@@ -69,6 +69,11 @@ if [ -f web/index.html ]; then
   if ! grep -q 'init_soloud.js' web/index.html; then
     perl -0pi -e 's|</body>|  <script src="assets/packages/flutter_soloud/web/init_soloud.js" defer></script>\n</body>|' web/index.html
   fi
+  # Sound on the iPhone: before the app, which asks for the microphone.
+  cp tool/web/audio.js web/audio.js
+  if ! grep -q 'src="audio.js"' web/index.html; then
+    perl -0pi -e 's|</head>|  <script src="audio.js"></script>\n</head>|' web/index.html
+  fi
   # The spinner shown while the browser downloads the app. Replaced when it is
   # already there, so that a change to it applies.
   perl -0pi -e 'BEGIN { open(my $file, "<", "tool/web/loading.html") or die $!; local $/; $loading = <$file>; }
@@ -76,6 +81,7 @@ if [ -f web/index.html ]; then
   perl -pi -e "s|<title>[^<]*</title>|<title>$APP_NAME</title>|; s|(apple-mobile-web-app-title\" content=\")[^\"]*|\${1}$APP_NAME|; s|(name=\"description\" content=\")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.|" web/index.html
   perl -pi -e "s|(\"(?:name\|short_name)\": \")[^\"]*|\${1}$APP_NAME|; s|(\"description\": \")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.|" web/manifest.json
   require web/index.html 'init_soloud.js'
+  require web/index.html 'src="audio.js"'
   require web/index.html 'id="loading"'
   require web/index.html "<title>$APP_NAME</title>"
   require web/manifest.json "\"name\": \"$APP_NAME\""

@@ -1,14 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Spreads [children] over the height of the screen, and scrolls when they
-/// do not fit (phone on its side, large text).
+/// do not fit (phone on its side, large text, bars of a browser).
 class PageBody extends StatelessWidget {
-  const PageBody({super.key, required this.children});
+  const PageBody({super.key, required this.children, this.footer});
 
   final List<Widget> Function(double height) children;
 
+  /// See [PageFrame].
+  final Widget? footer;
+
   @override
-  Widget build(BuildContext context) => SafeArea(
+  Widget build(BuildContext context) => PageFrame(
+        footer: footer,
         child: LayoutBuilder(
           builder: (context, box) => SingleChildScrollView(
             child: Center(
@@ -18,7 +22,7 @@ class PageBody extends StatelessWidget {
                   minHeight: box.maxHeight,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: children(box.maxHeight),
@@ -27,6 +31,28 @@ class PageBody extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      );
+}
+
+/// Keeps the main buttons of a page in sight, below what may scroll.
+class PageFrame extends StatelessWidget {
+  const PageFrame({super.key, required this.child, required this.footer});
+
+  final Widget child;
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        child: Column(
+          children: [
+            Expanded(child: child),
+            if (footer case final footer?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                child: footer,
+              ),
+          ],
         ),
       );
 }

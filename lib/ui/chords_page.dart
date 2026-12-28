@@ -68,13 +68,6 @@ class _Library extends ConsumerWidget {
     return PageBody(
       children: (height) => [
         _ChordView(diagramWidth: (height * 0.36).clamp(140, 240)),
-        const SizedBox(height: 8),
-        FilledButton.icon(
-          key: const Key('chord-play'),
-          icon: const Icon(Icons.play_arrow),
-          label: Text(text.play),
-          onPressed: controller.play,
-        ),
         const SizedBox(height: 16),
         _Choices(
           children: [
@@ -105,6 +98,12 @@ class _Library extends ConsumerWidget {
           ],
         ),
       ],
+      footer: FilledButton.icon(
+        key: const Key('chord-play'),
+        icon: const Icon(Icons.play_arrow),
+        label: Text(text.play),
+        onPressed: controller.play,
+      ),
     );
   }
 
