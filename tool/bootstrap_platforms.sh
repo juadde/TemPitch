@@ -69,9 +69,14 @@ if [ -f web/index.html ]; then
   if ! grep -q 'init_soloud.js' web/index.html; then
     perl -0pi -e 's|</body>|  <script src="assets/packages/flutter_soloud/web/init_soloud.js" defer></script>\n</body>|' web/index.html
   fi
+  # The spinner shown while the browser downloads the app. Replaced when it is
+  # already there, so that a change to it applies.
+  perl -0pi -e 'BEGIN { open(my $file, "<", "tool/web/loading.html") or die $!; local $/; $loading = <$file>; }
+    s|  <!-- loading: start.*<!-- loading: end -->\n||s; s|<body>\n|<body>\n$loading|' web/index.html
   perl -pi -e "s|<title>[^<]*</title>|<title>$APP_NAME</title>|; s|(apple-mobile-web-app-title\" content=\")[^\"]*|\${1}$APP_NAME|; s|(name=\"description\" content=\")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.|" web/index.html
   perl -pi -e "s|(\"(?:name\|short_name)\": \")[^\"]*|\${1}$APP_NAME|; s|(\"description\": \")[^\"]*|\${1}Free tuner for guitar, bass, ukulele, violin and other string instruments, with a chord library, a tuning fork and a metronome.|" web/manifest.json
   require web/index.html 'init_soloud.js'
+  require web/index.html 'id="loading"'
   require web/index.html "<title>$APP_NAME</title>"
   require web/manifest.json "\"name\": \"$APP_NAME\""
 fi
@@ -119,3 +124,29 @@ flutter_launcher_icons:
     image_path: assets/icon/icon.png
 YAML
 dart run flutter_launcher_icons -f build/launcher_icons.yaml
+
+# Launch screens: the logo in the middle, on the background of the app. The web
+# has its own, with a spinner (tool/web/loading.html). Desktop systems have none.
+if [ -d android ] || [ -d ios ]; then
+  cat > build/native_splash.yaml <<YAML
+flutter_native_splash:
+  android: $(exists android)
+  ios: $(exists ios)
+  web: false
+  color: "#F4FBFA"
+  color_dark: "#0E1415"
+  image: assets/icon/splash.png
+  # Android 12 and later cut the icon to a circle themselves.
+  android_12:
+    color: "#F4FBFA"
+    color_dark: "#0E1415"
+    image: assets/icon/icon_foreground.png
+    icon_background_color: "#00696D"
+    icon_background_color_dark: "#00696D"
+YAML
+  dart run flutter_native_splash:create --path=build/native_splash.yaml
+  if [ -d android ]; then
+    require android/app/src/main/res/values-v31/styles.xml 'windowSplashScreenAnimatedIcon'
+    require android/app/src/main/res/drawable/launch_background.xml '@drawable/splash'
+  fi
+fi

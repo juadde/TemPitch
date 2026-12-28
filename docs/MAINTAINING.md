@@ -72,6 +72,12 @@ Add its id and notes in `lib/music/instruments.dart`, its name in every file of 
 
 Copy `lib/l10n/languages/en.dart`, translate it, and list it in `lib/l10n/app_strings.dart`. The app does not compile when a text is missing, and the tests check that every language fits on small screens. Corrections by native speakers are welcome.
 
+### Launch screen
+
+On Android and iOS, `flutter_native_splash` makes the launch screen with the logo; its settings are in `tool/bootstrap_platforms.sh`.
+
+The browser downloads the app before Flutter can draw anything. Until the first frame, the page shows the logo and the spinner of `tool/web/loading.html`, which `tool/bootstrap_platforms.sh` puts in `web/index.html`. The colors of both are those of the theme, checked by `test/launch_screen_test.dart`. After a change: `make setup`.
+
 ### Icon
 
 Drawn in `assets/icon/*.svg`. After a change:
@@ -79,5 +85,6 @@ Drawn in `assets/icon/*.svg`. After a change:
 ```sh
 rsvg-convert -w 1024 -h 1024 assets/icon/fork.svg -o assets/icon/icon.png
 rsvg-convert -w 1024 -h 1024 assets/icon/fork_foreground.svg -o assets/icon/icon_foreground.png
+rsvg-convert -w 384 -h 384 assets/icon/splash.svg -o assets/icon/splash.png
 make setup
 ```
