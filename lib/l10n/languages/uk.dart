@@ -33,6 +33,10 @@ const uk = Translation(
   noteNames: 'Назви нот',
   byLanguage: 'Відповідно до мови',
   referencePitch: 'Частота ля (A4)',
+  needleSpeed: 'Швидкість стрілки',
+  slow: 'Повільна',
+  normal: 'Звичайна',
+  fast: 'Швидка',
   lower: 'Нижче',
   higher: 'Вище',
   license:

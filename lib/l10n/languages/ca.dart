@@ -32,6 +32,10 @@ const ca = Translation(
   noteNames: 'Noms de les notes',
   byLanguage: 'Segons la llengua',
   referencePitch: 'Freqüència del la (A4)',
+  needleSpeed: 'Velocitat de l’agulla',
+  slow: 'Lenta',
+  normal: 'Normal',
+  fast: 'Ràpida',
   lower: 'Abaixa',
   higher: 'Apuja',
   license:

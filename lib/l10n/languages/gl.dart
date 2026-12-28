@@ -32,6 +32,10 @@ const gl = Translation(
   noteNames: 'Nomes das notas',
   byLanguage: 'Segundo o idioma',
   referencePitch: 'Frecuencia do la (A4)',
+  needleSpeed: 'Velocidade da agulla',
+  slow: 'Lenta',
+  normal: 'Normal',
+  fast: 'Rápida',
   lower: 'Baixar',
   higher: 'Subir',
   license:

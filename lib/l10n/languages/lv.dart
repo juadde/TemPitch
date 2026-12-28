@@ -32,6 +32,10 @@ const lv = Translation(
   noteNames: 'Nošu nosaukumi',
   byLanguage: 'Atbilstoši valodai',
   referencePitch: 'A4 frekvence',
+  needleSpeed: 'Rādītāja ātrums',
+  slow: 'Lēns',
+  normal: 'Parasts',
+  fast: 'Ātrs',
   lower: 'Zemāk',
   higher: 'Augstāk',
   license:

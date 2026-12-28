@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../audio/pitch_smoother.dart';
 import '../l10n/app_strings.dart';
 import '../music/instruments.dart';
 import '../music/note.dart';
@@ -49,6 +50,27 @@ class NoteNamingController extends Notifier<NoteNaming?> {
   void set(NoteNaming? naming) {
     state = naming;
     _write(ref, _key, naming?.name);
+  }
+}
+
+/// How fast the needle of the tuner follows the sound.
+final needleSpeedProvider =
+    NotifierProvider<NeedleSpeedController, NeedleSpeed>(
+        NeedleSpeedController.new);
+
+class NeedleSpeedController extends Notifier<NeedleSpeed> {
+  static const _key = 'needle_speed';
+
+  @override
+  NeedleSpeed build() {
+    final name = ref.watch(sharedPreferencesProvider).getString(_key);
+    return NeedleSpeed.values.where((s) => s.name == name).firstOrNull ??
+        NeedleSpeed.normal;
+  }
+
+  void set(NeedleSpeed speed) {
+    state = speed;
+    _write(ref, _key, speed.name);
   }
 }
 

@@ -32,6 +32,10 @@ const id = Translation(
   noteNames: 'Nama nada',
   byLanguage: 'Menurut bahasa',
   referencePitch: 'Frekuensi A4',
+  needleSpeed: 'Kecepatan jarum',
+  slow: 'Lambat',
+  normal: 'Normal',
+  fast: 'Cepat',
   lower: 'Turunkan',
   higher: 'Naikkan',
   license:

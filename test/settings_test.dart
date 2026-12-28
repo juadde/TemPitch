@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:tempitch/audio/pitch_smoother.dart';
 import 'package:tempitch/l10n/app_strings.dart';
 import 'package:tempitch/music/instruments.dart';
 import 'package:tempitch/music/note.dart';
@@ -21,6 +22,7 @@ void main() {
     var app = await launch({});
     app.read(languageProvider.notifier).set(AppStrings.localeOf('zh_Hant'));
     app.read(noteNamingProvider.notifier).set(NoteNaming.german);
+    app.read(needleSpeedProvider.notifier).set(NeedleSpeed.slow);
     app.read(a4Provider.notifier).set(442);
     final selection = app.read(selectionProvider.notifier);
     final guitar = Instrument.byName('guitar');
@@ -30,6 +32,7 @@ void main() {
     app = await launch();
     expect(AppStrings.tagFor(app.read(languageProvider)!), 'zh_Hant');
     expect(app.read(noteNamingProvider), NoteNaming.german);
+    expect(app.read(needleSpeedProvider), NeedleSpeed.slow);
     expect(app.read(a4Provider), 442);
     expect(app.read(selectionProvider).instrument.id, InstrumentId.ukulele);
     // Each instrument keeps its own tuning.
@@ -45,10 +48,17 @@ void main() {
 
   test('unknown saved values are ignored', () async {
     final app = await launch(
-      {'language': 'xx', 'note_naming': '?', 'a4': 9000, 'instrument': 'kazoo'},
+      {
+        'language': 'xx',
+        'note_naming': '?',
+        'needle_speed': '?',
+        'a4': 9000,
+        'instrument': 'kazoo',
+      },
     );
     expect(app.read(languageProvider), isNull);
     expect(app.read(noteNamingProvider), isNull);
+    expect(app.read(needleSpeedProvider), NeedleSpeed.normal);
     expect(app.read(a4Provider), A4Controller.max);
     expect(app.read(selectionProvider).instrument.id, InstrumentId.guitar);
   });

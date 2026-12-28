@@ -32,6 +32,10 @@ const ro = Translation(
   noteNames: 'Numele notelor',
   byLanguage: 'După limbă',
   referencePitch: 'Frecvența lui la (A4)',
+  needleSpeed: 'Viteza acului',
+  slow: 'Lentă',
+  normal: 'Normală',
+  fast: 'Rapidă',
   lower: 'Coboară',
   higher: 'Ridică',
   license:

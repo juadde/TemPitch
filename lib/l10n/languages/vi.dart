@@ -31,6 +31,10 @@ const vi = Translation(
   noteNames: 'Tên nốt',
   byLanguage: 'Theo ngôn ngữ',
   referencePitch: 'Tần số của A4',
+  needleSpeed: 'Tốc độ kim',
+  slow: 'Chậm',
+  normal: 'Bình thường',
+  fast: 'Nhanh',
   lower: 'Giảm',
   higher: 'Tăng',
   license:

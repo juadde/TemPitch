@@ -32,6 +32,10 @@ const bn = Translation(
   noteNames: 'সুরের নাম',
   byLanguage: 'ভাষা অনুযায়ী',
   referencePitch: 'A4-এর কম্পাঙ্ক',
+  needleSpeed: 'কাঁটার গতি',
+  slow: 'ধীর',
+  normal: 'স্বাভাবিক',
+  fast: 'দ্রুত',
   lower: 'কমান',
   higher: 'বাড়ান',
   license:

@@ -32,6 +32,10 @@ const sv = Translation(
   noteNames: 'Tonnamn',
   byLanguage: 'Enligt språket',
   referencePitch: 'Frekvens för A4',
+  needleSpeed: 'Nålens hastighet',
+  slow: 'Långsam',
+  normal: 'Normal',
+  fast: 'Snabb',
   lower: 'Lägre',
   higher: 'Högre',
   license:

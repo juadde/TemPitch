@@ -34,6 +34,10 @@ const el = Translation(
   noteNames: 'Ονόματα νοτών',
   byLanguage: 'Ανάλογα με τη γλώσσα',
   referencePitch: 'Συχνότητα του λα (A4)',
+  needleSpeed: 'Ταχύτητα βελόνας',
+  slow: 'Αργή',
+  normal: 'Κανονική',
+  fast: 'Γρήγορη',
   lower: 'Χαμηλότερα',
   higher: 'Ψηλότερα',
   license:
