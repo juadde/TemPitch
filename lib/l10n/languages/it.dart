@@ -32,6 +32,10 @@ const it = Translation(
   noteNames: 'Nomi delle note',
   byLanguage: 'In base alla lingua',
   referencePitch: 'Frequenza del la (A4)',
+  needleSpeed: 'Velocità dell’ago',
+  slow: 'Lenta',
+  normal: 'Normale',
+  fast: 'Rapida',
   lower: 'Abbassa',
   higher: 'Alza',
   license:

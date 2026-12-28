@@ -355,7 +355,7 @@ class TunerController extends Notifier<TunerState> {
     var tuned = state.tuned;
     var reading = state.reading;
     var measure = state.measure;
-    final smoother = _smoother!;
+    final smoother = _smoother!..speed = ref.read(needleSpeedProvider);
     for (final pitch in pitches) {
       final frequency = smoother.add(pitch?.frequency);
       reading = frequency == null

@@ -32,6 +32,10 @@ const icelandic = Translation(
   noteNames: 'Heiti nótna',
   byLanguage: 'Eftir tungumáli',
   referencePitch: 'Tíðni A4',
+  needleSpeed: 'Hraði nálarinnar',
+  slow: 'Hægur',
+  normal: 'Venjulegur',
+  fast: 'Hraður',
   lower: 'Lækka',
   higher: 'Hækka',
   license:

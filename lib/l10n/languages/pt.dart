@@ -33,6 +33,10 @@ const pt = Translation(
   noteNames: 'Nomes das notas',
   byLanguage: 'Conforme o idioma',
   referencePitch: 'Frequência do lá (A4)',
+  needleSpeed: 'Velocidade do ponteiro',
+  slow: 'Lenta',
+  normal: 'Normal',
+  fast: 'Rápida',
   lower: 'Baixar',
   higher: 'Subir',
   license:

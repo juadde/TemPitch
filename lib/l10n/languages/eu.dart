@@ -32,6 +32,10 @@ const eu = Translation(
   noteNames: 'Noten izenak',
   byLanguage: 'Hizkuntzaren arabera',
   referencePitch: 'La notaren maiztasuna (A4)',
+  needleSpeed: 'Orratzaren abiadura',
+  slow: 'Motela',
+  normal: 'Normala',
+  fast: 'Azkarra',
   lower: 'Jaitsi',
   higher: 'Igo',
   license:

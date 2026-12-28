@@ -33,6 +33,10 @@ const nl = Translation(
   noteNames: 'Nootnamen',
   byLanguage: 'Volgens de taal',
   referencePitch: 'Toonhoogte van A4',
+  needleSpeed: 'Snelheid van de naald',
+  slow: 'Langzaam',
+  normal: 'Normaal',
+  fast: 'Snel',
   lower: 'Lager',
   higher: 'Hoger',
   license:

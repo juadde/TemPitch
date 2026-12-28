@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_info.dart';
+import '../audio/pitch_smoother.dart';
 import '../l10n/app_strings.dart';
 import '../music/note.dart';
 import '../state/settings.dart';
@@ -37,6 +38,18 @@ class _SettingsSheet extends ConsumerWidget {
           Text(strings.settings, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
           const A4Stepper(),
+          const SizedBox(height: 16),
+          _Choice<NeedleSpeed>(
+            key: const Key('needle-speed'),
+            label: strings.needleSpeed,
+            value: ref.watch(needleSpeedProvider),
+            options: {
+              NeedleSpeed.slow: strings.slow,
+              NeedleSpeed.normal: strings.normal,
+              NeedleSpeed.fast: strings.fast,
+            },
+            onChanged: ref.read(needleSpeedProvider.notifier).set,
+          ),
           const SizedBox(height: 16),
           _Choice<NoteNaming?>(
             key: const Key('naming'),

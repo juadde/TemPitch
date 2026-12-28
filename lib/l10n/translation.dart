@@ -32,6 +32,10 @@ class Translation {
     required this.noteNames,
     required this.byLanguage,
     required this.referencePitch,
+    required this.needleSpeed,
+    required this.slow,
+    required this.normal,
+    required this.fast,
     required this.lower,
     required this.higher,
     required this.license,
@@ -88,6 +92,10 @@ class Translation {
   final String noteNames;
   final String byLanguage;
   final String referencePitch;
+  final String needleSpeed;
+  final String slow;
+  final String normal;
+  final String fast;
   final String lower;
   final String higher;
   final String license;

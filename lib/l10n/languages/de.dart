@@ -32,6 +32,10 @@ const de = Translation(
   noteNames: 'Notennamen',
   byLanguage: 'Je nach Sprache',
   referencePitch: 'Kammerton a¹ (A4)',
+  needleSpeed: 'Geschwindigkeit der Nadel',
+  slow: 'Langsam',
+  normal: 'Normal',
+  fast: 'Schnell',
   lower: 'Tiefer',
   higher: 'Höher',
   license:

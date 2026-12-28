@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempitch/audio/microphone.dart';
+import 'package:tempitch/audio/pitch_smoother.dart';
 import 'package:tempitch/music/instruments.dart';
 import 'package:tempitch/music/note.dart';
 import 'package:tempitch/state/settings.dart';
@@ -89,6 +90,23 @@ void main() {
     }
     expect(needle.length, greaterThan(3 * figures.length));
     expect(figures.length, inInclusiveRange(4, 8));
+  });
+
+  test('the speed of the needle applies while listening', () async {
+    double at(double cents) => 110 * math.pow(2, cents / 1200).toDouble();
+    Future<double> after(NeedleSpeed speed) async {
+      await setUpWith();
+      await tuner().start();
+      fakes.microphone.pluckString(at(-30));
+      container.read(needleSpeedProvider.notifier).set(speed);
+      fakes.microphone.hear(pluck(110, length: testRate ~/ 2));
+      return state().reading!.cents;
+    }
+
+    final slow = await after(NeedleSpeed.slow);
+    final fast = await after(NeedleSpeed.fast);
+    expect(fast, closeTo(0, 1.5));
+    expect(slow, lessThan(-5));
   });
 
   test('the advice does not flicker at the limit', () async {

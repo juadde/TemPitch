@@ -168,6 +168,11 @@ void main() {
     await tap(tester, 'a4-reset');
     expect(textOf(tester, 'a4'), '440 Hz');
 
+    await tap(tester, 'needle-speed');
+    await tester.tap(find.text('Slow').last);
+    await tester.pumpAndSettle();
+    expect(fakes.prefs.getString('needle_speed'), 'slow');
+
     await tap(tester, 'naming');
     await tester.tap(find.text('Do Re Mi Fa Sol La Si').last);
     await tester.pumpAndSettle();

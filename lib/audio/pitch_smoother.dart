@@ -1,14 +1,33 @@
 import 'dart:math' as math;
 
+/// How fast the needle follows the sound: time constants, in seconds, for the
+/// smallest moves and for the large ones. The slower, the calmer.
+enum NeedleSpeed {
+  slow(small: 0.9, large: 0.25),
+  normal(small: 0.4, large: 0.12),
+  fast(small: 0.1, large: 0.04);
+
+  const NeedleSpeed({required this.small, required this.large});
+
+  final double small;
+  final double large;
+}
+
 /// A pitch calm enough to be read, from the raw series of a `PitchTracker`.
 ///
 /// Small wobbles are averaged out, larger moves (the peg is being turned) are
 /// followed faster, and another note is shown at once. The last value stays
 /// for a moment after the sound, long enough to read it.
 class PitchSmoother {
-  PitchSmoother({required double interval})
+  PitchSmoother({
+    required double interval,
+    this.speed = NeedleSpeed.normal,
+  })
       : _interval = interval,
         _holdLength = (holdSeconds / interval).round();
+
+  /// Can change while the sound is heard.
+  NeedleSpeed speed;
 
   /// Seconds between two pitches.
   final double _interval;
@@ -17,10 +36,7 @@ class PitchSmoother {
   /// Seconds the last value stays once the sound is over.
   static const holdSeconds = 2.0;
 
-  /// Time constants, in seconds, for the smallest moves and for those of
-  /// [_largeMove] cents and more.
-  static const _calm = 0.4;
-  static const _quick = 0.12;
+  /// Moves of this many cents and more are large.
   static const _largeMove = 25.0;
 
   /// A jump larger than this (in cents) is another note.
@@ -47,8 +63,8 @@ class PitchSmoother {
     if (shown == null) return _frequency = frequency;
     final move = 1200 * math.log(frequency / shown) / math.ln2;
     if (move.abs() > _newNote) return _frequency = frequency;
-    final time = _calm +
-        (_quick - _calm) * math.min(move.abs() / _largeMove, 1);
+    final time = speed.small +
+        (speed.large - speed.small) * math.min(move.abs() / _largeMove, 1);
     final step = move * (1 - math.exp(-_interval / time));
     return _frequency = shown * math.pow(2, step / 1200);
   }
