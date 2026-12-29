@@ -18,7 +18,7 @@ git tag v1.0.0-rc.1 && git push origin v1.0.0-rc.1   # open tests
 git tag v1.0.0 && git push origin v1.0.0             # production
 ```
 
-One pipeline does everything, `.github/workflows/ci.yml`: checks, security scans, every build, then the release. Nothing is published unless all of it passed. The build number is the run number of that workflow: keep its file name. `tool/release_plan.py` decides the level, `tool/site_plan.py` which release each web address serves.
+One pipeline does everything, `.github/workflows/ci.yml`: checks, security scans, every build, then the release. Nothing is published unless all of it passed, except the macOS and iOS builds: GitHub is often short of Mac runners, so they are added to the release when they are ready. If they were cancelled for lack of a runner, re-run the failed jobs. The build number is the run number of that workflow: keep its file name. `tool/release_plan.py` decides the level, `tool/site_plan.py` which release each web address serves.
 
 The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet: uploads are made by hand (see [Google Play](#google-play)).
 

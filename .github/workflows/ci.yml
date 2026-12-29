@@ -7,8 +7,8 @@ name: Pipeline
 #         ├─ android (APK, AAB)
 #         ├─ windows (zip)              ├─ release (GitHub release)
 #         ├─ linux (tar.gz) ─ packages  │     └─ pages (web app)
-#         ├─ macos (zip), ios (unsigned .ipa)
-#         └─ web (zip)
+#         ├─ web (zip)                  │
+#         └─ macos (zip), ios (unsigned .ipa) ─┴─ apple (added to the release)
 #
 # What starts it decides the level (tool/release_plan.py):
 #
@@ -18,7 +18,9 @@ name: Pipeline
 #   tag vX.Y.Z-rc.N  rc: open tests
 #   tag vX.Y.Z       stable: production
 #
-# Nothing is published unless every check and every build passed. The build
+# Nothing is published unless every check and every build passed, except those
+# of macOS and iOS: GitHub is often short of Mac runners, so they are added to
+# the release when they are ready. The build
 # number of every platform is the run number of this workflow: keep the name
 # of this file, or the numbers would start again from 1.
 #
@@ -348,7 +350,7 @@ jobs:
 
   release:
     name: GitHub release
-    needs: [plan, checks, security, android, windows, linux, linux-packages, macos, ios, web]
+    needs: [plan, checks, security, android, windows, linux, linux-packages, web]
     if: needs.plan.outputs.level != 'none'
     runs-on: ubuntu-latest
     permissions:
@@ -385,6 +387,36 @@ jobs:
             *) args+=(--target "$GITHUB_SHA" --prerelease) ;;
           esac
           gh release create "$TAG" dist/* "${args[@]}"
+
+  # The release does not wait for a Mac runner. When none came, re-run the
+  # failed jobs: this one then adds the missing files.
+  apple:
+    name: Add macOS and iOS to the release
+    needs: [plan, release, macos, ios]
+    if: >-
+      !cancelled() && needs.release.result == 'success'
+      && (needs.macos.result == 'success' || needs.ios.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          # macos and ios, those that were built.
+          pattern: '*os'
+          path: dist
+          merge-multiple: true
+      - uses: actions/attest@v4
+        with:
+          subject-path: dist/*
+      - name: Add to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: gh release upload "$TAG" dist/* --clobber
 
   pages:
     name: GitHub Pages
