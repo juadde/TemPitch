@@ -34,7 +34,6 @@ const et = Translation(
   referencePitch: 'A4 sagedus',
   needleSpeed: 'Osuti kiirus',
   slow: 'Aeglane',
-  normal: 'Tavaline',
   fast: 'Kiire',
   lower: 'Madalamaks',
   higher: 'Kõrgemaks',

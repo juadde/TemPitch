@@ -33,7 +33,6 @@ const sl = Translation(
   referencePitch: 'Frekvenca a¹ (A4)',
   needleSpeed: 'Hitrost kazalca',
   slow: 'Počasna',
-  normal: 'Običajna',
   fast: 'Hitra',
   lower: 'Znižaj',
   higher: 'Zvišaj',

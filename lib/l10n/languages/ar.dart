@@ -34,7 +34,6 @@ const ar = Translation(
   referencePitch: 'تردد لا (A4)',
   needleSpeed: 'سرعة المؤشر',
   slow: 'بطيئة',
-  normal: 'عادية',
   fast: 'سريعة',
   lower: 'خفض',
   higher: 'رفع',

@@ -34,7 +34,6 @@ const id = Translation(
   referencePitch: 'Frekuensi A4',
   needleSpeed: 'Kecepatan jarum',
   slow: 'Lambat',
-  normal: 'Normal',
   fast: 'Cepat',
   lower: 'Turunkan',
   higher: 'Naikkan',

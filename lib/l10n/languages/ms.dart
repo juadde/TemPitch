@@ -34,7 +34,6 @@ const ms = Translation(
   referencePitch: 'Frekuensi A4',
   needleSpeed: 'Kelajuan jarum',
   slow: 'Perlahan',
-  normal: 'Biasa',
   fast: 'Pantas',
   lower: 'Rendahkan',
   higher: 'Tinggikan',

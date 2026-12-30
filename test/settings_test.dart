@@ -22,7 +22,7 @@ void main() {
     var app = await launch({});
     app.read(languageProvider.notifier).set(AppStrings.localeOf('zh_Hant'));
     app.read(noteNamingProvider.notifier).set(NoteNaming.german);
-    app.read(needleSpeedProvider.notifier).set(NeedleSpeed.slow);
+    app.read(needleSpeedProvider.notifier).set(const NeedleSpeed(9));
     app.read(a4Provider.notifier).set(442);
     final selection = app.read(selectionProvider.notifier);
     final guitar = Instrument.byName('guitar');
@@ -32,7 +32,7 @@ void main() {
     app = await launch();
     expect(AppStrings.tagFor(app.read(languageProvider)!), 'zh_Hant');
     expect(app.read(noteNamingProvider), NoteNaming.german);
-    expect(app.read(needleSpeedProvider), NeedleSpeed.slow);
+    expect(app.read(needleSpeedProvider), const NeedleSpeed(9));
     expect(app.read(a4Provider), 442);
     expect(app.read(selectionProvider).instrument.id, InstrumentId.ukulele);
     // Each instrument keeps its own tuning.
@@ -58,9 +58,22 @@ void main() {
     );
     expect(app.read(languageProvider), isNull);
     expect(app.read(noteNamingProvider), isNull);
-    expect(app.read(needleSpeedProvider), NeedleSpeed.normal);
+    expect(app.read(needleSpeedProvider), NeedleSpeed.standard);
     expect(app.read(a4Provider), A4Controller.max);
     expect(app.read(selectionProvider).instrument.id, InstrumentId.guitar);
+  });
+
+  test('the needle speed of the older versions is kept', () async {
+    for (final (saved, step) in [
+      ('slow', 1),
+      ('normal', NeedleSpeed.standard.step),
+      ('fast', 8),
+      (99, NeedleSpeed.max),
+      (-1, 0),
+    ]) {
+      final app = await launch({'needle_speed': saved});
+      expect(app.read(needleSpeedProvider).step, step, reason: '$saved');
+    }
   });
 
   group('languages', () {

@@ -35,7 +35,6 @@ const pt = Translation(
   referencePitch: 'Frequência do lá (A4)',
   needleSpeed: 'Velocidade do ponteiro',
   slow: 'Lenta',
-  normal: 'Normal',
   fast: 'Rápida',
   lower: 'Baixar',
   higher: 'Subir',

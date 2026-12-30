@@ -32,7 +32,6 @@ const he = Translation(
   referencePitch: 'תדר לה (A4)',
   needleSpeed: 'מהירות המחוג',
   slow: 'איטית',
-  normal: 'רגילה',
   fast: 'מהירה',
   lower: 'הנמכה',
   higher: 'הגבהה',

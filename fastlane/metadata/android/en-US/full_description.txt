@@ -25,7 +25,7 @@ From 30 to 300 beats per minute, with beats per bar, up to 4 clicks per beat, an
 
 MADE FOR YOU
 • Pitch of A4 from 415 to 466 Hz
-• Slow, normal or fast needle
+• Needle speed you set with a slider, from calm to very responsive
 • Notes as you write them: C D E, Do Re Mi, or the German names with H
 • 44 languages
 • Light and dark themes

@@ -103,8 +103,8 @@ void main() {
       return state().reading!.cents;
     }
 
-    final slow = await after(NeedleSpeed.slow);
-    final fast = await after(NeedleSpeed.fast);
+    final slow = await after(const NeedleSpeed(0));
+    final fast = await after(const NeedleSpeed(NeedleSpeed.max));
     expect(fast, closeTo(0, 1.5));
     expect(slow, lessThan(-5));
   });

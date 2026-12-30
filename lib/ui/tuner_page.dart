@@ -120,6 +120,7 @@ class _Gauge extends ConsumerWidget {
         cents: reading?.cents,
         inTune: reading?.inTune ?? false,
         held: reading?.held ?? false,
+        glide: ref.watch(needleSpeedProvider).glide,
       ),
     );
   }

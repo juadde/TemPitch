@@ -34,7 +34,6 @@ const tr = Translation(
   referencePitch: 'La frekansı (A4)',
   needleSpeed: 'İbre hızı',
   slow: 'Yavaş',
-  normal: 'Normal',
   fast: 'Hızlı',
   lower: 'Alçalt',
   higher: 'Yükselt',

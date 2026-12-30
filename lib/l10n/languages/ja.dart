@@ -31,7 +31,6 @@ const ja = Translation(
   referencePitch: 'A4 の周波数',
   needleSpeed: '針の速さ',
   slow: '遅い',
-  normal: '標準',
   fast: '速い',
   lower: '下げる',
   higher: '上げる',

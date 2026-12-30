@@ -34,7 +34,6 @@ const hu = Translation(
   referencePitch: 'Az a¹ (A4) frekvenciája',
   needleSpeed: 'A mutató sebessége',
   slow: 'Lassú',
-  normal: 'Normál',
   fast: 'Gyors',
   lower: 'Lejjebb',
   higher: 'Feljebb',

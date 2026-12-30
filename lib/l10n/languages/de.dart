@@ -34,7 +34,6 @@ const de = Translation(
   referencePitch: 'Kammerton a¹ (A4)',
   needleSpeed: 'Geschwindigkeit der Nadel',
   slow: 'Langsam',
-  normal: 'Normal',
   fast: 'Schnell',
   lower: 'Tiefer',
   higher: 'Höher',

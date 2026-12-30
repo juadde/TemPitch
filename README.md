@@ -11,7 +11,7 @@ A free tuner for guitar, bass, ukulele, violin and other string instruments, wit
 - **Chord library:** 20 kinds of chords on every root for guitar, ukulele, mandolin and banjo, in every tuning, with several positions, the fingers to use and the sound. Keep your favorites and see them all at a glance.
 - **Tuning fork:** any note from C3 to B6.
 - **Metronome** from 30 to 300 beats per minute: beats per bar, up to 4 clicks per beat, accent on the first beat, tap tempo. The clicks are computed to the sample, so it does not drift.
-- **Adjustable pitch of A4**, from 415 to 466 Hz, and **needle speed**: slow, normal or fast.
+- **Adjustable pitch of A4**, from 415 to 466 Hz, and **needle speed**, from calm to very responsive.
 - **Notes as you write them:** C D E, Do Re Mi, or the German names with H.
 - **44 languages**, light and dark themes.
 - **Private:** the sound is analyzed on your device, and never recorded or sent. [Privacy policy](https://juadde.github.io/TemPitch/privacy.html)

@@ -31,7 +31,6 @@ const zh = Translation(
   referencePitch: 'A4 频率',
   needleSpeed: '指针速度',
   slow: '慢',
-  normal: '正常',
   fast: '快',
   lower: '降低',
   higher: '升高',

@@ -63,14 +63,19 @@ class NeedleSpeedController extends Notifier<NeedleSpeed> {
 
   @override
   NeedleSpeed build() {
-    final name = ref.watch(sharedPreferencesProvider).getString(_key);
-    return NeedleSpeed.values.where((s) => s.name == name).firstOrNull ??
-        NeedleSpeed.normal;
+    final step = switch (ref.watch(sharedPreferencesProvider).get(_key)) {
+      final int step => step.clamp(0, NeedleSpeed.max),
+      // Saved by the versions with three speeds.
+      'slow' => 1,
+      'fast' => 8,
+      _ => NeedleSpeed.standard.step,
+    };
+    return NeedleSpeed(step);
   }
 
   void set(NeedleSpeed speed) {
     state = speed;
-    _write(ref, _key, speed.name);
+    ref.read(sharedPreferencesProvider).setInt(_key, speed.step);
   }
 }
 

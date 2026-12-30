@@ -35,7 +35,6 @@ const sr = Translation(
   referencePitch: 'Фреквенција a¹ (A4)',
   needleSpeed: 'Брзина казаљке',
   slow: 'Споро',
-  normal: 'Нормално',
   fast: 'Брзо',
   lower: 'Снизи',
   higher: 'Повиси',

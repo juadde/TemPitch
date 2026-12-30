@@ -34,7 +34,6 @@ const en = Translation(
   referencePitch: 'Pitch of A4',
   needleSpeed: 'Needle speed',
   slow: 'Slow',
-  normal: 'Normal',
   fast: 'Fast',
   lower: 'Lower',
   higher: 'Raise',

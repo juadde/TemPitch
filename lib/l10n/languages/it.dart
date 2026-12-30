@@ -34,7 +34,6 @@ const it = Translation(
   referencePitch: 'Frequenza del la (A4)',
   needleSpeed: 'Velocità dell’ago',
   slow: 'Lenta',
-  normal: 'Normale',
   fast: 'Rapida',
   lower: 'Abbassa',
   higher: 'Alza',

@@ -34,7 +34,6 @@ const ru = Translation(
   referencePitch: 'Частота ля (A4)',
   needleSpeed: 'Скорость стрелки',
   slow: 'Медленная',
-  normal: 'Обычная',
   fast: 'Быстрая',
   lower: 'Ниже',
   higher: 'Выше',
