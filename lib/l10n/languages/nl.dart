@@ -35,7 +35,6 @@ const nl = Translation(
   referencePitch: 'Toonhoogte van A4',
   needleSpeed: 'Snelheid van de naald',
   slow: 'Langzaam',
-  normal: 'Normaal',
   fast: 'Snel',
   lower: 'Lager',
   higher: 'Hoger',

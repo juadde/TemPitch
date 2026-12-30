@@ -34,7 +34,6 @@ const fi = Translation(
   referencePitch: 'A4:n taajuus',
   needleSpeed: 'Neulan nopeus',
   slow: 'Hidas',
-  normal: 'Normaali',
   fast: 'Nopea',
   lower: 'Alemmas',
   higher: 'Ylemmäs',

@@ -27,7 +27,7 @@ void main() {
     // The sound moves by 12 cents or more.
     expect(
       shown.reduce(math.max) - shown.reduce(math.min),
-      lessThan(3),
+      lessThan(4),
     );
     expect(shown.last, closeTo(10, 2));
   });
@@ -48,7 +48,8 @@ void main() {
   test('the slower the needle, the calmer and the later', () {
     final wobbles = <double>[];
     final delays = <int>[];
-    for (final speed in NeedleSpeed.values) {
+    for (var step = 0; step <= NeedleSpeed.max; step++) {
+      final speed = NeedleSpeed(step);
       final wobbling = PitchSmoother(interval: interval, speed: speed);
       final shown = [
         for (var i = 0; i < readings(6); i++)
@@ -67,14 +68,20 @@ void main() {
       }
       delays.add(delay);
     }
-    // Slow, normal, fast. The sound itself moves by 12 cents.
-    expect(wobbles[0], lessThan(wobbles[1] / 1.5));
-    expect(wobbles[1], lessThan(wobbles[2] / 2));
-    expect(wobbles[2], lessThan(12));
-    expect(delays[0], greaterThan(delays[1]));
-    expect(delays[1], greaterThan(delays[2]));
-    expect(delays[0], lessThan(readings(2)));
     printOnFailure('$wobbles $delays');
+    for (var step = 1; step <= NeedleSpeed.max; step++) {
+      expect(wobbles[step], greaterThan(wobbles[step - 1]));
+      expect(delays[step], lessThanOrEqualTo(delays[step - 1]));
+      expect(
+        NeedleSpeed(step).glide,
+        lessThan(NeedleSpeed(step - 1).glide),
+      );
+    }
+    // The sound itself moves by 12 cents.
+    expect(wobbles.last, lessThan(12));
+    expect(delays.first, lessThan(readings(2)));
+    expect(delays[NeedleSpeed.standard.step], lessThan(readings(0.35)));
+    expect(delays.last, lessThan(readings(0.1)));
   });
 
   test('another note is shown at once', () {

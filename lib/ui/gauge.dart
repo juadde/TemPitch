@@ -17,6 +17,7 @@ class TunerGauge extends StatelessWidget {
     required this.cents,
     required this.inTune,
     required this.held,
+    required this.glide,
   });
 
   /// Null when nothing is played.
@@ -27,6 +28,9 @@ class TunerGauge extends StatelessWidget {
   /// The sound is over: the needle stays, faded.
   final bool held;
 
+  /// Time from one reading to the next.
+  final Duration glide;
+
   static const range = 50.0;
 
   @override
@@ -35,7 +39,7 @@ class TunerGauge extends StatelessWidget {
     final value = cents;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: (value ?? 0).clamp(-range, range)),
-      duration: const Duration(milliseconds: 150),
+      duration: glide,
       builder: (context, position, _) => CustomPaint(
         size: Size.infinite,
         painter: _GaugePainter(

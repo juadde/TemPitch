@@ -34,7 +34,6 @@ const fa = Translation(
   referencePitch: 'بسامد لا (A4)',
   needleSpeed: 'سرعت عقربه',
   slow: 'آهسته',
-  normal: 'معمولی',
   fast: 'سریع',
   lower: 'پایین‌تر',
   higher: 'بالاتر',

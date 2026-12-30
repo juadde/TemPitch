@@ -34,7 +34,6 @@ const gl = Translation(
   referencePitch: 'Frecuencia do la (A4)',
   needleSpeed: 'Velocidade da agulla',
   slow: 'Lenta',
-  normal: 'Normal',
   fast: 'Rápida',
   lower: 'Baixar',
   higher: 'Subir',

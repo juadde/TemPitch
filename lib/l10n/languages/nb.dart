@@ -34,7 +34,6 @@ const nb = Translation(
   referencePitch: 'Frekvens for A4',
   needleSpeed: 'Nålens hastighet',
   slow: 'Langsom',
-  normal: 'Normal',
   fast: 'Rask',
   lower: 'Lavere',
   higher: 'Høyere',

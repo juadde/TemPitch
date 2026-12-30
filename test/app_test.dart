@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tempitch/app.dart';
+import 'package:tempitch/audio/pitch_smoother.dart';
 import 'package:tempitch/audio/microphone.dart';
 import 'package:tempitch/l10n/app_strings.dart';
 import 'package:tempitch/ui/metronome_page.dart';
@@ -168,10 +169,14 @@ void main() {
     await tap(tester, 'a4-reset');
     expect(textOf(tester, 'a4'), '440 Hz');
 
-    await tap(tester, 'needle-speed');
-    await tester.tap(find.text('Slow').last);
+    final slider = find.byKey(const Key('needle-speed'));
+    expect(tester.widget<Slider>(slider).value, NeedleSpeed.standard.step);
+    await tester.drag(slider, const Offset(1000, 0));
     await tester.pumpAndSettle();
-    expect(fakes.prefs.getString('needle_speed'), 'slow');
+    expect(fakes.prefs.getInt('needle_speed'), NeedleSpeed.max);
+    await tester.drag(slider, const Offset(-1000, 0));
+    await tester.pumpAndSettle();
+    expect(fakes.prefs.getInt('needle_speed'), 0);
 
     await tap(tester, 'naming');
     await tester.tap(find.text('Do Re Mi Fa Sol La Si').last);

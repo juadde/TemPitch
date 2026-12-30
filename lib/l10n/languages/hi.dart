@@ -34,7 +34,6 @@ const hi = Translation(
   referencePitch: 'A4 की आवृत्ति',
   needleSpeed: 'सुई की गति',
   slow: 'धीमी',
-  normal: 'सामान्य',
   fast: 'तेज़',
   lower: 'घटाएँ',
   higher: 'बढ़ाएँ',

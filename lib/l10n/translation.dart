@@ -34,7 +34,6 @@ class Translation {
     required this.referencePitch,
     required this.needleSpeed,
     required this.slow,
-    required this.normal,
     required this.fast,
     required this.lower,
     required this.higher,
@@ -94,7 +93,6 @@ class Translation {
   final String referencePitch;
   final String needleSpeed;
   final String slow;
-  final String normal;
   final String fast;
   final String lower;
   final String higher;

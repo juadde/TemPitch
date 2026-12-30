@@ -34,7 +34,6 @@ const pl = Translation(
   referencePitch: 'Częstotliwość a¹ (A4)',
   needleSpeed: 'Szybkość wskazówki',
   slow: 'Wolna',
-  normal: 'Normalna',
   fast: 'Szybka',
   lower: 'Obniż',
   higher: 'Podwyższ',

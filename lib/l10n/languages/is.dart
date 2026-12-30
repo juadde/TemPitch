@@ -34,7 +34,6 @@ const icelandic = Translation(
   referencePitch: 'Tíðni A4',
   needleSpeed: 'Hraði nálarinnar',
   slow: 'Hægur',
-  normal: 'Venjulegur',
   fast: 'Hraður',
   lower: 'Lækka',
   higher: 'Hækka',

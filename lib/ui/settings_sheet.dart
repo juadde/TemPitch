@@ -39,17 +39,7 @@ class _SettingsSheet extends ConsumerWidget {
           const SizedBox(height: 16),
           const A4Stepper(),
           const SizedBox(height: 16),
-          _Choice<NeedleSpeed>(
-            key: const Key('needle-speed'),
-            label: strings.needleSpeed,
-            value: ref.watch(needleSpeedProvider),
-            options: {
-              NeedleSpeed.slow: strings.slow,
-              NeedleSpeed.normal: strings.normal,
-              NeedleSpeed.fast: strings.fast,
-            },
-            onChanged: ref.read(needleSpeedProvider.notifier).set,
-          ),
+          const _NeedleSpeedSlider(),
           const SizedBox(height: 16),
           _Choice<NoteNaming?>(
             key: const Key('naming'),
@@ -88,6 +78,56 @@ class _SettingsSheet extends ConsumerWidget {
                 const SizedBox(height: 8),
                 const SelectableText(sourceUrl),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NeedleSpeedSlider extends ConsumerWidget {
+  const _NeedleSpeedSlider();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppStrings.of(context).text;
+    return InputDecorator(
+      decoration: InputDecoration(
+        labelText: strings.needleSpeed,
+        border: const OutlineInputBorder(),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      child: Column(
+        children: [
+          MergeSemantics(
+            child: Semantics(
+              label: strings.needleSpeed,
+              child: Slider(
+                key: const Key('needle-speed'),
+                padding: const EdgeInsets.fromLTRB(8, 16, 8, 4),
+                max: NeedleSpeed.max.toDouble(),
+                divisions: NeedleSpeed.max,
+                value: ref.watch(needleSpeedProvider).step.toDouble(),
+                semanticFormatterCallback: (v) =>
+                    '${v.round()} / ${NeedleSpeed.max}',
+                onChanged: (v) => ref
+                    .read(needleSpeedProvider.notifier)
+                    .set(NeedleSpeed(v.round())),
+              ),
+            ),
+          ),
+          // Under the slider: too long beside it in some languages.
+          ExcludeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(child: Text(strings.slow)),
+                  Flexible(child: Text(strings.fast)),
+                ],
+              ),
             ),
           ),
         ],

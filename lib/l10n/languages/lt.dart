@@ -34,7 +34,6 @@ const lt = Translation(
   referencePitch: 'A4 natos dažnis',
   needleSpeed: 'Rodyklės greitis',
   slow: 'Lėtas',
-  normal: 'Įprastas',
   fast: 'Greitas',
   lower: 'Žeminti',
   higher: 'Aukštinti',

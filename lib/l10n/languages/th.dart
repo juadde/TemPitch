@@ -33,7 +33,6 @@ const th = Translation(
   referencePitch: 'ความถี่ของ A4',
   needleSpeed: 'ความเร็วของเข็ม',
   slow: 'ช้า',
-  normal: 'ปกติ',
   fast: 'เร็ว',
   lower: 'ลดลง',
   higher: 'เพิ่มขึ้น',

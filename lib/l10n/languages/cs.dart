@@ -34,7 +34,6 @@ const cs = Translation(
   referencePitch: 'Frekvence a¹ (A4)',
   needleSpeed: 'Rychlost ručičky',
   slow: 'Pomalá',
-  normal: 'Normální',
   fast: 'Rychlá',
   lower: 'Snížit',
   higher: 'Zvýšit',

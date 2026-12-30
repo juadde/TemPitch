@@ -34,7 +34,6 @@ const lv = Translation(
   referencePitch: 'A4 frekvence',
   needleSpeed: 'Rādītāja ātrums',
   slow: 'Lēns',
-  normal: 'Parasts',
   fast: 'Ātrs',
   lower: 'Zemāk',
   higher: 'Augstāk',

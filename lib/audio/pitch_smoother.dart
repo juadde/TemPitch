@@ -1,16 +1,37 @@
 import 'dart:math' as math;
 
-/// How fast the needle follows the sound: time constants, in seconds, for the
-/// smallest moves and for the large ones. The slower, the calmer.
-enum NeedleSpeed {
-  slow(small: 0.9, large: 0.25),
-  normal(small: 0.4, large: 0.12),
-  fast(small: 0.1, large: 0.04);
+/// How fast the needle follows the sound, from the calmest step (0) to the
+/// most responsive one ([max]). Each step is quicker than the previous one by
+/// the same ratio, so that all of them feel equally far apart.
+class NeedleSpeed {
+  const NeedleSpeed(this.step) : assert(step >= 0 && step <= max);
 
-  const NeedleSpeed({required this.small, required this.large});
+  final int step;
 
-  final double small;
-  final double large;
+  static const max = 10;
+  static const standard = NeedleSpeed(5);
+
+  /// Time constant, in seconds, for the smallest moves.
+  double get small => _between(0.9, 0.05);
+
+  /// Time constant, in seconds, for the large moves.
+  double get large => _between(0.25, 0.02);
+
+  /// Time the needle takes to glide from one reading to the next.
+  Duration get glide =>
+      Duration(milliseconds: _between(150, 40).round());
+
+  double _between(double slowest, double fastest) =>
+      slowest * math.pow(fastest / slowest, step / max);
+
+  @override
+  bool operator ==(Object other) => other is NeedleSpeed && other.step == step;
+
+  @override
+  int get hashCode => step.hashCode;
+
+  @override
+  String toString() => 'NeedleSpeed($step)';
 }
 
 /// A pitch calm enough to be read, from the raw series of a `PitchTracker`.
@@ -21,9 +42,8 @@ enum NeedleSpeed {
 class PitchSmoother {
   PitchSmoother({
     required double interval,
-    this.speed = NeedleSpeed.normal,
-  })
-      : _interval = interval,
+    this.speed = NeedleSpeed.standard,
+  })  : _interval = interval,
         _holdLength = (holdSeconds / interval).round();
 
   /// Can change while the sound is heard.

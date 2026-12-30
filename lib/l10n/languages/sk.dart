@@ -34,7 +34,6 @@ const sk = Translation(
   referencePitch: 'Frekvencia a¹ (A4)',
   needleSpeed: 'Rýchlosť ručičky',
   slow: 'Pomalá',
-  normal: 'Normálna',
   fast: 'Rýchla',
   lower: 'Znížiť',
   higher: 'Zvýšiť',

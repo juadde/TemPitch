@@ -31,7 +31,6 @@ const ko = Translation(
   referencePitch: 'A4 주파수',
   needleSpeed: '바늘 속도',
   slow: '느림',
-  normal: '보통',
   fast: '빠름',
   lower: '낮추기',
   higher: '높이기',

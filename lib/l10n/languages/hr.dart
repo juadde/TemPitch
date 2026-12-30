@@ -34,7 +34,6 @@ const hr = Translation(
   referencePitch: 'Frekvencija a¹ (A4)',
   needleSpeed: 'Brzina kazaljke',
   slow: 'Sporo',
-  normal: 'Normalno',
   fast: 'Brzo',
   lower: 'Snizi',
   higher: 'Povisi',

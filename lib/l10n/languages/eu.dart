@@ -34,7 +34,6 @@ const eu = Translation(
   referencePitch: 'La notaren maiztasuna (A4)',
   needleSpeed: 'Orratzaren abiadura',
   slow: 'Motela',
-  normal: 'Normala',
   fast: 'Azkarra',
   lower: 'Jaitsi',
   higher: 'Igo',

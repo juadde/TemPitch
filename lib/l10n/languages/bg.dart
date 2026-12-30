@@ -34,7 +34,6 @@ const bg = Translation(
   referencePitch: 'Честота на ла (A4)',
   needleSpeed: 'Скорост на стрелката',
   slow: 'Бавна',
-  normal: 'Нормална',
   fast: 'Бърза',
   lower: 'По-ниско',
   higher: 'По-високо',
