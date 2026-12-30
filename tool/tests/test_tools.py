@@ -1,20 +1,24 @@
 """Unit tests of the tool/ scripts: python3 -m unittest discover -s tool/tests"""
 
+import base64
 import contextlib
 import io
 import json
 import os
 import pathlib
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import check_actions  # noqa: E402
 import check_outdated  # noqa: E402
 import check_store_listing  # noqa: E402
 import coverage_summary  # noqa: E402
+import play_upload  # noqa: E402
 import release_plan  # noqa: E402
 import site_plan  # noqa: E402
 
@@ -91,6 +95,101 @@ class StoreListingTest(unittest.TestCase):
 
     def test_no_listing(self):
         self.assertEqual(len(check_store_listing.check(self.base)), 1)
+
+
+class FakePlay:
+    """Records the calls; refuses what Google refuses for a draft app."""
+
+    def __init__(self, bundles=(), draft_app=False, version=42):
+        self.bundles, self.draft_app, self.version = bundles, draft_app, version
+        self.uploads, self.releases, self.committed = 0, [], None
+
+    def call(self, method, path, body=None):
+        if path == "/edits":
+            return {"id": "e"}
+        if path == "/edits/e/bundles":
+            return {"bundles": [{"versionCode": code} for code in self.bundles]}
+        if path == "/edits/e/listings":
+            return {"listings": [{"language": "en-US"}]}
+        if method == "PUT":
+            self.releases.append((path, body["releases"][0]))
+            return {}
+        assert path == "/edits/e:commit", path
+        status = self.releases[-1][1]["status"]
+        if self.draft_app and status != "draft":
+            raise play_upload.ApiError(
+                400, "Only releases with status draft may be created on draft app.")
+        self.committed = status
+        return {}
+
+    def upload(self, path, file):
+        self.uploads += 1
+        return {"versionCode": self.version}
+
+
+class PlayUploadTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.base = pathlib.Path(folder.name)
+        for language in ("en-US", "fr-FR"):
+            path = self.base / language / "changelogs/default.txt"
+            path.parent.mkdir(parents=True)
+            path.write_text("New\n")
+
+    def publish(self, api):
+        return play_upload.publish(api, self.base / "app.aab", 42, "internal", self.base)
+
+    def test_release(self):
+        api = FakePlay(bundles=[41])
+        self.assertEqual(self.publish(api), "completed")
+        self.assertEqual((api.uploads, api.committed), (1, "completed"))
+        self.assertEqual(api.releases, [("/edits/e/tracks/internal", {
+            "versionCodes": ["42"], "status": "completed",
+            # No French listing yet.
+            "releaseNotes": [{"language": "en-US", "text": "New"}]})])
+
+    def test_draft_app(self):
+        api = FakePlay(draft_app=True)
+        self.assertEqual(self.publish(api), "draft")
+        self.assertEqual(api.committed, "draft")
+
+    def test_run_again(self):
+        api = FakePlay(bundles=[42])
+        self.publish(api)
+        self.assertEqual(api.uploads, 0)
+
+    def test_other_version(self):
+        with self.assertRaisesRegex(ValueError, "version 7, not 42"):
+            self.publish(FakePlay(version=7))
+
+    def run_main(self, key):
+        out = io.StringIO()
+        arguments = ["play_upload.py", "app.aab", "--package", "p", "--version-code", "42"]
+        with mock.patch.dict(os.environ, {"PLAY_JSON": key}), \
+                mock.patch.object(sys, "argv", arguments), contextlib.redirect_stdout(out):
+            return play_upload.main(), out.getvalue()
+
+    def test_without_a_usable_key(self):
+        code, out = self.run_main("")
+        self.assertEqual(code, 0)
+        self.assertIn("nothing sent", out)
+        code, out = self.run_main('{"type": "service_account"}')
+        self.assertEqual(code, 1)
+        self.assertIn("::error::", out)
+
+    def test_signature(self):
+        pem = subprocess.run(["openssl", "genrsa", "2048"], capture_output=True,
+                             text=True, check=True).stdout
+        jwt = play_upload.signed_jwt({"client_email": "a@b", "private_key": pem}, 1000)
+        unsigned, signature = jwt.rsplit(".", 1)
+        (self.base / "key.pem").write_text(pem)
+        (self.base / "signature").write_bytes(base64.urlsafe_b64decode(signature + "=="))
+        check = subprocess.run(
+            ["openssl", "dgst", "-sha256", "-prverify", self.base / "key.pem",
+             "-signature", self.base / "signature"],
+            input=unsigned.encode(), capture_output=True)
+        self.assertEqual(check.returncode, 0)
 
 
 class SitePlanTest(unittest.TestCase):

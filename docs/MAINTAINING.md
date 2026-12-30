@@ -20,7 +20,7 @@ git tag v1.0.0 && git push origin v1.0.0             # production
 
 One pipeline does everything, `.github/workflows/ci.yml`: checks, security scans, every build, then the release. Nothing is published unless all of it passed, except the macOS and iOS builds: GitHub is often short of Mac runners, so they are added to the release when they are ready. If they were cancelled for lack of a runner, re-run the failed jobs. The build number is the run number of that workflow: keep its file name. `tool/release_plan.py` decides the level, `tool/site_plan.py` which release each web address serves.
 
-The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet: uploads are made by hand (see [Google Play](#google-play)).
+The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet, except the internal testing of Google Play (see [Google Play](#google-play)).
 
 ## Settings to make once on GitHub
 
@@ -45,7 +45,15 @@ The listing is in `fastlane/metadata/android/<locale>/`: texts, release notes an
 
 The privacy policy is `site/privacy.html`, published at <https://juadde.github.io/TemPitch/privacy.html> with the web app.
 
-Until the uploads are automatic: set up the Android key above, then upload `tempitch-android.aab` of a GitHub release in the Play Console. The builds made before the key was set up have a throwaway key: never upload them, Google would register that key for the app.
+Each push on `develop` sends its App Bundle to **internal testing** (`tool/play_upload.py`). The other tracks are still by hand: upload `tempitch-android.aab` of a GitHub release in the Play Console. As long as Google never reviewed the app, its API only accepts drafts: roll each one out in the Play Console.
+
+To set the upload up, once:
+
+1. In Google Cloud, enable the [Google Play Android Developer API](https://console.cloud.google.com/apis/library/androidpublisher.googleapis.com) in a project, and create a [service account](https://console.cloud.google.com/iam-admin/serviceaccounts) with a JSON key.
+2. In the Play Console, Users and permissions, invite the address of the service account, for this app only, with "View app information" and "Release apps to testing tracks".
+3. On GitHub, put the content of the JSON file in the repository secret `PLAY_SERVICE_ACCOUNT_JSON`.
+
+The builds made before the key was set up have a throwaway key: never upload them, Google would register that key for the app.
 
 | Question in the Play Console | Answer |
 | --- | --- |
