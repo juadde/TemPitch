@@ -6,8 +6,8 @@ name: Pipeline
 #         ├─ security (vulnerability and configuration scans)
 #         ├─ android (APK, AAB)
 #         ├─ windows (zip)              ├─ release (GitHub release)
-#         ├─ linux (tar.gz) ─ packages  │     └─ pages (web app)
-#         ├─ web (zip)                  │
+#         ├─ linux (tar.gz) ─ packages  │     ├─ pages (web app)
+#         ├─ web (zip)                  │     └─ play (internal testing)
 #         └─ macos (zip), ios (unsigned .ipa) ─┴─ apple (added to the release)
 #
 # What starts it decides the level (tool/release_plan.py):
@@ -417,6 +417,29 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.plan.outputs.tag }}
         run: gh release upload "$TAG" dist/* --clobber
+
+  # Each version of develop goes to the internal testers. Does nothing without
+  # the PLAY_SERVICE_ACCOUNT_JSON secret.
+  play:
+    name: Google Play (internal testing)
+    needs: [plan, release]
+    if: needs.plan.outputs.level == 'alpha'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: android
+          path: dist
+      - name: Upload the App Bundle
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          python3 tool/play_upload.py dist/tempitch-android.aab \
+            --package com.juadde.tempitch --version-code "$BUILD" --track internal
 
   pages:
     name: GitHub Pages
