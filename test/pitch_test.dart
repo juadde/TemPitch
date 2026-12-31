@@ -150,6 +150,53 @@ void main() {
       }
     });
 
+    test('a fading string does not jump to its octave', () {
+      final sound = fadeToOctave(196);
+      // The end alone is heard as the octave.
+      final end = PitchDetector(sampleRate: testRate)
+          .detect(Float64List.sublistView(sound, sound.length - 4096));
+      expect(cents(end!.frequency, 392), closeTo(0, 5));
+      final heard = tracker().add(pcm16(sound)).nonNulls;
+      expect(heard.length, greaterThan(100));
+      for (final pitch in heard) {
+        expect(cents(pitch.frequency, 196), closeTo(0, 5));
+      }
+    });
+
+    test('ignores a string that rings in sympathy', () {
+      const second = testRate;
+      final heard = tracker().add(pcm16(mix({
+        // G3 is muted after a second, E4 goes on faintly.
+        0: pluck(196, length: second),
+        0.01: pluck(329.63, length: 2 * second, level: 0.02, decay: 0.2),
+      }))).nonNulls;
+      expect(heard, isNotEmpty);
+      for (final pitch in heard) {
+        expect(cents(pitch.frequency, 196).abs(), lessThan(40));
+      }
+    });
+
+    test('hears a soft string while a harmonic one still rings', () {
+      // E4 is the fourth harmonic of E2, A3 the second of A2.
+      for (final (low, high) in [(82.41, 329.63), (110.0, 220.0)]) {
+        final heard = tracker().add(pcm16(mix({
+          0: pluck(low, length: 3 * testRate, decay: 2),
+          2: pluck(high, length: testRate, level: 0.05),
+        })));
+        expect(cents(heard.last!.frequency, high), closeTo(0, 5));
+      }
+    });
+
+    test('follows a slur, without an attack', () {
+      final t = tracker()
+        ..add(pcm16(pluck(196, length: testRate, decay: 0)));
+      for (final next in [293.66, 392.0]) {
+        final heard =
+            t.add(pcm16(pluck(next, length: testRate ~/ 2, decay: 0)));
+        expect(cents(heard.last!.frequency, next), closeTo(0, 1));
+      }
+    });
+
     test('forgets the note once it stops', () {
       final t = tracker();
       expect(t.add(pcm16(pluck(110, length: 20000))).last, isNotNull);
