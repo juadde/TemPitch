@@ -65,6 +65,7 @@ class _SettingsSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           ListTile(
+            key: const Key('about'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.info_outline),
             title: Text(
@@ -73,6 +74,7 @@ class _SettingsSheet extends ConsumerWidget {
             onTap: () => showAboutDialog(
               context: context,
               applicationName: appName,
+              applicationVersion: versionLabel(),
               children: [
                 Text(strings.license),
                 const SizedBox(height: 8),

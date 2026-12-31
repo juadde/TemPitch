@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tempitch/app.dart';
+import 'package:tempitch/app_info.dart';
 import 'package:tempitch/audio/pitch_smoother.dart';
 import 'package:tempitch/audio/microphone.dart';
 import 'package:tempitch/l10n/app_strings.dart';
@@ -190,6 +191,19 @@ void main() {
     expect(find.text('Guitare'), findsOneWidget);
     // The syllables too are those of the language.
     expect(find.text('Ré'), findsOneWidget);
+  });
+
+  testWidgets('the About dialog tells which build runs', (tester) async {
+    await launch(tester);
+    await tap(tester, 'settings');
+    await tap(tester, 'about');
+    expect(
+      find.descendant(
+        of: find.byType(AboutDialog),
+        matching: find.text(versionLabel()),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('releases the microphone in the background', (tester) async {

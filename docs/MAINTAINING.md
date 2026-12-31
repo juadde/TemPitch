@@ -10,7 +10,7 @@
 | Tag `vX.Y.Z-rc.N` on `main` | rc: open tests | `vX.Y.Z-rc.N` | `/rc/` |
 | Tag `vX.Y.Z` on `main` | stable: production | `vX.Y.Z`, latest release | `/` |
 
-The version is in `pubspec.yaml` (`version: X.Y.Z+1`; the number after `+` is replaced by the build number of the pipeline). A tag that does not match it fails. Raise it in the first pull request after a stable release.
+The version is in `pubspec.yaml` (`version: X.Y.Z+1`; the number after `+` is replaced by the build number of the pipeline). A tag that does not match it fails. Raise it in the first pull request after a stable release, together with `appVersion` in `lib/app_info.dart` (a test compares them). The About dialog shows both, as in `0.1.0 (28)`; a local build has no build number and shows `0.1.0`.
 
 ```sh
 git switch main && git pull
