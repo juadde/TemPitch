@@ -37,6 +37,7 @@ const en = Translation(
   fast: 'Fast',
   lower: 'Lower',
   higher: 'Raise',
+  version: 'Version:',
   license: 'Free software (GNU GPL v3). No ads, no account, no trackers.',
   tuner: 'Tuner',
   tuningFork: 'Tuning fork',

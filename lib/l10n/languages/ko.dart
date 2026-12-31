@@ -34,6 +34,7 @@ const ko = Translation(
   fast: '빠름',
   lower: '낮추기',
   higher: '높이기',
+  version: '버전:',
   license: '자유 소프트웨어(GNU GPL v3). 광고, 계정, 추적이 없습니다.',
   tuner: '튜너',
   tuningFork: '소리굽쇠',

@@ -37,6 +37,7 @@ const it = Translation(
   fast: 'Rapida',
   lower: 'Abbassa',
   higher: 'Alza',
+  version: 'Versione:',
   license:
       'Software libero (GNU GPL v3). Senza pubblicità, account o tracciamento.',
   tuner: 'Accordatore',

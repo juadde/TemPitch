@@ -33,7 +33,8 @@ PROPS
 fi
 
 artifact="${ANDROID_ARTIFACT:-appbundle}"
-flutter build "$artifact" --release --build-number="$BUILD_NUMBER"
+flutter build "$artifact" --release --build-number="$BUILD_NUMBER" \
+  --dart-define=BUILD_NUMBER="$BUILD_NUMBER"
 
 if [ "$artifact" = apk ]; then
   aab=build/app/outputs/flutter-apk/app-release.apk

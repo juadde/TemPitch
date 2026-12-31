@@ -37,6 +37,7 @@ const pl = Translation(
   fast: 'Szybka',
   lower: 'Obniż',
   higher: 'Podwyższ',
+  version: 'Wersja:',
   license: 'Wolne oprogramowanie (GNU GPL v3). Bez reklam, konta i śledzenia.',
   tuner: 'Stroik',
   tuningFork: 'Kamerton',

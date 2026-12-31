@@ -36,6 +36,7 @@ const vi = Translation(
   fast: 'Nhanh',
   lower: 'Giảm',
   higher: 'Tăng',
+  version: 'Phiên bản:',
   license:
       'Phần mềm tự do (GNU GPL v3). Không quảng cáo, tài khoản hay theo dõi.',
   tuner: 'Lên dây',

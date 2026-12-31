@@ -37,6 +37,7 @@ const ro = Translation(
   fast: 'Rapidă',
   lower: 'Coboară',
   higher: 'Ridică',
+  version: 'Versiune:',
   license:
       'Software liber (GNU GPL v3). Fără reclame, fără cont, fără urmărire.',
   tuner: 'Acordor',

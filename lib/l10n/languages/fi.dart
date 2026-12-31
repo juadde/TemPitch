@@ -37,6 +37,7 @@ const fi = Translation(
   fast: 'Nopea',
   lower: 'Alemmas',
   higher: 'Ylemmäs',
+  version: 'Versio:',
   license: 'Vapaa ohjelmisto (GNU GPL v3). Ei mainoksia, tiliä eikä seurantaa.',
   tuner: 'Viritin',
   tuningFork: 'Äänirauta',

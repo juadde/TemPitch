@@ -37,6 +37,7 @@ const hr = Translation(
   fast: 'Brzo',
   lower: 'Snizi',
   higher: 'Povisi',
+  version: 'Verzija:',
   license: 'Slobodan softver (GNU GPL v3). Bez oglasa, računa i praćenja.',
   tuner: 'Ugađač',
   tuningFork: 'Glazbena vilica',

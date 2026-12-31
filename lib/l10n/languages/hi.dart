@@ -37,6 +37,7 @@ const hi = Translation(
   fast: 'तेज़',
   lower: 'घटाएँ',
   higher: 'बढ़ाएँ',
+  version: 'संस्करण:',
   license: 'मुक्त सॉफ़्टवेयर (GNU GPL v3)। कोई विज्ञापन, खाता या ट्रैकर नहीं।',
   tuner: 'ट्यूनर',
   tuningFork: 'ट्यूनिंग फ़ोर्क',

@@ -37,6 +37,7 @@ const sk = Translation(
   fast: 'Rýchla',
   lower: 'Znížiť',
   higher: 'Zvýšiť',
+  version: 'Verzia:',
   license: 'Slobodný softvér (GNU GPL v3). Bez reklám, účtu a sledovania.',
   tuner: 'Ladička',
   tuningFork: 'Ladiaca vidlica',

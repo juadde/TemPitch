@@ -149,7 +149,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           platforms: windows
-      - run: flutter build windows --release --build-number ${{ needs.plan.outputs.build }}
+      - run: flutter build windows --release --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
       - name: Add the Visual C++ runtime
         shell: pwsh
         run: ./tool/windows_vc_runtime.ps1 build/windows/x64/runner/Release
@@ -181,7 +181,7 @@ jobs:
         with:
           linux: 'true'
           platforms: linux
-      - run: flutter build linux --release --build-number ${{ needs.plan.outputs.build }}
+      - run: flutter build linux --release --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
       - name: tar.gz
         run: |
           mkdir -p dist
@@ -268,7 +268,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           platforms: macos
-      - run: flutter build macos --release --build-number ${{ needs.plan.outputs.build }}
+      - run: flutter build macos --release --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
       - name: Zip
         run: |
           source tool/app.env
@@ -298,7 +298,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           platforms: ios
-      - run: flutter build ios --release --no-codesign --build-number ${{ needs.plan.outputs.build }}
+      - run: flutter build ios --release --no-codesign --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
       - name: Unsigned .ipa
         run: |
           mkdir -p dist ipa/Payload
@@ -330,7 +330,7 @@ jobs:
         run: >-
           flutter build web --release
           --base-href "/${{ github.event.repository.name }}/"
-          --build-number ${{ needs.plan.outputs.build }}
+          --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
       - name: Zip
         run: |
           mkdir -p dist

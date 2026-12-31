@@ -37,6 +37,7 @@ const nb = Translation(
   fast: 'Rask',
   lower: 'Lavere',
   higher: 'Høyere',
+  version: 'Versjon:',
   license: 'Fri programvare (GNU GPL v3). Ingen reklame, konto eller sporing.',
   tuner: 'Stemmeapparat',
   tuningFork: 'Stemmegaffel',

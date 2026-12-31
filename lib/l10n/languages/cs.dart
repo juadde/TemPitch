@@ -37,6 +37,7 @@ const cs = Translation(
   fast: 'Rychlá',
   lower: 'Snížit',
   higher: 'Zvýšit',
+  version: 'Verze:',
   license: 'Svobodný software (GNU GPL v3). Bez reklam, účtu a sledování.',
   tuner: 'Ladička',
   tuningFork: 'Ladicí vidlice',

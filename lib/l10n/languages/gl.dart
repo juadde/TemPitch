@@ -37,6 +37,7 @@ const gl = Translation(
   fast: 'Rápida',
   lower: 'Baixar',
   higher: 'Subir',
+  version: 'Versión:',
   license:
       'Software libre (GNU GPL v3). Sen anuncios, sen conta, sen rastrexadores.',
   tuner: 'Afinador',

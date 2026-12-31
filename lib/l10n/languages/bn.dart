@@ -37,6 +37,7 @@ const bn = Translation(
   fast: 'দ্রুত',
   lower: 'কমান',
   higher: 'বাড়ান',
+  version: 'সংস্করণ:',
   license:
       'মুক্ত সফটওয়্যার (GNU GPL v3)। বিজ্ঞাপন, অ্যাকাউন্ট বা ট্র্যাকার নেই।',
   tuner: 'টিউনার',

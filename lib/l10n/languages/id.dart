@@ -37,6 +37,7 @@ const id = Translation(
   fast: 'Cepat',
   lower: 'Turunkan',
   higher: 'Naikkan',
+  version: 'Versi:',
   license:
       'Perangkat lunak bebas (GNU GPL v3). Tanpa iklan, akun, atau pelacak.',
   tuner: 'Penala',

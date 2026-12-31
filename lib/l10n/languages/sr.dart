@@ -38,6 +38,7 @@ const sr = Translation(
   fast: 'Брзо',
   lower: 'Снизи',
   higher: 'Повиси',
+  version: 'Верзија:',
   license: 'Слободан софтвер (GNU GPL v3). Без реклама, налога и праћења.',
   tuner: 'Штимер',
   tuningFork: 'Звучна виљушка',

@@ -37,6 +37,7 @@ const lv = Translation(
   fast: 'Ātrs',
   lower: 'Zemāk',
   higher: 'Augstāk',
+  version: 'Versija:',
   license:
       'Brīvā programmatūra (GNU GPL v3). Bez reklāmām, konta un izsekošanas.',
   tuner: 'Skaņotājs',

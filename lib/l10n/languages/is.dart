@@ -37,6 +37,7 @@ const icelandic = Translation(
   fast: 'Hraður',
   lower: 'Lækka',
   higher: 'Hækka',
+  version: 'Útgáfa:',
   license:
       'Frjáls hugbúnaður (GNU GPL v3). Engar auglýsingar, enginn aðgangur, engin rakning.',
   tuner: 'Stillitæki',

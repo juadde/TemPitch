@@ -37,6 +37,7 @@ const ar = Translation(
   fast: 'سريعة',
   lower: 'خفض',
   higher: 'رفع',
+  version: 'الإصدار:',
   license: 'برنامج حر (GNU GPL v3). بلا إعلانات ولا حساب ولا تتبع.',
   tuner: 'الموالِف',
   tuningFork: 'الشوكة الرنانة',

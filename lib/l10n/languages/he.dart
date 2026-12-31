@@ -35,6 +35,7 @@ const he = Translation(
   fast: 'מהירה',
   lower: 'הנמכה',
   higher: 'הגבהה',
+  version: 'גרסה:',
   license: 'תוכנה חופשית (GNU GPL v3). ללא פרסומות, חשבון או מעקב.',
   tuner: 'מכוון',
   tuningFork: 'קולן',

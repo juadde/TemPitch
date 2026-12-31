@@ -37,6 +37,7 @@ const de = Translation(
   fast: 'Schnell',
   lower: 'Tiefer',
   higher: 'Höher',
+  version: 'Version:',
   license:
       'Freie Software (GNU GPL v3). Keine Werbung, kein Konto, kein Tracking.',
   tuner: 'Stimmgerät',

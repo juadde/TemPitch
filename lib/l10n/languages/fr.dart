@@ -37,6 +37,7 @@ const fr = Translation(
   fast: 'Rapide',
   lower: 'Baisser',
   higher: 'Monter',
+  version: 'Version\u00A0:',
   license:
       'Logiciel libre (GNU GPL v3). Sans publicité, sans compte, sans traceur.',
   tuner: 'Accordeur',
