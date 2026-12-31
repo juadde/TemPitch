@@ -38,6 +38,7 @@ const nl = Translation(
   fast: 'Snel',
   lower: 'Lager',
   higher: 'Hoger',
+  version: 'Versie:',
   license:
       'Vrije software (GNU GPL v3). Geen advertenties, account of trackers.',
   tuner: 'Stemapparaat',

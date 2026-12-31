@@ -37,6 +37,7 @@ const fa = Translation(
   fast: 'سریع',
   lower: 'پایین‌تر',
   higher: 'بالاتر',
+  version: 'نسخه:',
   license: 'نرم‌افزار آزاد (GNU GPL v3). بدون تبلیغات، حساب کاربری و ردیابی.',
   tuner: 'تیونر',
   tuningFork: 'دیاپازون',

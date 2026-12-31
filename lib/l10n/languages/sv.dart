@@ -37,6 +37,7 @@ const sv = Translation(
   fast: 'Snabb',
   lower: 'Lägre',
   higher: 'Högre',
+  version: 'Version:',
   license:
       'Fri programvara (GNU GPL v3). Inga annonser, inget konto, ingen spårning.',
   tuner: 'Stämapparat',

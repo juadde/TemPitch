@@ -37,6 +37,7 @@ const lt = Translation(
   fast: 'Greitas',
   lower: 'Žeminti',
   higher: 'Aukštinti',
+  version: 'Versija:',
   license: 'Laisvoji programa (GNU GPL v3). Be reklamų, paskyrų ir sekimo.',
   tuner: 'Derintuvas',
   tuningFork: 'Kamertonas',

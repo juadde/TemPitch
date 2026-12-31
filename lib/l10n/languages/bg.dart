@@ -37,6 +37,7 @@ const bg = Translation(
   fast: 'Бърза',
   lower: 'По-ниско',
   higher: 'По-високо',
+  version: 'Версия:',
   license: 'Свободен софтуер (GNU GPL v3). Без реклами, профил и проследяване.',
   tuner: 'Тунер',
   tuningFork: 'Камертон',

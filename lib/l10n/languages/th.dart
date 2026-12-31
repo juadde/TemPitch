@@ -36,6 +36,7 @@ const th = Translation(
   fast: 'เร็ว',
   lower: 'ลดลง',
   higher: 'เพิ่มขึ้น',
+  version: 'เวอร์ชัน:',
   license: 'ซอฟต์แวร์เสรี (GNU GPL v3) ไม่มีโฆษณา บัญชี หรือการติดตาม',
   tuner: 'เครื่องตั้งสาย',
   tuningFork: 'ส้อมเสียง',

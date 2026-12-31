@@ -37,6 +37,7 @@ const et = Translation(
   fast: 'Kiire',
   lower: 'Madalamaks',
   higher: 'Kõrgemaks',
+  version: 'Versioon:',
   license: 'Vaba tarkvara (GNU GPL v3). Reklaamide, konto ja jälgimiseta.',
   tuner: 'Häälestaja',
   tuningFork: 'Helihark',

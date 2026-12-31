@@ -37,6 +37,7 @@ const hu = Translation(
   fast: 'Gyors',
   lower: 'Lejjebb',
   higher: 'Feljebb',
+  version: 'Verzió:',
   license: 'Szabad szoftver (GNU GPL v3). Nincs reklám, fiók vagy nyomkövetés.',
   tuner: 'Hangoló',
   tuningFork: 'Hangvilla',

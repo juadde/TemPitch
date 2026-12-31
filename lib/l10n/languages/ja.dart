@@ -34,6 +34,7 @@ const ja = Translation(
   fast: '速い',
   lower: '下げる',
   higher: '上げる',
+  version: 'バージョン:',
   license: '自由ソフトウェア（GNU GPL v3）。広告・アカウント・追跡なし。',
   tuner: 'チューナー',
   tuningFork: '音叉',

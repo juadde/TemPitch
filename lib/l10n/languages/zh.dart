@@ -34,6 +34,7 @@ const zh = Translation(
   fast: '快',
   lower: '降低',
   higher: '升高',
+  version: '版本:',
   license: '自由软件（GNU GPL v3）。无广告、无需账号、无跟踪。',
   tuner: '调音器',
   tuningFork: '音叉',

@@ -37,6 +37,7 @@ class Translation {
     required this.fast,
     required this.lower,
     required this.higher,
+    required this.version,
     required this.license,
     required this.tuner,
     required this.tuningFork,
@@ -96,6 +97,9 @@ class Translation {
   final String fast;
   final String lower;
   final String higher;
+
+  /// Before the version number, with the colon as the language writes it.
+  final String version;
   final String license;
   final String tuner;
   final String tuningFork;

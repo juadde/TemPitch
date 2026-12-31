@@ -38,6 +38,7 @@ const uk = Translation(
   fast: 'Швидка',
   lower: 'Нижче',
   higher: 'Вище',
+  version: 'Версія:',
   license:
       'Вільне програмне забезпечення (GNU GPL v3). Без реклами, облікового запису й стеження.',
   tuner: 'Тюнер',

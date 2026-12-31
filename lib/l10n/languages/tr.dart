@@ -37,6 +37,7 @@ const tr = Translation(
   fast: 'Hızlı',
   lower: 'Alçalt',
   higher: 'Yükselt',
+  version: 'Sürüm:',
   license: 'Özgür yazılım (GNU GPL v3). Reklam, hesap ve izleyici yok.',
   tuner: 'Akort aleti',
   tuningFork: 'Diyapazon',

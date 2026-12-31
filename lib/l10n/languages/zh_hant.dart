@@ -34,6 +34,7 @@ const zhHant = Translation(
   fast: '快',
   lower: '降低',
   higher: '升高',
+  version: '版本:',
   license: '自由軟體（GNU GPL v3）。無廣告、免帳號、無追蹤。',
   tuner: '調音器',
   tuningFork: '音叉',

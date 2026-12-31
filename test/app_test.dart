@@ -200,7 +200,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(AboutDialog),
-        matching: find.text(versionLabel()),
+        matching: find.text('Version: ${versionLabel()}'),
       ),
       findsOneWidget,
     );

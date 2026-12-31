@@ -36,6 +36,7 @@ const sl = Translation(
   fast: 'Hitra',
   lower: 'Znižaj',
   higher: 'Zvišaj',
+  version: 'Različica:',
   license: 'Prosto programje (GNU GPL v3). Brez oglasov, računa in sledenja.',
   tuner: 'Uglaševalnik',
   tuningFork: 'Glasbene vilice',

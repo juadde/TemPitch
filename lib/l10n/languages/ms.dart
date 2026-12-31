@@ -37,6 +37,7 @@ const ms = Translation(
   fast: 'Pantas',
   lower: 'Rendahkan',
   higher: 'Tinggikan',
+  version: 'Versi:',
   license: 'Perisian bebas (GNU GPL v3). Tiada iklan, akaun atau penjejak.',
   tuner: 'Penala',
   tuningFork: 'Tala bunyi',

@@ -37,6 +37,7 @@ const eu = Translation(
   fast: 'Azkarra',
   lower: 'Jaitsi',
   higher: 'Igo',
+  version: 'Bertsioa:',
   license:
       'Software librea (GNU GPL v3). Iragarkirik, konturik eta jarraipenik gabe.',
   tuner: 'Afinagailua',

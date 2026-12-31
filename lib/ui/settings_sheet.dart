@@ -74,7 +74,7 @@ class _SettingsSheet extends ConsumerWidget {
             onTap: () => showAboutDialog(
               context: context,
               applicationName: appName,
-              applicationVersion: versionLabel(),
+              applicationVersion: '${strings.version} ${versionLabel()}',
               children: [
                 Text(strings.license),
                 const SizedBox(height: 8),

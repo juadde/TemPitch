@@ -37,6 +37,7 @@ const ca = Translation(
   fast: 'Ràpida',
   lower: 'Abaixa',
   higher: 'Apuja',
+  version: 'Versió:',
   license:
       'Programari lliure (GNU GPL v3). Sense anuncis, sense compte, sense rastrejadors.',
   tuner: 'Afinador',

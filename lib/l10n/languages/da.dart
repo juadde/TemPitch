@@ -37,6 +37,7 @@ const da = Translation(
   fast: 'Hurtig',
   lower: 'Lavere',
   higher: 'Højere',
+  version: 'Version:',
   license: 'Fri software (GNU GPL v3). Ingen reklamer, konto eller sporing.',
   tuner: 'Stemmeapparat',
   tuningFork: 'Stemmegaffel',

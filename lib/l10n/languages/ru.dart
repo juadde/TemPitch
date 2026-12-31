@@ -37,6 +37,7 @@ const ru = Translation(
   fast: 'Быстрая',
   lower: 'Ниже',
   higher: 'Выше',
+  version: 'Версия:',
   license: 'Свободное ПО (GNU GPL v3). Без рекламы, учётной записи и слежки.',
   tuner: 'Тюнер',
   tuningFork: 'Камертон',
