@@ -35,7 +35,11 @@ class PitchDetector {
   })  : _fft = Fft(windowSize * 2),
         _re = Float64List(windowSize * 2),
         _im = Float64List(windowSize * 2),
-        _nsdf = Float64List(windowSize);
+        _nsdf = Float64List(windowSize),
+        _hann = Float64List.fromList([
+          for (var i = 0; i < windowSize; i++)
+            0.5 - 0.5 * math.cos(2 * math.pi * i / windowSize),
+        ]);
 
   final int sampleRate;
 
@@ -54,10 +58,20 @@ class PitchDetector {
   /// such peak, since the multiples of the period give peaks as high.
   static const _peakThreshold = 0.9;
 
+  /// How much better the wave must repeat itself after twice the period for
+  /// the octave below to be considered.
+  static const _octaveGain = 0.01;
+
+  /// Power of a harmonic compared with the strongest one (-30 dB), and with
+  /// the sound around it (10 dB), for it to be more than noise.
+  static const _harmonicFloor = 0.001;
+  static const _harmonicContrast = 10.0;
+
   final Fft _fft;
   final Float64List _re;
   final Float64List _im;
   final Float64List _nsdf;
+  final Float64List _hann;
 
   /// The pitch of [samples] ([windowSize] values between -1 and 1), or null
   /// for silence and for sounds without a clear pitch.
@@ -84,7 +98,7 @@ class PitchDetector {
     _computeNsdf(energy, samples, mean, maxLag);
     final lag = _period(maxLag);
     if (lag == null) return null;
-    final peak = _refine(lag, maxLag);
+    final peak = _refine(_octaveBelow(lag, maxLag, samples, mean), maxLag);
     if (peak.height < minClarity) return null;
     final frequency = sampleRate / peak.lag;
     if (frequency < minFrequency || frequency > maxFrequency) return null;
@@ -147,6 +161,55 @@ class PitchDetector {
       if (_nsdf[peak] >= _peakThreshold * highest) return peak;
     }
     return null;
+  }
+
+  /// [lag], or twice as much when the note is an octave lower.
+  ///
+  /// A low string often starts with its even harmonics much louder than the
+  /// odd ones, and then nearly repeats itself after half its period. The odd
+  /// harmonics are still there: at least two of them must stand out, which
+  /// neither noise nor the hum of the mains gives. The twelfth below is not
+  /// looked for: a low string that rings (A2) would hide a high one (E4).
+  int _octaveBelow(int lag, int maxLag, Float64List samples, double mean) {
+    final spread = 2 + lag ~/ 50;
+    final first = lag * 2 - spread;
+    final last = lag * 2 + spread;
+    if (last + 1 >= maxLag) return lag;
+    var best = first;
+    for (var i = first; i <= last; i++) {
+      if (_nsdf[i] > _nsdf[best]) best = i;
+    }
+    if (best == first || best == last) return lag;
+    if (_nsdf[best] < _nsdf[lag] + _octaveGain) return lag;
+
+    final frequency = sampleRate / best;
+    double power(double harmonic) =>
+        _power(samples, mean, harmonic * frequency);
+    final strongest = [2.0, 4.0, 6.0, 8.0].map(power).reduce(math.max);
+    var found = 0;
+    for (final harmonic in [1.0, 3.0, 5.0, 7.0]) {
+      final height = power(harmonic);
+      if (height > _harmonicFloor * strongest &&
+          height > _harmonicContrast * power(harmonic - 0.5) &&
+          height > _harmonicContrast * power(harmonic + 0.5)) {
+        found++;
+      }
+    }
+    return found >= 2 ? best : lag;
+  }
+
+  /// Power of [samples] at one frequency (Goertzel algorithm). The Hann
+  /// window keeps the strong harmonics from covering their neighbours.
+  double _power(Float64List samples, double mean, double frequency) {
+    final factor = 2 * math.cos(2 * math.pi * frequency / sampleRate);
+    var last = 0.0;
+    var previous = 0.0;
+    for (var i = 0; i < windowSize; i++) {
+      final value = (samples[i] - mean) * _hann[i] + factor * last - previous;
+      previous = last;
+      last = value;
+    }
+    return last * last + previous * previous - factor * last * previous;
   }
 
   /// Between two samples: the top of the parabola through the peak and its
