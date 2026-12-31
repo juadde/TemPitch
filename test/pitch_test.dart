@@ -71,6 +71,33 @@ void main() {
       expect(cents(pitch!.frequency, 110), closeTo(0, 1));
     });
 
+    test('no octave error when the odd harmonics are faint', () {
+      // The attack of a low string; the odd harmonics have 3 % of the power.
+      const harmonics = [0.15, 1.0, 0.08, 0.3, 0.06, 0.2];
+      for (final f in [30.87, 41.2, 82.41, 87.31, 110.0, 123.47, 196.0]) {
+        final d = detector(window: f < 60 ? 8192 : 4096);
+        final pitch = d.detect(pluck(
+          f,
+          length: d.windowSize,
+          harmonics: harmonics,
+          noise: 0.005,
+        ));
+        expect(cents(pitch!.frequency, f), closeTo(0, 2), reason: '$f');
+      }
+    });
+
+    test('a high string is not taken for its octave below', () {
+      // With the hum of the mains, or with a low string that still rings.
+      for (final low in [
+        pluck(50, harmonics: [1, 0.5, 0.3], decay: 0, level: 0.02),
+        pluck(110, level: 0.02),
+      ]) {
+        final pitch = detector().detect(mix({0: pluck(329.63), 0.0001: low})
+            .sublist(0, 4096));
+        expect(cents(pitch!.frequency, 329.63), closeTo(0, 5));
+      }
+    });
+
     test('a pure sine', () {
       final pitch = detector().detect(pluck(440, harmonics: [1], decay: 0));
       expect(cents(pitch!.frequency, 440), closeTo(0, 0.2));
