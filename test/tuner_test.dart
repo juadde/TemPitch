@@ -43,6 +43,19 @@ void main() {
     expect(state().reading, isNull);
   });
 
+  test('a fading G string does not jump to the E string', () async {
+    await tuner().start();
+    final targets = <Note>{};
+    container.listen(tunerProvider, (_, next) {
+      if (next.reading case final reading?) targets.add(reading.target);
+    });
+    final sound = fadeToOctave(196);
+    for (var i = 0; i + 1024 <= sound.length; i += 1024) {
+      fakes.microphone.hear(Float64List.sublistView(sound, i, i + 1024));
+    }
+    expect(targets, {Note.parse('G3')});
+  });
+
   test('says which way to turn', () async {
     await tuner().start();
     fakes.microphone.pluckString(107);

@@ -36,6 +36,36 @@ Float64List pluck(
   return out;
 }
 
+/// A string as a phone hears it until its end: the odd harmonics die first,
+/// so that only its octave is left.
+Float64List fadeToOctave(double frequency, {double seconds = 3}) {
+  final out = Float64List((seconds * testRate).round());
+  for (var i = 0; i < out.length; i++) {
+    final t = i / testRate;
+    final phase = 2 * math.pi * frequency * t;
+    out[i] = 0.2 * math.exp(-3 * t) * (math.sin(phase) + 0.5 * math.sin(3 * phase)) +
+        0.1 * math.exp(-0.7 * t) * math.sin(2 * phase + 1);
+  }
+  return out;
+}
+
+/// Sounds heard together, each from the given time in seconds.
+Float64List mix(Map<double, Float64List> sounds) {
+  final starts = {
+    for (final MapEntry(:key, :value) in sounds.entries)
+      (key * testRate).round(): value,
+  };
+  final out = Float64List(starts.entries
+      .map((e) => e.key + e.value.length)
+      .reduce(math.max));
+  starts.forEach((start, sound) {
+    for (var i = 0; i < sound.length; i++) {
+      out[start + i] += sound[i];
+    }
+  });
+  return out;
+}
+
 Float64List noise(int length, {double level = 0.3, int seed = 1}) {
   final random = math.Random(seed);
   return Float64List.fromList(
