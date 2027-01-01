@@ -7,6 +7,7 @@ name: Pipeline
 #         ├─ android (APK, AAB)
 #         ├─ windows (zip)              ├─ release (GitHub release)
 #         ├─ linux (tar.gz) ─ packages  │     ├─ pages (web app)
+#         │   └─ launch test (Ubuntu)   │     │
 #         ├─ web (zip)                  │     └─ play (internal testing)
 #         └─ macos (zip), ios (unsigned .ipa) ─┴─ apple (added to the release)
 #
@@ -177,7 +178,7 @@ jobs:
   linux:
     name: Linux
     needs: plan
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
@@ -207,7 +208,7 @@ jobs:
   linux-packages:
     name: Linux packages
     needs: [plan, linux]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -229,7 +230,10 @@ jobs:
           VERSION: ${{ needs.plan.outputs.package-version }}
           RELEASE: ${{ needs.plan.outputs.build }}
         run: bash tool/linux_packages.sh
-      - name: Install on Debian, Ubuntu, Fedora, openSUSE and Arch Linux
+      # Ubuntu 24.04 is the oldest system supported. The app is built on a newer
+      # one (ubuntu-latest): if it ever needs a library version that 24.04 does
+      # not have, ldd says so (on stderr) and this step fails.
+      - name: Install on Ubuntu 24.04 and latest, Debian, Fedora, openSUSE and Arch Linux
         run: |
           check='test -x /usr/bin/tempitch && test -f /usr/share/applications/tempitch.desktop'
           # The recorder calls these two.
@@ -237,7 +241,7 @@ jobs:
           # As when the app runs, where the Flutter engine is already loaded.
           # libdartjni.so (Java) comes with a dependency for Android and is
           # never loaded on Linux.
-          check="$check"' && ! LD_LIBRARY_PATH=/usr/lib/tempitch/lib ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so | grep "not found" | grep -v libjvm.so'
+          check="$check"' && ! LD_LIBRARY_PATH=/usr/lib/tempitch/lib ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so 2>&1 | grep "not found" | grep -v libjvm.so'
           status=0
           run() {
             echo "::group::$1"
@@ -249,6 +253,7 @@ jobs:
           }
           deb='apt-get update -qq && apt-get install -y -qq /dist/tempitch-linux-amd64.deb'
           run debian:stable-slim "$deb"
+          run ubuntu:24.04 "$deb"
           run ubuntu:latest "$deb"
           run fedora:latest 'dnf install -y -q /dist/tempitch-linux-x86_64.rpm'
           run opensuse/tumbleweed 'zypper --non-interactive install --allow-unsigned-rpm /dist/tempitch-linux-x86_64.rpm'
@@ -258,6 +263,33 @@ jobs:
         with:
           name: linux-packages
           path: dist
+          retention-days: 30
+
+  # Opens the app installed from the .deb, on a virtual screen, on the oldest
+  # Ubuntu supported and on the latest. The screenshots are kept as artifacts.
+  linux-launch:
+    name: Linux launch test (Ubuntu ${{ matrix.ubuntu }})
+    needs: linux-packages
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ['24.04', latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-packages
+          path: dist
+      - name: Launch
+        env:
+          UBUNTU: ${{ matrix.ubuntu }}
+        run: make linux-launch-test UBUNTU="$UBUNTU"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: linux-launch-${{ matrix.ubuntu }}
+          path: build/launch-test
           retention-days: 30
 
   # Universal (Apple silicon and Intel). Signed ad hoc only, not notarized:
@@ -353,7 +385,7 @@ jobs:
 
   release:
     name: GitHub release
-    needs: [plan, checks, security, android, windows, linux, linux-packages, web]
+    needs: [plan, checks, security, android, windows, linux, linux-packages, linux-launch, web]
     if: needs.plan.outputs.level != 'none'
     runs-on: ubuntu-latest
     permissions:
@@ -366,6 +398,8 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - name: Leave out the screenshots of the launch tests
+        run: rm -f dist/launch-ubuntu-*.png
       # Signed statement (Sigstore) that each file was built by this workflow
       # from this commit. Check with: gh attestation verify <file> -R <repo>
       - uses: actions/attest@v4
