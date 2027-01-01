@@ -7,6 +7,7 @@ name: Pipeline
 #         ├─ android (APK, AAB)
 #         ├─ windows (zip)              ├─ release (GitHub release)
 #         ├─ linux (tar.gz) ─ packages  │     ├─ pages (web app)
+#         │   └─ launch test (Ubuntu)   │     │
 #         ├─ web (zip)                  │     └─ play (internal testing)
 #         └─ macos (zip), ios (unsigned .ipa) ─┴─ apple (added to the release)
 #
@@ -261,6 +262,33 @@ jobs:
           path: dist
           retention-days: 30
 
+  # Opens the app installed from the .deb, on a virtual screen, on the oldest
+  # Ubuntu supported and on the latest. The screenshots are kept as artifacts.
+  linux-launch:
+    name: Linux launch test (Ubuntu ${{ matrix.ubuntu }})
+    needs: linux-packages
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ['24.04', latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-packages
+          path: dist
+      - name: Launch
+        env:
+          UBUNTU: ${{ matrix.ubuntu }}
+        run: make linux-launch-test UBUNTU="$UBUNTU"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: linux-launch-${{ matrix.ubuntu }}
+          path: build/launch-test
+          retention-days: 30
+
   # Universal (Apple silicon and Intel). Signed ad hoc only, not notarized:
   # that needs an Apple Developer account.
   macos:
@@ -354,7 +382,7 @@ jobs:
 
   release:
     name: GitHub release
-    needs: [plan, checks, security, android, windows, linux, linux-packages, web]
+    needs: [plan, checks, security, android, windows, linux, linux-packages, linux-launch, web]
     if: needs.plan.outputs.level != 'none'
     runs-on: ubuntu-latest
     permissions:
@@ -367,6 +395,8 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      - name: Leave out the screenshots of the launch tests
+        run: rm -f dist/launch-ubuntu-*.png
       # Signed statement (Sigstore) that each file was built by this workflow
       # from this commit. Check with: gh attestation verify <file> -R <repo>
       - uses: actions/attest@v4

@@ -2,7 +2,7 @@
 # platform folders. Needs Flutter (stable): https://docs.flutter.dev/install
 
 .DEFAULT_GOAL := help
-.PHONY: help setup deps run test check store-images apk linux windows macos ios web serve-web linux-packages clean
+.PHONY: help setup deps run test check store-images apk linux windows macos ios web serve-web linux-packages linux-launch-test clean
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 18
@@ -59,6 +59,12 @@ serve-web: web ## Web application on http://localhost:8000
 
 linux-packages: linux ## .deb, .rpm and Arch Linux packages (needs nfpm)
 	bash tool/linux_packages.sh
+
+UBUNTU ?= latest
+linux-launch-test: ## Open the .deb of dist/ on an Ubuntu version (UBUNTU=24.04, needs Docker)
+	mkdir -p build/launch-test
+	docker run --rm -v "$(CURDIR)/dist:/dist:ro" -v "$(CURDIR)/tool:/tool:ro" -v "$(CURDIR)/build/launch-test:/out" \
+		ubuntu:$(UBUNTU) bash /tool/linux_launch_test.sh /dist/tempitch-linux-amd64.deb /out/launch-ubuntu-$(UBUNTU).png
 
 clean: ## Remove what the builds made
 	flutter clean

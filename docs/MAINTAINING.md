@@ -20,6 +20,8 @@ git tag v1.0.0 && git push origin v1.0.0             # production
 
 One pipeline does everything, `.github/workflows/ci.yml`: checks, security scans, every build, then the release. Nothing is published unless all of it passed, except the macOS and iOS builds: GitHub is often short of Mac runners, so they are added to the release when they are ready. If they were cancelled for lack of a runner, re-run the failed jobs. The build number is the run number of that workflow: keep its file name. `tool/release_plan.py` decides the level, `tool/site_plan.py` which release each web address serves.
 
+The Linux app is opened on a virtual screen on Ubuntu 24.04, the oldest version supported, and on the latest one (`tool/linux_launch_test.sh`); the `linux-launch-*` artifacts of the run have the screenshots. On a computer with Docker: `make linux-packages linux-launch-test UBUNTU=24.04`.
+
 The stores (Google Play, Microsoft Store, Snap Store...) are not connected yet, except the internal testing of Google Play (see [Google Play](#google-play)).
 
 ## Settings to make once on GitHub

@@ -41,17 +41,23 @@ contents:
     packager: rpm
 
 # GTK 3 brings the rest of the interface. parecord and pactl record the
-# microphone, with PulseAudio as with PipeWire.
+# microphone, with PulseAudio as with PipeWire. The Flutter engine loads
+# OpenGL (EGL and OpenGL ES) as it starts, so ldd does not list these libraries.
 overrides:
   deb:
     depends:
       - libgtk-3-0t64 | libgtk-3-0
+      - libegl1
+      - libgles2
       - pulseaudio-utils
   rpm:
     depends:
       - gtk3
+      - libEGL.so.1()(64bit)
+      - libGLESv2.so.2()(64bit)
       - pulseaudio-utils
   archlinux:
     depends:
       - gtk3
+      - libglvnd
       - libpulse
