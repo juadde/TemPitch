@@ -174,7 +174,7 @@ jobs:
   linux:
     name: Linux
     needs: plan
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -204,7 +204,7 @@ jobs:
   linux-packages:
     name: Linux packages
     needs: [plan, linux]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -226,7 +226,10 @@ jobs:
           VERSION: ${{ needs.plan.outputs.package-version }}
           RELEASE: ${{ needs.plan.outputs.build }}
         run: bash tool/linux_packages.sh
-      - name: Install on Debian, Ubuntu, Fedora, openSUSE and Arch Linux
+      # Ubuntu 24.04 is the oldest system supported. The app is built on a newer
+      # one (ubuntu-latest): if it ever needs a library version that 24.04 does
+      # not have, ldd says so (on stderr) and this step fails.
+      - name: Install on Ubuntu 24.04 and latest, Debian, Fedora, openSUSE and Arch Linux
         run: |
           check='test -x /usr/bin/tempitch && test -f /usr/share/applications/tempitch.desktop'
           # The recorder calls these two.
@@ -234,7 +237,7 @@ jobs:
           # As when the app runs, where the Flutter engine is already loaded.
           # libdartjni.so (Java) comes with a dependency for Android and is
           # never loaded on Linux.
-          check="$check"' && ! LD_LIBRARY_PATH=/usr/lib/tempitch/lib ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so | grep "not found" | grep -v libjvm.so'
+          check="$check"' && ! LD_LIBRARY_PATH=/usr/lib/tempitch/lib ldd /usr/lib/tempitch/tempitch /usr/lib/tempitch/lib/*.so 2>&1 | grep "not found" | grep -v libjvm.so'
           status=0
           run() {
             echo "::group::$1"
@@ -246,6 +249,7 @@ jobs:
           }
           deb='apt-get update -qq && apt-get install -y -qq /dist/tempitch-linux-amd64.deb'
           run debian:stable-slim "$deb"
+          run ubuntu:24.04 "$deb"
           run ubuntu:latest "$deb"
           run fedora:latest 'dnf install -y -q /dist/tempitch-linux-x86_64.rpm'
           run opensuse/tumbleweed 'zypper --non-interactive install --allow-unsigned-rpm /dist/tempitch-linux-x86_64.rpm'
