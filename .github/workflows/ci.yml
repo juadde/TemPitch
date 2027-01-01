@@ -66,9 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-        with:
-          platforms: 'false'
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
       - run: flutter analyze
       - run: flutter test --coverage
       # Covered lines per file, least covered first, in the job summary.
@@ -102,13 +100,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
-          java: 'true'
+          java-version: '25'
           platforms: android
-      - uses: ./.github/actions/android-signing
+      - uses: juadde/automation/actions/android-signing-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
-          level: ${{ needs.plan.outputs.level }}
+          # Pull requests: a throwaway key. Alpha and beta: the same as long as
+          # no key is set up. rc and stable need the real key.
+          mode: >-
+            ${{ needs.plan.outputs.level == 'none' && 'throwaway'
+            || contains(fromJSON('["alpha", "beta"]'), needs.plan.outputs.level) && 'fallback'
+            || 'required' }}
           keystore-base64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           keystore-password: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           # A variable, not a secret: GitHub would mask the alias ("upload")
@@ -146,7 +149,7 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
           platforms: windows
       - run: flutter build windows --release --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
@@ -177,9 +180,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
-          linux: 'true'
+          linux-build-tools: 'true'
           platforms: linux
       - run: flutter build linux --release --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
       - name: tar.gz
@@ -265,7 +268,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
           platforms: macos
       - run: flutter build macos --release --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
@@ -295,7 +298,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
           platforms: ios
       - run: flutter build ios --release --no-codesign --build-number ${{ needs.plan.outputs.build }} --dart-define BUILD_NUMBER=${{ needs.plan.outputs.build }}
@@ -323,7 +326,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
         with:
           platforms: web
       - name: Build

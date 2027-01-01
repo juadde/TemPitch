@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Fails when a workflow uses an older major version of a GitHub Action.
 
-Every `uses: owner/repo[/path]@vN` of .github/workflows and of the local
-actions (.github/actions) is compared with
-the newest major tag (vN) of the action's repository, read with
+Every `uses: owner/repo[/path]@vN` of .github/workflows is compared with the
+newest major tag (vN) of the action's repository, read with
 `git ls-remote` (no token needed for public actions). Dependabot opens the
 update pull requests; this check makes the build say so in the meantime.
 It also fails when the tag does not exist (some actions publish only vX.Y.Z
@@ -50,7 +49,6 @@ def has_tag(listing, ref):
 def main():
     used = {}
     workflows = sorted(pathlib.Path(".github/workflows").glob("*.y*ml"))
-    workflows += sorted(pathlib.Path(".github/actions").glob("*/action.y*ml"))
     for workflow in workflows:
         for repo, ref in USES.findall(workflow.read_text(encoding="utf-8")):
             used.setdefault((repo, ref), []).append(str(workflow))

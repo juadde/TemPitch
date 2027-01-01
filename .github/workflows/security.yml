@@ -43,9 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Flutter and the dependencies (pubspec.lock)
-        uses: ./.github/actions/setup
-        with:
-          platforms: 'false'
+        uses: juadde/automation/actions/flutter-setup@9237ecc621c097722101af93f43d2988a30341d5 # v1.0.0
 
       - name: SBOM
         uses: anchore/sbom-action@v0
